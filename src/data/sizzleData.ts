@@ -192,42 +192,42 @@ export const SIZZLE_KITCHEN_TOUR: SizzleKitchenStation[] = [
     "chip": "02 \u00b7 Pasta Bench",
     "title": "Morning Dough Table",
     "desc": "Golden pasture-raised egg yolks and stone-milled semolina are rolled into ribbons before every dinner service.",
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrC62p6sDGWNYU6ksB1YajguEAESva2jnD0CqslE93HE_YjQAIpV7hdKodnWxKAkVHSxu6FjXWCDWATbHV2kO8lFxYlPeTa4fAfIZ08FQ_yGUDonz3U39_qYWdF9o74mjOenIuDquOex_egTqypKY1wtIdFFKFMv-9YgPLtPN6CvAbkleAaRXhdzxaYM6d6F5NT_3kkKlzHQsZn1zBL5hIyG_SSPCJWYU1M8Q-vms-Iv3B1UcmmYeFZMT7Xt9HY"
+    "image": "/src/assets/images/sizzle_pasta_bench_1797068208112.jpg"
   },
   {
     "alt": "Copper skillet pass",
     "chip": "03 \u00b7 Skillet Pass",
     "title": "Copper Pan Finishing",
     "desc": "Pasta meets sauce in heavy copper skillets so every strand is glazed and steaming when it reaches your table.",
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrChMqudRGrLF0VJOERwVU3jopnr2B4cSOWUmu2nDiIvPGeFhPdO4QQsqf3qrICnBAPbQaT_16VILExfKcPnD28Snp4Z15zY-Uix7Jo92rzAuKPpkPETcKRledl5x1gdPtK8Lr00C_RB0Q3spPrpssKHHM835Oit3xyqhkA8ndm6xDUdpj-uvnNmoP8gNvSr6f7dVxFTEqgGA4YekRW-YhvfDOaO_WZO-MA6DjDAaiEQkJB0F97FE9IvZ5LkMk4"
+    "image": "/src/assets/images/sizzle_skillet_pass_1797068208279.jpg"
   },
   {
     "alt": "Fresh herb and tomato harvest",
     "chip": "04 \u00b7 Harvest",
     "title": "Living Herbs & Produce",
     "desc": "Sweet basil, rosemary, and vine-ripened heirloom tomatoes harvested at peak ripeness for bright, crisp flavor.",
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrDw5_JAw82vSUXL6L-upZu6Ucjx4UUYNjyvAvSF7cbGYNL9zlVEgvvB4oxUw35_OWTGs5z1c4udZJvhr0GMkcYjTfkD2g_AnfQurU-4uvQNfvo5QfYTZzZhcs4FrCU2fJ_-3Yfkybdq7VraEFJFjT68B-UcG_taIaALMhHalh2B8yTo9IUVMtHrIHzaSSqdNLcSCfuKOY_SQjetD3sEv21COtn5t_GqvtqO0Z8sEUqwJM9XPeMHaBW5OFaZ"
+    "image": "/src/assets/images/sizzle_harvest_bench_1797068209655.jpg"
   },
   {
     "alt": "Open flame iron grill",
     "chip": "05 \u00b7 Iron Grill",
     "title": "Live-Fire Searing",
     "desc": "Hand-cranked iron grates sear ribeye and lamb chops inches above live embers for a caramelized crust.",
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrARpTfP7UkumS3cSisSTD3tZ7MfcyfPU1HjDi77dDPG85JJsGeKbCTp4AX-mq_HGM3mkDAoZjalSxrE0MS1SObITJ0G4sn0qLrJq13q9yhQksjwOZvfAHGXaL34Qgm3c016v_SAzKBXxRZSPFAjt0TlTCaR3e2lmH-xeivuae4wXfokiFFter6RkhbPAc4_kziXwSoVFeM1an9k4IytACjlobqiNEWzujS30QGkqfN8tjOuy6oOLJxH_nmk"
+    "image": "/src/assets/images/sizzle_iron_grill_1797068211673.jpg"
   },
   {
     "alt": "Sourdough proofing boxes",
     "chip": "06 \u00b7 Proofing",
     "title": "48-Hour Sourdough",
     "desc": "Slow-fermented dough rests in cedar proofing boxes for an airy, blistered flatbread crust.",
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrAGPZ5OphTGWS6CKN1w4QAz_wh8nftAyIAUTbVAff-aWGN69Izzz_Wz_P1cKIHWuIpFMW3DydmvYkbHM9-CmueiAplAOmrVjVpR2oOgdKKHToNAuBUjxbIxnFDa1AbS_WrmfnC7XJPLgjCYXVsQPTOrfZkAYIhN3rJMPVyPELaX7fyIXqK0ynID0hAyjrEwCMZLAq5hit1ptjUZWxgHaDUhEmlsjY3EXzUjQx9l3Gj-lsiIWymN_6LA7QCYcR-JNQ"
+    "image": "/src/assets/images/sizzle_sourdough_proofing_1797068211527.jpg"
   },
   {
     "alt": "Oak wine cellar",
     "chip": "07 \u00b7 Cellar",
     "title": "Willamette & Old World",
     "desc": "Over 140 bottles selected to pair effortlessly with smoky wood-fired mains and bright tomato sauces.",
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrCFFZX0selPXTtctLhEO9oAcF8YlZuoIoCmOaeVHTXna0fFZVvPoQp30QTTvHJI_a8EjNEhXeziD1mc65EffQoFAc_5iM4rZhZHt8EUR8prErr05LVdBVpBbKFxYOJoKaMz3qUmni9b_UajwBwaXHvowp7-uIGD-vpkQRE3lli2FAnStI9BMGkF1FwCLhCVGllWRjndjfy0dO-Tqws1gwfF-SzdwrrWtdZf6CDFnojMu52N1MvBhfA1eUBAMQ"
+    "image": "/src/assets/images/sizzle_wine_cellar_1797068211547.jpg"
   },
   {
     "alt": "Chef counter dining",
