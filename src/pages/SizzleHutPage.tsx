@@ -325,6 +325,7 @@ export function SizzleHutPage({
             <img
               src={SIZZLE_STATIC.logo}
               alt="Sizzle Hut brand logo"
+              referrerPolicy="no-referrer"
               className="w-10 h-10 rounded-full object-cover border border-[#DBC1BB]"
             />
             <span className="t-headline text-2xl font-bold text-[#5C1809] tracking-tight">
@@ -499,6 +500,7 @@ export function SizzleHutPage({
                   <img
                     src={SIZZLE_STATIC.logo}
                     alt="Sizzle Hut Restaurant Crest"
+                    referrerPolicy="no-referrer"
                     className="w-44 h-44 rounded-full object-cover"
                   />
                 </div>

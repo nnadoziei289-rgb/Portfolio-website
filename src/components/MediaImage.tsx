@@ -143,7 +143,7 @@ export function MediaImage({
       }}
       className={`${
         /\btransition-/.test(className) ? '' : 'transition-opacity duration-300 ease-out '
-      }${loaded ? 'opacity-100' : 'opacity-0'} ${className}`}
+      }${priority || loaded ? 'opacity-100' : 'opacity-0'} ${className}`}
     />
   );
 }

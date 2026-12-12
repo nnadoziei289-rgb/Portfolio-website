@@ -19,6 +19,7 @@ function loadSingleImage(src: string, highPriority: boolean): Promise<void> {
 
   return new Promise((resolve) => {
     const img = new Image();
+    img.referrerPolicy = 'no-referrer';
     img.decoding = 'async';
     if (highPriority && 'fetchPriority' in img) {
       (img as HTMLImageElement & { fetchPriority?: string }).fetchPriority = 'high';

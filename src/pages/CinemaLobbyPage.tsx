@@ -282,6 +282,7 @@ function WorksMenuDropdown({
                   src={SIZZLE_STATIC.logo}
                   alt=""
                   aria-hidden="true"
+                  referrerPolicy="no-referrer"
                   className="w-9 h-9 rounded-full object-cover border border-[#DBC1BB] shrink-0"
                 />
                 <div className="min-w-0 flex flex-col">
@@ -612,8 +613,7 @@ export function CinemaLobbyPage({
                   fallbackSrc={PORTRAIT_ORIGINAL}
                   alt="NNADOZIE IKENNA — Full-body studio portrait in black tailored suit"
                   fallbackTone="lobby"
-                  loading="eager"
-                  decoding="sync"
+                  priority
                   fetchPriority="high"
                   className="h-full w-auto max-w-full object-contain object-bottom drop-shadow-[0_24px_48px_rgba(0,0,0,0.62)] select-none"
                 />
