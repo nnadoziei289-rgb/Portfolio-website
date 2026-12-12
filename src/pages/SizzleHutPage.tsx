@@ -332,10 +332,10 @@ export function SizzleHutPage({
             </span>
           </button>
 
-          <nav aria-label="Sizzle Hut navigation" className="hidden md:flex items-center gap-1">
+          <nav aria-label="Sizzle Hut navigation" className="hidden md:flex items-center gap-1.5">
             {[
               { label: 'Home', route: '/sizzle-hut' as PageRoute, id: 'home' },
-              { label: 'Interactive Menu', route: '/sizzle-hut/menu' as PageRoute, id: 'menu' },
+              { label: 'Menu', route: '/sizzle-hut/menu' as PageRoute, id: 'menu' },
               { label: 'Order Online', route: '/sizzle-hut/order' as PageRoute, id: 'order' },
               {
                 label: 'Reservations',
@@ -350,10 +350,10 @@ export function SizzleHutPage({
                   type="button"
                   onClick={() => onNavigate(item.route)}
                   aria-current={active ? 'page' : undefined}
-                  className={`px-3.5 py-2 rounded-[10px] text-sm font-bold transition-colors ${
+                  className={`px-4 py-2 min-h-[40px] rounded-[10px] text-sm font-bold transition-colors ${
                     active
-                      ? 'bg-[#5C1809] text-[#FFF8F5]'
-                      : 'text-[#55423E] hover:text-[#5C1809] hover:bg-[#FDEAE0]'
+                      ? 'bg-[#5C1809] text-[#FFF8F5] shadow-sm'
+                      : 'text-[#3B2A26] hover:text-[#5C1809] hover:bg-[#FDEAE0]'
                   }`}
                 >
                   {item.label}
@@ -362,20 +362,23 @@ export function SizzleHutPage({
             })}
           </nav>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-2.5 shrink-0">
             <button
               type="button"
               onClick={() => setTrayOpen(true)}
               aria-label={`Open order tray with ${trayCount} items`}
-              className="inline-flex items-center gap-1.5 px-3.5 h-10 rounded-full bg-[#FDEAE0] hover:bg-[#FECDB7] border border-[#DBC1BB] text-[#5C1809] text-sm font-bold transition-colors"
+              className="inline-flex items-center gap-2 px-4 min-h-[42px] rounded-full bg-[#FDEAE0] hover:bg-[#FECDB7] border border-[#C69A91] text-[#5C1809] text-sm font-bold transition-colors"
             >
               <ShoppingBag className="w-4 h-4" aria-hidden="true" />
-              <span className="t-mono text-xs">{trayCount}</span>
+              <span className="hidden sm:inline">Tray</span>
+              <span className="t-mono text-xs px-1.5 py-0.5 rounded-full bg-[#5C1809] text-[#FFF8F5]">
+                {trayCount}
+              </span>
             </button>
             <button
               type="button"
               onClick={() => onNavigate('/sizzle-hut/reservations')}
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 h-10 rounded-[10px] bg-[#5C1809] hover:bg-[#7A2E1D] text-[#FFF8F5] text-sm font-bold transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 px-5 min-h-[42px] rounded-[10px] bg-[#5C1809] hover:bg-[#7A2E1D] text-[#FFF8F5] text-sm font-bold transition-colors shadow-sm"
             >
               <span>Reserve a Table</span>
             </button>
@@ -383,7 +386,7 @@ export function SizzleHutPage({
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label="Toggle restaurant menu"
-              className="md:hidden w-10 h-10 rounded-[10px] bg-[#FDEAE0] border border-[#DBC1BB] flex items-center justify-center text-[#5C1809]"
+              className="md:hidden w-10 h-10 rounded-[10px] bg-[#FDEAE0] border border-[#C69A91] flex items-center justify-center text-[#5C1809]"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -394,7 +397,7 @@ export function SizzleHutPage({
           <div className="md:hidden border-t border-[#DBC1BB] bg-[#FFF8F5] px-4 py-3 flex flex-col gap-1.5 panel-fade-up">
             {[
               { label: 'Home', route: '/sizzle-hut' as PageRoute, id: 'home' },
-              { label: 'Interactive Menu', route: '/sizzle-hut/menu' as PageRoute, id: 'menu' },
+              { label: 'Menu', route: '/sizzle-hut/menu' as PageRoute, id: 'menu' },
               { label: 'Order Online', route: '/sizzle-hut/order' as PageRoute, id: 'order' },
               {
                 label: 'Reservations',
@@ -409,7 +412,7 @@ export function SizzleHutPage({
                   setMobileMenuOpen(false);
                   onNavigate(item.route);
                 }}
-                className={`w-full text-left px-4 py-2.5 rounded-[10px] text-sm font-bold ${
+                className={`w-full text-left px-4 py-2.5 min-h-[42px] rounded-[10px] text-sm font-bold ${
                   activeView === item.id
                     ? 'bg-[#5C1809] text-[#FFF8F5]'
                     : 'text-[#231A14] hover:bg-[#FDEAE0]'
@@ -430,10 +433,10 @@ export function SizzleHutPage({
           {/* Roasted Timber Hero */}
           <section className="relative bg-[#2A1B12] text-[#FFF8F5] overflow-hidden border-b border-[#55423E]">
             <div className="absolute inset-0">
-              <div className="w-full h-full opacity-55">
+              <div className="w-full h-full opacity-75">
                 <MediaImage
                   src={SIZZLE_STATIC.hero}
-                  alt="Roasted oak wood-fired kitchen counter with heirloom tomatoes and fresh pasta"
+                  alt="Roasted oak wood-fired kitchen counter with heirloom tomatoes, fresh pasta, and evening garden walkway"
                   priority
                   fallbackTone="sizzle"
                   fallbackLabel="Sizzle Hut — Wood-Fired Neighborhood Kitchen"
@@ -442,7 +445,7 @@ export function SizzleHutPage({
               </div>
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-r from-[#1C110B]/94 via-[#2A1B12]/72 to-[#1C110B]/48"
+                className="absolute inset-0 bg-gradient-to-r from-[#1C110B]/92 via-[#2A1B12]/60 to-[#1C110B]/22"
               />
             </div>
 
@@ -512,11 +515,7 @@ export function SizzleHutPage({
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div>
                 <span className="t-mono text-xs uppercase tracking-[0.14em] text-[#7A2E1D]">
-                  {galleryPlaying && !galleryHovered
-                    ? 'Now Serving · 1.5s Parallel Showcase'
-                    : galleryHovered
-                      ? 'Paused on Hover'
-                      : 'Showcase Paused'}
+                  Now Serving · Chef&apos;s Selection
                 </span>
                 <h2 className="t-headline text-3xl sm:text-4xl font-bold text-[#231A14] mt-1">
                   Crafted in Motion, Served Piping Hot
@@ -533,14 +532,14 @@ export function SizzleHutPage({
                     setChefIdx((i) => (i - 1 + SIZZLE_CHEFS.length) % SIZZLE_CHEFS.length);
                   }}
                   aria-label="Previous dish and chef"
-                  className="w-10 h-10 rounded-full bg-white border border-[#DBC1BB] hover:border-[#5C1809] flex items-center justify-center text-[#5C1809]"
+                  className="w-11 h-11 rounded-full bg-white border border-[#C69A91] hover:border-[#5C1809] flex items-center justify-center text-[#5C1809] transition-colors"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <button
                   type="button"
                   onClick={() => setGalleryPlaying((p) => !p)}
-                  className="inline-flex items-center gap-1.5 px-4 h-10 rounded-full bg-white border border-[#DBC1BB] hover:border-[#5C1809] text-xs font-bold text-[#5C1809]"
+                  className="inline-flex items-center gap-1.5 px-4 min-h-[42px] rounded-full bg-white border border-[#C69A91] hover:border-[#5C1809] text-xs font-bold text-[#5C1809] transition-colors"
                 >
                   {galleryPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
                   <span>{galleryPlaying ? 'Pause' : 'Play'}</span>
@@ -552,7 +551,7 @@ export function SizzleHutPage({
                     setChefIdx((i) => (i + 1) % SIZZLE_CHEFS.length);
                   }}
                   aria-label="Next dish and chef"
-                  className="w-10 h-10 rounded-full bg-white border border-[#DBC1BB] hover:border-[#5C1809] flex items-center justify-center text-[#5C1809]"
+                  className="w-11 h-11 rounded-full bg-white border border-[#C69A91] hover:border-[#5C1809] flex items-center justify-center text-[#5C1809] transition-colors"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -612,14 +611,14 @@ export function SizzleHutPage({
                         image: activeDish.image,
                       })
                     }
-                    className="self-start sm:self-center shrink-0 px-4 py-2.5 rounded-[10px] bg-[#5C1809] hover:bg-[#7A2E1D] text-[#FFF8F5] text-xs font-bold transition-colors"
+                    className="self-start sm:self-center shrink-0 px-5 py-2.5 min-h-[42px] rounded-[10px] bg-[#5C1809] hover:bg-[#7A2E1D] text-[#FFF8F5] text-xs font-bold transition-colors"
                   >
-                    Add to Plate
+                    Add to Order
                   </button>
                 </div>
               </div>
 
-              {/* Meet the Six Chefs track */}
+              {/* Culinary Team track */}
               <div className="lg:col-span-5 rounded-2xl bg-[#FFF1EA] border border-[#DBC1BB] overflow-hidden flex flex-col justify-between">
                 <div className="relative aspect-[4/3] lg:aspect-[16/11] overflow-hidden bg-[#2A1B12]">
                   {SIZZLE_CHEFS.map((chef, idx) => {
@@ -645,8 +644,8 @@ export function SizzleHutPage({
                       </div>
                     );
                   })}
-                  <span className="t-mono text-[11px] px-3 py-1 rounded-full bg-[#1C110B]/80 text-[#E69968] backdrop-blur-md absolute top-3 left-3 z-20">
-                    Meet the Six Chefs · 0{chefIdx + 1} / 0{SIZZLE_CHEFS.length}
+                  <span className="t-mono text-[11px] px-3 py-1 rounded-full bg-[#1C110B]/85 text-[#F6DFB9] backdrop-blur-md absolute top-3 left-3 z-20">
+                    Culinary Team · 0{chefIdx + 1} / 0{SIZZLE_CHEFS.length}
                   </span>
                 </div>
                 <div className="p-5 sm:p-6 flex flex-col gap-3">
@@ -688,19 +687,19 @@ export function SizzleHutPage({
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
                   <span className="t-mono text-xs uppercase tracking-[0.16em] text-[#E69968]">
-                    8 Open-Kitchen Stations · Rotating Live (1.5s)
+                    Inside Our Kitchen
                   </span>
                   <h2 className="t-headline text-3xl sm:text-4xl font-bold text-[#FFF8F5] mt-1">
-                    Live Tour of Our Open Kitchen
+                    Our Open-Flame Stations
                   </h2>
                 </div>
                 <button
                   type="button"
                   onClick={() => setTourPlaying((p) => !p)}
-                  className="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FFF8F5]/12 hover:bg-[#FFF8F5]/20 border border-[#FFF8F5]/25 text-xs font-bold text-[#FFF8F5]"
+                  className="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-full bg-white/15 hover:bg-white/25 border border-white/35 text-xs font-bold text-white transition-colors"
                 >
                   {tourPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-                  <span>{tourPlaying ? 'Pause Tour' : 'Resume Tour'}</span>
+                  <span>{tourPlaying ? 'Pause Preview' : 'Play Preview'}</span>
                 </button>
               </div>
 
@@ -749,10 +748,10 @@ export function SizzleHutPage({
                     key={station.chip}
                     type="button"
                     onClick={() => setTourIdx(i)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors ${
+                    className={`px-4 py-2 min-h-[38px] rounded-full text-xs font-bold border transition-colors ${
                       tourIdx === i
-                        ? 'bg-[#D7755F] text-[#1C110B]'
-                        : 'bg-[#FFF8F5]/10 text-[#F2DFD5]/80 hover:bg-[#FFF8F5]/18'
+                        ? 'bg-[#D7755F] text-[#1C110B] border-[#D7755F]'
+                        : 'bg-white/12 text-white border-white/20 hover:bg-white/22'
                     }`}
                   >
                     {station.chip}
@@ -914,7 +913,7 @@ export function SizzleHutPage({
                 {
                   title: 'Neighborhood Full Menu',
                   desc: 'Browse all 9 wood-fired dishes with vegetarian, gluten-free, and spicy filter chips.',
-                  cta: 'Open Interactive Menu →',
+                  cta: 'Explore Full Menu →',
                   action: () => onNavigate('/sizzle-hut/menu'),
                 },
               ].map((card) => (
@@ -1075,7 +1074,7 @@ export function SizzleHutPage({
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <span className="t-mono text-xs uppercase tracking-[0.14em] text-[#7A2E1D]">
-                Interactive Menu · {filteredMenu.length} of {SIZZLE_MENU_ITEMS.length} Dishes
+                Seasonal Menu · {filteredMenu.length} Dishes
               </span>
               <h1 className="t-display text-4xl sm:text-5xl font-bold text-[#231A14] mt-1">
                 Wood-Fired Dishes, Crafted to Order
@@ -1198,9 +1197,9 @@ export function SizzleHutPage({
                           image: item.image,
                         })
                       }
-                      className="w-full py-2.5 rounded-[10px] bg-[#5C1809] hover:bg-[#7A2E1D] text-[#FFF8F5] text-sm font-bold transition-colors"
+                      className="w-full py-2.5 min-h-[42px] rounded-[10px] bg-[#5C1809] hover:bg-[#7A2E1D] text-[#FFF8F5] text-sm font-bold transition-colors"
                     >
-                      Add to Plate
+                      Add to Order
                     </button>
                   </div>
                 </article>

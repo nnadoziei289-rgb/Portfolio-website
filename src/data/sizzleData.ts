@@ -52,7 +52,7 @@ export interface SizzleSeatingArea {
 
 export const SIZZLE_STATIC = {
   "logo": "/assets/uploads/sizzle_hut_brand_logo.png",
-  "hero": "https://lh3.googleusercontent.com/aida/ALJJyrBnnl18Ur9vQCWZPb2dVwjWijvKNnJeIACICHwmkYjCR09kbG1kSMVUq59klm1AQroIbkUYTKg6zMjOcV05GyZzpa6R3tvNVKMtUOgfjENxsWeYxmhfQTggbD34BjK_C5Xn0FIrHsIxgnY7GceHqKUSPncau-A5UqBfStujNBEfY5-ryWcMziwURuQHe_7Xel_lmUz--wpkdTbIC5vXKu4ZzqGgElWFZH8MFSQC7eGsz-umtGGVACDNq-k",
+  "hero": "/assets/uploads/sizzle_hut_hero.jpg",
   "crest": "https://lh3.googleusercontent.com/aida/ALJJyrDkYmZ-x7zMR8YhATSy_Fh7Ay4MtnyMAjj26K8dhrfEBWXLmzMKXucQXv2xaHEmWP6UtdfN9gTjIV8taOOAt84Wk8-Jv161vGuNA9sf-74rMEqfxeYs5sA41N0q6HqJndc4VxnvRze0zeICrm7-USacm5Zacjpyp7YYxsJNo-DadjYDCjK03nI3Ui57WO2t-EIET32BNU4CC-tf9uGlup0Q8760rrkhVUu5ax6LXB4mbKdHv1OFoBMB0Q",
   "plateBase": "https://lh3.googleusercontent.com/aida/ALJJyrAEd5wSCt_TNg_oSRzDJLUeL41Cl-IHX-b3li7hB7lGjKTzXho8k8uvVJ2WB3_jBBKwFST2Mlz5gJ2CaHJW47V6irOHYUm38HM82ycQIkMlRoAtgyCrpQAnfJllv8z0ko-1XeqIcGCflM2aSPGR5sUSi_wE8BMVy5vpe94W7TPJ9HxS5LSrVm_VdsrNGd7C4Pkxs7eFQJEH7ZcmnLGUaD8M97PQMxOXFkDdmJpBmyred9CiHHRjKEugzp3PFA",
   "guestEnjoying": "https://lh3.googleusercontent.com/aida/ALJJyrAxjdBLywusS5XdvY3a9o_yqevV9K4G7CjUJCVfwRpnZOQlBv7i_AIk7P2rYH93U46DQEqtiNsWZMSt5xLFmU1-YzAmexJRnrFFdY_DKHWmMN4wY5nIQIuVlV4Lq67OKr_T3rLmAmR2nIfYQkjlhtQt6GC0lqSjM1VgQSXzV4sHKS6PWCJoRwjQNFLQIGWamEvVyRneQ78x_Wx63zV9xbuhfld46JOW3kZj4Z6eji22xesH8jig7xVslcwaVmU",

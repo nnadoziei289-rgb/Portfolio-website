@@ -319,10 +319,10 @@ export function VeronicaSellsPage({
             </span>
           </button>
 
-          <nav aria-label="Veronica Sells pages" className="hidden md:flex items-center gap-1">
+          <nav aria-label="Veronica Sells pages" className="hidden md:flex items-center gap-1.5">
             {[
-              { label: 'Storefront', route: '/veronica-sells' as PageRoute, id: 'storefront' },
-              { label: 'Product detail', route: '/veronica-sells/product' as PageRoute, id: 'product' },
+              { label: 'Shop', route: '/veronica-sells' as PageRoute, id: 'storefront' },
+              { label: 'Featured Item', route: '/veronica-sells/product' as PageRoute, id: 'product' },
               { label: 'Checkout', route: '/veronica-sells/checkout' as PageRoute, id: 'checkout' },
             ].map((item) => {
               const active = activeView === item.id;
@@ -332,10 +332,10 @@ export function VeronicaSellsPage({
                   type="button"
                   onClick={() => onNavigate(item.route)}
                   aria-current={active ? 'page' : undefined}
-                  className={`px-4 py-2 rounded-full text-sm transition-colors ${
+                  className={`px-4 py-2 min-h-[40px] rounded-full text-sm transition-colors ${
                     active
-                      ? 'bg-[#C6C0FF]/18 text-[#C6C0FF] font-semibold'
-                      : 'text-[#C8C4D6] hover:text-[#E3DFFF] hover:bg-white/6'
+                      ? 'bg-[#C6C0FF] text-[#18008F] font-semibold shadow-sm'
+                      : 'text-[#EAE7FF] font-medium hover:text-white hover:bg-white/12'
                   }`}
                 >
                   {item.label}
@@ -344,12 +344,12 @@ export function VeronicaSellsPage({
             })}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             <button
               type="button"
               onClick={handleHeaderSearch}
               aria-label="Search catalog"
-              className="w-10 h-10 rounded-full bg-[#282647]/70 hover:bg-[#333152] border border-[#474554]/60 flex items-center justify-center text-[#E3DFFF] transition-colors"
+              className="w-10 h-10 rounded-full bg-[#282647] hover:bg-[#36345C] border border-[#6C698A] flex items-center justify-center text-white transition-colors"
             >
               <Search className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -358,11 +358,11 @@ export function VeronicaSellsPage({
               type="button"
               onClick={() => setBagOpen(true)}
               aria-label={`Open shopping bag, ${totalItems} items`}
-              className="inline-flex items-center gap-2 px-4 h-10 rounded-full bg-[#C6C0FF] text-[#2600A1] text-sm font-semibold hover:opacity-92 transition-opacity"
+              className="inline-flex items-center gap-2 px-4 min-h-[42px] rounded-full bg-[#C6C0FF] text-[#18008F] text-sm font-semibold hover:opacity-92 transition-opacity shadow-sm"
             >
               <ShoppingBag className="w-4 h-4" aria-hidden="true" />
               <span className="hidden sm:inline">Bag</span>
-              <span className="t-mono text-xs px-1.5 py-0.5 rounded-full bg-[#2600A1] text-[#E3DFFF]">
+              <span className="t-mono text-xs px-1.5 py-0.5 rounded-full bg-[#18008F] text-white">
                 {totalItems}
               </span>
             </button>
@@ -372,7 +372,7 @@ export function VeronicaSellsPage({
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label="Toggle menu"
               aria-expanded={mobileMenuOpen}
-              className="md:hidden w-10 h-10 rounded-full bg-[#282647]/70 border border-[#474554]/60 flex items-center justify-center text-[#E3DFFF]"
+              className="md:hidden w-10 h-10 rounded-full bg-[#282647] border border-[#6C698A] flex items-center justify-center text-white"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -382,8 +382,8 @@ export function VeronicaSellsPage({
         {mobileMenuOpen && (
           <div className="md:hidden border-t border-[#474554]/60 bg-[#1A1837] px-4 py-3 flex flex-col gap-1.5 panel-fade-up">
             {[
-              { label: 'Storefront catalog', route: '/veronica-sells' as PageRoute, id: 'storefront' },
-              { label: 'Product detail', route: '/veronica-sells/product' as PageRoute, id: 'product' },
+              { label: 'Shop', route: '/veronica-sells' as PageRoute, id: 'storefront' },
+              { label: 'Featured Item', route: '/veronica-sells/product' as PageRoute, id: 'product' },
               { label: 'Checkout', route: '/veronica-sells/checkout' as PageRoute, id: 'checkout' },
             ].map((item) => (
               <button
@@ -393,9 +393,9 @@ export function VeronicaSellsPage({
                   setMobileMenuOpen(false);
                   onNavigate(item.route);
                 }}
-                className={`w-full text-left px-4 py-2.5 rounded-xl text-sm ${
+                className={`w-full text-left px-4 py-2.5 min-h-[42px] rounded-xl text-sm ${
                   activeView === item.id
-                    ? 'bg-[#C6C0FF] text-[#2600A1] font-semibold'
+                    ? 'bg-[#C6C0FF] text-[#18008F] font-semibold'
                     : 'text-[#E3DFFF] hover:bg-[#282647]'
                 }`}
               >
@@ -676,10 +676,10 @@ export function VeronicaSellsPage({
           <button
             type="button"
             onClick={() => onNavigate('/veronica-sells')}
-            className="self-start inline-flex items-center gap-2 text-sm text-[#C8C4D6] hover:text-[#C6C0FF] transition-colors"
+            className="self-start inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-full bg-[#1E1C3C] border border-[#625F7D] hover:border-[#C6C0FF] text-sm font-medium text-[#F0EEFF] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            <span>Back to storefront catalog</span>
+            <span>Back to shop</span>
           </button>
 
           <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
@@ -912,14 +912,14 @@ export function VeronicaSellsPage({
             <button
               type="button"
               onClick={() => onNavigate('/veronica-sells')}
-              className="inline-flex items-center gap-2 text-sm text-[#C8C4D6] hover:text-[#C6C0FF] transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-full bg-[#1E1C3C] border border-[#625F7D] hover:border-[#C6C0FF] text-sm font-medium text-[#F0EEFF] transition-colors"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               <span>Continue shopping</span>
             </button>
-            <span className="inline-flex items-center gap-1.5 text-xs text-[#34D399]">
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#34D399]">
               <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Encrypted demo checkout</span>
+              <span>Encrypted secure checkout</span>
             </span>
           </div>
 
@@ -935,8 +935,8 @@ export function VeronicaSellsPage({
                 Thank you{customerName ? `, ${customerName}` : ''} — your order is packed next.
               </h1>
               <p className="text-sm text-[#C8C4D6] max-w-md">
-                A confirmation receipt for your demo checkout has been logged
-                {customerEmail ? ` for ${customerEmail}` : ''}. Tracking updates arrive within 24
+                A confirmation receipt for your order has been sent
+                {customerEmail ? ` to ${customerEmail}` : ''}. Tracking updates arrive within 24
                 hours.
               </p>
               <button

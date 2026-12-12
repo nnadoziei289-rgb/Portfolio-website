@@ -124,6 +124,7 @@ export function MediaImage({
       ref={imgRef}
       src={activeSrc}
       alt={alt}
+      referrerPolicy="no-referrer"
       loading={priority ? 'eager' : loading}
       decoding={priority ? 'sync' : decoding}
       fetchPriority={priority ? 'high' : fetchPriority}

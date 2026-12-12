@@ -140,17 +140,17 @@ function WorksMenuDropdown({
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-haspopup="menu"
-        className={`inline-flex items-center gap-2 rounded-full text-xs sm:text-sm transition-colors ${
+        className={`inline-flex items-center gap-2 rounded-full text-xs sm:text-sm font-medium transition-colors ${
           variant === 'theatre'
             ? open
-              ? 'px-4 py-2 bg-[#C3C0FF] text-[#1D00A5] font-medium border border-[#C3C0FF]'
-              : 'px-4 py-2 bg-white/8 hover:bg-white/15 text-[#DEE1FB] border border-white/18 backdrop-blur-xl'
+              ? 'px-4 py-2 min-h-[42px] bg-[#C3C0FF] text-[#18008F] font-semibold border border-[#C3C0FF]'
+              : 'px-4 py-2 min-h-[42px] bg-white/12 hover:bg-white/22 text-white border border-white/28 backdrop-blur-xl'
             : open
-              ? 'px-3.5 py-1.5 bg-[#C3C0FF] text-[#1D00A5] font-medium border border-[#C3C0FF]'
-              : 'px-3.5 py-1.5 bg-white/8 hover:bg-white/14 text-[#DEE1FB] border border-white/15 backdrop-blur-xl'
+              ? 'px-4 py-2 min-h-[40px] bg-[#C3C0FF] text-[#18008F] font-semibold border border-[#C3C0FF]'
+              : 'px-4 py-2 min-h-[40px] bg-white/12 hover:bg-white/22 text-white border border-white/28 backdrop-blur-xl'
         }`}
       >
-        <LayoutGrid className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+        <LayoutGrid className="w-4 h-4 shrink-0" aria-hidden="true" />
         <span>My Works</span>
         <ChevronDown
           className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${
@@ -163,17 +163,17 @@ function WorksMenuDropdown({
       {open && (
         <div
           role="menu"
-          aria-label="Profile and 4 independent showcase websites"
-          className={`works-popover-enter absolute ${positionClass} z-50 w-[min(92vw,370px)] rounded-3xl bg-[#10173A]/68 border border-white/24 shadow-[inset_0_1px_1px_rgba(255,255,255,0.48),0_28px_70px_rgba(3,6,22,0.78)] backdrop-blur-2xl backdrop-saturate-150 p-3.5 flex flex-col gap-2.5`}
+          aria-label="Profile and showcase websites"
+          className={`works-popover-enter absolute ${positionClass} z-50 w-[min(92vw,370px)] rounded-3xl bg-[#10173A]/92 border border-white/28 shadow-[inset_0_1px_1px_rgba(255,255,255,0.48),0_28px_70px_rgba(3,6,22,0.84)] backdrop-blur-2xl backdrop-saturate-150 p-3.5 flex flex-col gap-2.5`}
         >
           <div className="flex items-center justify-between px-1.5 pb-1 border-b border-white/15">
             <span className="t-mono text-[10px] uppercase tracking-[0.18em] text-[#C3C0FF]">
               Profile &amp; Works
             </span>
-            <span className="t-mono text-[10px] text-[#C2CAF0]">Select destination</span>
+            <span className="t-mono text-[10px] text-[#D0D7F7]">Choose a site</span>
           </div>
 
-          {/* Profile & 4-Site Wall row */}
+          {/* Profile & Showcase Wall row */}
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
@@ -189,7 +189,7 @@ function WorksMenuDropdown({
               </span>
               <div className="min-w-0">
                 <div className="font-medium truncate">My Profile</div>
-                <div className="text-[10px] text-[#D3DAF8] truncate">Cinema Lobby</div>
+                <div className="text-[10px] text-[#D3DAF8] truncate">Capabilities</div>
               </div>
             </button>
             <button
@@ -205,14 +205,14 @@ function WorksMenuDropdown({
                 <LayoutGrid className="w-4 h-4" aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <div className="font-medium truncate">4-Site Wall</div>
-                <div className="text-[10px] text-[#CFD6F6] truncate">Parallel View</div>
+                <div className="font-medium truncate">Showcase Wall</div>
+                <div className="text-[10px] text-[#CFD6F6] truncate">All 4 Projects</div>
               </div>
             </button>
           </div>
 
           <div className="pt-0.5 flex flex-col gap-2">
-            {/* 1. Veronica Sells — Nocturnal Glass Commerce (#110F2F, #C6C0FF, #FFB4A2, Afacad Flux) */}
+            {/* 1. Veronica Sells */}
             <button
               type="button"
               role="menuitem"
@@ -225,13 +225,13 @@ function WorksMenuDropdown({
             >
               <div className="min-w-0 flex flex-col gap-0.5">
                 <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FFB4A2]">
-                  01 · E-Commerce Storefront
+                  E-Commerce Storefront
                 </span>
                 <span className="t-headline text-lg font-bold leading-tight text-[#C6C0FF] truncate">
                   Veronica Sells
                 </span>
-                <span className="text-[11px] text-[#E3DFFF]/75 truncate">
-                  Storefront · Product Detail · Checkout
+                <span className="text-[11px] text-[#E3DFFF]/80 truncate">
+                  Shop · Product Details · Checkout
                 </span>
               </div>
               <span className="w-8 h-8 rounded-full bg-[#C6C0FF] text-[#2600A1] flex items-center justify-center shrink-0 group-hover:translate-x-0.5 transition-transform">
@@ -252,13 +252,13 @@ function WorksMenuDropdown({
             >
               <div className="min-w-0 flex flex-col gap-0.5">
                 <span className="t-mono text-[10px] uppercase tracking-[0.12em] text-[#49FCDE]/85">
-                  02 · SaaS Intelligence
+                  SaaS Platform
                 </span>
                 <span className="t-headline text-lg font-semibold leading-tight text-[#DCE4E1] group-hover:text-[#49FCDE] transition-colors truncate">
                   FunnelMint
                 </span>
-                <span className="text-[11px] text-[#A8BBB5] truncate">
-                  Edge Telemetry · Use Cases · Pricing
+                <span className="text-[11px] text-[#B7C9C3] truncate">
+                  Analytics · Solutions · Pricing
                 </span>
               </div>
               <span className="w-8 h-8 rounded-lg bg-[#49FCDE] text-[#00382F] flex items-center justify-center shrink-0 group-hover:translate-x-0.5 transition-transform">
@@ -266,7 +266,7 @@ function WorksMenuDropdown({
               </span>
             </button>
 
-            {/* 3. Sizzle Hut — Editorial Hearth Cream & Terracotta (#FFF8F5, #5C1809, #D7755F, Cormorant Garamond) */}
+            {/* 3. Sizzle Hut */}
             <button
               type="button"
               role="menuitem"
@@ -285,14 +285,14 @@ function WorksMenuDropdown({
                   className="w-9 h-9 rounded-full object-cover border border-[#DBC1BB] shrink-0"
                 />
                 <div className="min-w-0 flex flex-col">
-                  <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#D7755F]">
-                    03 · Wood-Fired Kitchen
+                  <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#B84C35]">
+                    Wood-Fired Kitchen
                   </span>
                   <span className="t-headline text-xl font-bold leading-tight text-[#5C1809] truncate">
                     Sizzle Hut
                   </span>
                   <span className="text-[11px] text-[#55423E] truncate">
-                    Live Tour · Menu · Order · Reservations
+                    Menu · Order Online · Reservations
                   </span>
                 </div>
               </div>
@@ -301,7 +301,7 @@ function WorksMenuDropdown({
               </span>
             </button>
 
-            {/* 4. Atelier Estates — Architectural Alabaster, Charcoal & Brass (#F9F8F6, #161616, #B59A6D, Instrument Serif) */}
+            {/* 4. Atelier Estates */}
             <button
               type="button"
               role="menuitem"
@@ -314,13 +314,13 @@ function WorksMenuDropdown({
             >
               <div className="min-w-0 flex flex-col gap-0.5">
                 <span className="t-mono text-[10px] uppercase tracking-[0.16em] text-[#715B34]">
-                  04 · Luxury Real Estate
+                  Luxury Real Estate
                 </span>
                 <span className="t-headline text-[21px] font-normal leading-tight text-[#161616] truncate">
                   Atelier Estates
                 </span>
                 <span className="text-[11px] text-[#494740] truncate">
-                  Home · Split-Map · Compare · 3D Tour
+                  Residences · Compare · Virtual Tours
                 </span>
               </div>
               <span className="w-8 h-8 rounded-[3px] bg-[#161616] text-[#B59A6D] border border-[#B59A6D]/50 flex items-center justify-center shrink-0 group-hover:translate-x-0.5 transition-transform">
@@ -347,7 +347,6 @@ export function CinemaLobbyPage({
 
   const [isReelPlaying, setIsReelPlaying] = useState(true);
   const [isTheatreHovered, setIsTheatreHovered] = useState(false);
-  const [pauseReason, setPauseReason] = useState<string>('Playing');
   const [progressTick, setProgressTick] = useState(0);
 
   const [profileTab, setProfileTab] = useState(0);
@@ -380,11 +379,10 @@ export function CinemaLobbyPage({
 
     if (userTriggered) {
       setIsReelPlaying(false);
-      setPauseReason('Paused on selection');
     }
   }, []);
 
-  // Cinema Reel 2.8s (2800ms) auto-transition interval per design.md & HTML script
+  // Featured reel auto-transition interval
   useEffect(() => {
     if (!effectiveReelRunning) return;
     const id = window.setInterval(() => {
@@ -408,7 +406,7 @@ export function CinemaLobbyPage({
     return () => window.clearInterval(id);
   }, [effectiveReelRunning]);
 
-  // Profile Menu 3.5s (3500ms) auto-cycle interval with hover pause & manual reset
+  // Profile capabilities auto-cycle interval with hover pause & manual reset
   useEffect(() => {
     if (isProfileHovered || zoomOpen) return;
     const id = window.setInterval(() => {
@@ -418,7 +416,7 @@ export function CinemaLobbyPage({
     return () => window.clearInterval(id);
   }, [isProfileHovered, zoomOpen, profileResetKey]);
 
-  // Keyboard Left/Right scene navigation when Live Tour & Zoom Overview are closed
+  // Keyboard Left/Right scene navigation when Guided Tour & Directory are closed
   useEffect(() => {
     if (tourActive || zoomOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
@@ -442,7 +440,6 @@ export function CinemaLobbyPage({
   const toggleReel = () => {
     setIsReelPlaying((prev) => {
       const next = !prev;
-      setPauseReason(next ? 'Playing' : 'Reel Paused');
       if (next) setProgressTick((t) => t + 1);
       return next;
     });
@@ -456,15 +453,6 @@ export function CinemaLobbyPage({
   };
 
   const activeSite = SITE_SHOWCASES[currentScene];
-  const activeFrameNum = String(imageCursors[currentScene] + 1).padStart(2, '0');
-  const activeFrameTotal = String(activeSite.images.length).padStart(2, '0');
-  const reelStatusText = tourActive
-    ? 'Paused for Live Tour'
-    : !isReelPlaying
-      ? pauseReason
-      : isTheatreHovered
-        ? 'Paused on hover'
-        : 'Playing · 2.8s';
 
   return (
     <div
@@ -486,33 +474,33 @@ export function CinemaLobbyPage({
           </button>
 
           <nav
-            aria-label="Lobby sections"
-            className="hidden md:flex items-center gap-6 text-sm text-[#C7C4D8]"
+            aria-label="Portfolio sections"
+            className="hidden md:flex items-center gap-1.5"
           >
             <button
               type="button"
               onClick={() => scrollToSection('profile-hero')}
-              className="hover:text-[#DEE1FB] transition-colors"
+              className="px-3.5 py-2 min-h-[40px] rounded-full text-sm font-medium text-[#EEF0FF] hover:text-white hover:bg-white/12 transition-colors"
             >
               Profile
             </button>
             <button
               type="button"
               onClick={() => scrollToSection('profile-menu-section')}
-              className="hover:text-[#DEE1FB] transition-colors"
+              className="px-3.5 py-2 min-h-[40px] rounded-full text-sm font-medium text-[#EEF0FF] hover:text-white hover:bg-white/12 transition-colors"
             >
               Skills &amp; Tools
             </button>
             <button
               type="button"
               onClick={() => scrollToSection('cinema-theatre-wrapper')}
-              className="hover:text-[#DEE1FB] transition-colors"
+              className="px-3.5 py-2 min-h-[40px] rounded-full text-sm font-medium text-[#EEF0FF] hover:text-white hover:bg-white/12 transition-colors"
             >
-              Website Reel
+              Featured Websites
             </button>
           </nav>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-2.5 shrink-0">
             <WorksMenuDropdown
               variant="topbar"
               align="right"
@@ -523,17 +511,17 @@ export function CinemaLobbyPage({
             <button
               type="button"
               onClick={() => onStartLiveTour('/')}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs bg-[#6CD3F7]/15 text-[#6CD3F7] border border-[#6CD3F7]/40 hover:bg-[#6CD3F7]/25 transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-full text-xs sm:text-sm font-semibold bg-[#6CD3F7] text-[#032632] hover:bg-[#8BE0FB] transition-colors shadow-sm"
             >
-              <PlayCircle className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Live Tour</span>
+              <PlayCircle className="w-4 h-4" aria-hidden="true" />
+              <span>Guided Tour</span>
             </button>
           </div>
         </div>
       </header>
 
       {/* =====================================================================
-          1. TOP — FULL-SCREEN CLEAN PORTRAIT HERO (Background Removed, Static)
+          1. TOP — FULL-SCREEN CLEAN PORTRAIT HERO
          ===================================================================== */}
       <section
         id="profile-hero"
@@ -558,12 +546,12 @@ export function CinemaLobbyPage({
           {/* Top centered name, occupation & description directly above the portrait */}
           <div className="flex flex-col items-center text-center gap-3 max-w-3xl mx-auto">
             <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#34D399]/12 border border-[#34D399]/35 text-[#34D399] text-xs">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#34D399]/14 border border-[#34D399]/45 text-[#4EEBA9] text-xs font-medium">
                 <span className="w-2 h-2 rounded-full bg-[#34D399]" aria-hidden="true" />
                 <span>Available for new projects</span>
               </div>
               <span className="t-mono text-[11px] uppercase tracking-[0.22em] text-[#E0C292]">
-                Cinema Lobby · Portfolio
+                Design &amp; Engineering Portfolio
               </span>
             </div>
 
@@ -611,7 +599,7 @@ export function CinemaLobbyPage({
                   <div className="t-title tabular-nums tracking-tight text-xl sm:text-2xl text-[#F0D4A6]">
                     12+
                   </div>
-                  <div className="text-[11px] text-[#CFD6F6] mt-0.5">Live Views</div>
+                  <div className="text-[11px] text-[#CFD6F6] mt-0.5">Pages Built</div>
                 </div>
               </div>
             </div>
@@ -638,17 +626,17 @@ export function CinemaLobbyPage({
                 <button
                   type="button"
                   onClick={() => onStartLiveTour('/')}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#C3C0FF] text-[#1D00A5] text-sm font-medium hover:opacity-92 transition-opacity shadow-[0_10px_30px_rgba(195,192,255,0.28)]"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] rounded-full bg-[#C3C0FF] text-[#18008F] text-sm font-semibold hover:opacity-92 transition-opacity shadow-[0_10px_30px_rgba(195,192,255,0.34)]"
                 >
                   <PlayCircle className="w-4 h-4" aria-hidden="true" />
-                  <span>Start Live Tour</span>
+                  <span>Start Guided Tour</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => onNavigate('/cinema-room')}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white/8 hover:bg-white/14 text-[#DEE1FB] border border-white/18 text-sm backdrop-blur-xl transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] rounded-full bg-white/14 hover:bg-white/24 text-white border border-white/30 text-sm font-medium backdrop-blur-xl transition-colors"
                 >
-                  <span>Open 4-Site Wall</span>
+                  <span>Browse All Projects</span>
                   <ArrowForwardIcon className="w-4 h-4" />
                 </button>
               </div>
@@ -656,9 +644,9 @@ export function CinemaLobbyPage({
               <button
                 type="button"
                 onClick={() => scrollToSection('profile-menu-section')}
-                className="inline-flex items-center gap-2 text-xs text-[#C7C4D8] hover:text-[#6CD3F7] transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium text-[#E5E8FF] hover:text-[#6CD3F7] bg-white/8 hover:bg-white/14 border border-white/15 transition-colors"
               >
-                <span>Explore Skills, Characteristics &amp; Tools</span>
+                <span>Explore Skills &amp; Tools</span>
                 <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             </div>
@@ -712,7 +700,7 @@ export function CinemaLobbyPage({
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="flex flex-col gap-1.5">
               <span className="t-mono text-xs uppercase tracking-[0.2em] text-[#6CD3F7]">
-                Profile Capabilities · Auto-Cycles Every 3.5s
+                Capabilities
               </span>
               <h2
                 id="profile-menu-heading"
@@ -723,11 +711,8 @@ export function CinemaLobbyPage({
             </div>
 
             <div className="flex items-center gap-3 self-start md:self-auto">
-              <span className="text-xs text-[#A9A8C0]">
-                {isProfileHovered ? 'Paused on hover' : 'Hover to pause'}
-              </span>
               <span
-                className={`t-title tabular-nums text-sm px-3 py-1 rounded-full bg-white/10 border border-white/25 shadow-[inset_0_1px_1px_rgba(255,255,255,0.55)] backdrop-blur-xl ${PROFILE_TABS[profileTab].counterTint}`}
+                className={`t-title tabular-nums text-sm px-3 py-1 rounded-full bg-white/12 border border-white/25 shadow-[inset_0_1px_1px_rgba(255,255,255,0.55)] backdrop-blur-xl ${PROFILE_TABS[profileTab].counterTint}`}
               >
                 0{profileTab + 1} / 03
               </span>
@@ -799,8 +784,8 @@ export function CinemaLobbyPage({
                       High-Performance Frontend Engineering
                     </h3>
                     <p className="text-sm text-[#CFD6F6] leading-relaxed">
-                      Lightweight, GPU-composited 60fps transitions, clean responsive layouts from
-                      390px mobile to wide desktop, and fast initial page paint.
+                      Smooth animations, fast initial page load, and responsive layouts built cleanly
+                      from mobile phones to widescreen displays.
                     </p>
                   </div>
                 </article>
@@ -957,22 +942,19 @@ export function CinemaLobbyPage({
             ))}
           </div>
 
-          {/* Screening Theatre Header Controls */}
+          {/* Featured Websites Header Controls */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="flex flex-col gap-1">
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className="t-mono text-xs uppercase tracking-[0.18em] text-[#E0C292]">
-                  SCENE 0{currentScene + 1} / 04 · FRAME {activeFrameNum}/{activeFrameTotal}
-                </span>
-                <span className="t-mono text-[11px] px-2.5 py-0.5 rounded-full bg-white/8 border border-white/12 text-[#C7C4D8]">
-                  {reelStatusText}
+                  Selected Projects · 0{currentScene + 1} / 04
                 </span>
               </div>
               <h2
                 id="screening-theatre-heading"
                 className="t-headline text-3xl sm:text-4xl font-semibold text-[#DEE1FB]"
               >
-                Featured Website Reel
+                Featured Websites
               </h2>
             </div>
 
@@ -980,22 +962,21 @@ export function CinemaLobbyPage({
               <button
                 type="button"
                 onClick={toggleReel}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/8 hover:bg-white/15 border border-white/16 text-xs sm:text-sm text-[#DEE1FB] backdrop-blur-xl transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 min-h-[42px] rounded-full bg-white/12 hover:bg-white/22 border border-white/28 text-xs sm:text-sm font-medium text-white backdrop-blur-xl transition-colors"
               >
                 {isReelPlaying ? (
                   <>
-                    <Pause className="w-3.5 h-3.5 text-[#6CD3F7]" aria-hidden="true" />
-                    <span>Pause Reel</span>
+                    <Pause className="w-4 h-4 text-[#6CD3F7]" aria-hidden="true" />
+                    <span>Pause Preview</span>
                   </>
                 ) : (
                   <>
-                    <Play className="w-3.5 h-3.5 text-[#34D399]" aria-hidden="true" />
-                    <span>Play Reel</span>
+                    <Play className="w-4 h-4 text-[#34D399]" aria-hidden="true" />
+                    <span>Play Preview</span>
                   </>
                 )}
               </button>
 
-              {/* Replaces the removed Theatre Lights button */}
               <WorksMenuDropdown
                 variant="theatre"
                 align="right"
@@ -1007,10 +988,10 @@ export function CinemaLobbyPage({
               <button
                 type="button"
                 onClick={() => onNavigate('/cinema-room')}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#6CD3F7]/15 hover:bg-[#6CD3F7]/25 border border-[#6CD3F7]/40 text-xs sm:text-sm text-[#6CD3F7] transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 min-h-[42px] rounded-full bg-[#6CD3F7] hover:bg-[#8BE0FB] text-xs sm:text-sm font-semibold text-[#032632] transition-colors shadow-sm"
               >
-                <Globe className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>4-Site Wall</span>
+                <Globe className="w-4 h-4" aria-hidden="true" />
+                <span>View All Projects</span>
               </button>
             </div>
           </div>
@@ -1080,9 +1061,9 @@ export function CinemaLobbyPage({
                       type="button"
                       tabIndex={isActive ? 0 : -1}
                       onClick={() => onNavigate(site.route)}
-                      className={`self-start md:self-end shrink-0 inline-flex items-center gap-2 px-5 sm:px-6 py-3 rounded-full text-sm font-medium shadow-xl transition-opacity ${SCENE_CTA_CLASSES[idx]}`}
+                      className={`self-start md:self-end shrink-0 inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-full text-sm font-semibold shadow-xl transition-opacity ${SCENE_CTA_CLASSES[idx]}`}
                     >
-                      <span>Enter Full Experience</span>
+                      <span>Visit Website</span>
                       <ArrowForwardIcon className="w-4 h-4" />
                     </button>
                   </div>
@@ -1094,21 +1075,21 @@ export function CinemaLobbyPage({
             <button
               type="button"
               onClick={() => selectScene(currentScene - 1, true)}
-              aria-label="Previous website in reel"
-              className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#090D1F]/72 hover:bg-[#090D1F]/92 border border-white/20 backdrop-blur-md text-[#DEE1FB] flex items-center justify-center transition-colors"
+              aria-label="Previous project"
+              className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-[#090D1F]/86 hover:bg-[#090D1F] border-2 border-white/35 backdrop-blur-md text-white flex items-center justify-center transition-colors shadow-lg"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             </button>
             <button
               type="button"
               onClick={() => selectScene(currentScene + 1, true)}
-              aria-label="Next website in reel"
-              className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#090D1F]/72 hover:bg-[#090D1F]/92 border border-white/20 backdrop-blur-md text-[#DEE1FB] flex items-center justify-center transition-colors"
+              aria-label="Next project"
+              className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-[#090D1F]/86 hover:bg-[#090D1F] border-2 border-white/35 backdrop-blur-md text-white flex items-center justify-center transition-colors shadow-lg"
             >
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
 
-            {/* Bottom 2.8s Linear Reel Progress Strip */}
+            {/* Bottom 2.8s Linear Progress Strip */}
             <div
               aria-hidden="true"
               className="absolute inset-x-0 bottom-0 z-20 h-[3px] bg-white/12"
@@ -1122,7 +1103,7 @@ export function CinemaLobbyPage({
             </div>
           </div>
 
-          {/* 4-Item Filmstrip Chapter Scrubber */}
+          {/* 4-Item Project Selector */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {SITE_SHOWCASES.map((site, idx) => {
               const isActive = currentScene === idx;
@@ -1143,7 +1124,7 @@ export function CinemaLobbyPage({
                   className={`lovable-card ${FILMSTRIP_ACCENT_CLASSES[idx]} rounded-2xl! p-2.5 text-left flex items-center gap-3 transition-all ${
                     isActive
                       ? 'ring-1 ring-[#D8DAFF]/85 border-[#E8EAFF]/70! shadow-[0_14px_34px_rgba(120,132,238,0.28)] opacity-100'
-                      : 'opacity-82 hover:opacity-100'
+                      : 'opacity-85 hover:opacity-100'
                   }`}
                 >
                   <div className="relative w-20 aspect-video rounded-xl overflow-hidden shrink-0 bg-[#18204F] ring-1 ring-white/30 shadow-[0_8px_18px_-4px_rgba(3,6,22,0.6)]">
@@ -1169,7 +1150,7 @@ export function CinemaLobbyPage({
                     </span>
                     <span className="text-sm font-medium text-[#F2F4FF] truncate">{site.name}</span>
                     <span className="text-[11px] text-[#C5CEF2] truncate">
-                      {site.images.length} frames
+                      {site.tagline}
                     </span>
                   </div>
                 </button>

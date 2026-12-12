@@ -130,14 +130,14 @@ export function FunnelMintPage({ onToast, onOverlayChange }: FunnelMintPageProps
 
   const modalTitle =
     modalMode === 'demo'
-      ? 'Book an Architecture Demo'
+      ? 'Book a Live Demo'
       : modalMode === 'signin'
         ? 'Sign in to FunnelMint'
         : 'Start your 14-day FunnelMint trial';
 
   const modalButtonLabel =
     modalMode === 'demo'
-      ? 'Request Architecture Session'
+      ? 'Request Live Demo'
       : modalMode === 'signin'
         ? 'Send Sign-In Link'
         : 'Create Workspace';
@@ -169,46 +169,46 @@ export function FunnelMintPage({ onToast, onOverlayChange }: FunnelMintPageProps
             </span>
           </a>
 
-          <nav aria-label="FunnelMint navigation" className="hidden lg:flex items-center gap-6">
+          <nav aria-label="FunnelMint navigation" className="hidden lg:flex items-center gap-2">
             <a
               href="#architecture"
-              className="t-label text-[14px] font-semibold text-[#BACAC5] hover:text-[#49FCDE] transition-colors whitespace-nowrap"
+              className="px-3.5 py-2 min-h-[40px] inline-flex items-center rounded-full t-label text-[14px] font-semibold text-[#E8F0ED] hover:text-[#49FCDE] hover:bg-white/8 transition-colors whitespace-nowrap"
             >
               Architecture
             </a>
             <a
               href="#security"
-              className="t-label text-[14px] font-semibold text-[#BACAC5] hover:text-[#49FCDE] transition-colors whitespace-nowrap"
+              className="px-3.5 py-2 min-h-[40px] inline-flex items-center rounded-full t-label text-[14px] font-semibold text-[#E8F0ED] hover:text-[#49FCDE] hover:bg-white/8 transition-colors whitespace-nowrap"
             >
               Security
             </a>
             <a
               href="#use-cases"
-              className="t-label text-[14px] font-semibold text-[#BACAC5] hover:text-[#49FCDE] transition-colors whitespace-nowrap"
+              className="px-3.5 py-2 min-h-[40px] inline-flex items-center rounded-full t-label text-[14px] font-semibold text-[#E8F0ED] hover:text-[#49FCDE] hover:bg-white/8 transition-colors whitespace-nowrap"
             >
               Use Cases
             </a>
             <a
               href="#compare"
-              className="t-label text-[14px] font-semibold text-[#BACAC5] hover:text-[#49FCDE] transition-colors whitespace-nowrap"
+              className="px-3.5 py-2 min-h-[40px] inline-flex items-center rounded-full t-label text-[14px] font-semibold text-[#E8F0ED] hover:text-[#49FCDE] hover:bg-white/8 transition-colors whitespace-nowrap"
             >
-              Compare Tiers
+              Pricing
             </a>
           </nav>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-2.5 shrink-0">
             <button
               type="button"
               onClick={() => openModal('signin')}
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-full text-[#BACAC5] hover:text-[#DCE4E1] t-label text-[14px] font-semibold whitespace-nowrap"
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-full bg-[#151D1B] border border-[#49FCDE]/40 text-[#E8F0ED] hover:border-[#49FCDE] hover:text-white t-label text-[14px] font-semibold transition-colors whitespace-nowrap"
             >
-              <Lock className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <Lock className="w-4 h-4 shrink-0 text-[#49FCDE]" aria-hidden="true" />
               <span>Sign In</span>
             </button>
             <button
               type="button"
               onClick={() => openModal('trial', 'Scale')}
-              className="inline-flex items-center justify-center px-5 py-2 min-h-[40px] rounded-full bg-[#49FCDE] text-[#00382F] t-label text-[14px] font-semibold hover:opacity-95 active:scale-[0.98] transition-all whitespace-nowrap"
+              className="inline-flex items-center justify-center px-5 py-2 min-h-[40px] rounded-full bg-[#49FCDE] text-[#00382F] t-label text-[14px] font-semibold hover:opacity-95 active:scale-[0.98] transition-all whitespace-nowrap shadow-sm"
             >
               Start Trial
             </button>
@@ -234,13 +234,13 @@ export function FunnelMintPage({ onToast, onOverlayChange }: FunnelMintPageProps
               { href: '#architecture', label: 'Architecture' },
               { href: '#security', label: 'Security' },
               { href: '#use-cases', label: 'Use Cases' },
-              { href: '#compare', label: 'Compare Tiers' },
+              { href: '#compare', label: 'Pricing' },
             ].map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2.5 rounded-lg t-label text-[14px] font-semibold text-[#BACAC5] hover:text-[#49FCDE] hover:bg-[#19211F]"
+                className="px-3.5 py-2.5 min-h-[42px] flex items-center rounded-lg t-label text-[14px] font-semibold text-[#E8F0ED] hover:text-[#49FCDE] hover:bg-[#19211F]"
               >
                 {item.label}
               </a>
@@ -248,7 +248,7 @@ export function FunnelMintPage({ onToast, onOverlayChange }: FunnelMintPageProps
             <button
               type="button"
               onClick={() => openModal('signin')}
-              className="text-left px-3 py-2.5 rounded-lg t-label text-[14px] font-semibold text-[#49FCDE] hover:bg-[#19211F]"
+              className="text-left px-3.5 py-2.5 min-h-[42px] rounded-lg t-label text-[14px] font-semibold text-[#49FCDE] hover:bg-[#19211F]"
             >
               Sign In
             </button>
@@ -291,9 +291,9 @@ export function FunnelMintPage({ onToast, onOverlayChange }: FunnelMintPageProps
                   <button
                     type="button"
                     onClick={() => openModal('demo', 'Enterprise')}
-                    className="inline-flex items-center justify-center px-6 py-3 min-h-[46px] rounded-full bg-[#242C29] text-[#DCE4E1] border border-[#3B4A46] t-label text-[14px] font-semibold hover:bg-[#2E3634] transition-colors whitespace-nowrap"
+                    className="inline-flex items-center justify-center px-6 py-3 min-h-[46px] rounded-full bg-[#242C29] text-white border border-[#566C65] hover:border-[#49FCDE] t-label text-[14px] font-semibold hover:bg-[#2E3634] transition-colors whitespace-nowrap"
                   >
-                    Book Architecture Demo
+                    Book a Demo
                   </button>
                 </div>
               </div>
@@ -679,9 +679,9 @@ export function FunnelMintPage({ onToast, onOverlayChange }: FunnelMintPageProps
                 <button
                   type="button"
                   onClick={() => openModal('demo', 'Enterprise')}
-                  className="w-full py-2.5 min-h-[44px] px-4 rounded-full bg-[#242C29] text-[#DCE4E1] border border-[#3B4A46] t-label text-[14px] font-semibold hover:border-[#49FCDE] transition-colors"
+                  className="w-full py-2.5 min-h-[44px] px-4 rounded-full bg-[#242C29] text-white border border-[#566C65] t-label text-[14px] font-semibold hover:border-[#49FCDE] transition-colors"
                 >
-                  Book Architecture Demo
+                  Book a Demo
                 </button>
               </article>
             </div>

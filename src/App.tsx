@@ -255,7 +255,7 @@ export default function App() {
       }
 
       if (notify) {
-        showToast('Exited Guided Live Tour.');
+        showToast('Exited guided tour.');
       }
     },
     [showToast]

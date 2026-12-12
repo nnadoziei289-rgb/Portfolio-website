@@ -299,11 +299,11 @@ export function AtelierEstatesPage({
             <span className="t-headline text-2xl tracking-tight">Atelier Estates</span>
           </button>
 
-          <nav aria-label="Atelier Estates pages" className="hidden lg:flex items-center gap-6 text-sm">
+          <nav aria-label="Atelier Estates pages" className="hidden lg:flex items-center gap-2 text-sm">
             {[
-              { label: 'Editorial', route: '/atelier-estates' as PageRoute, id: 'home' },
+              { label: 'Home', route: '/atelier-estates' as PageRoute, id: 'home' },
               { label: 'Properties', route: '/atelier-estates/catalog' as PageRoute, id: 'catalog' },
-              { label: 'Live 3D Tours', route: '/atelier-estates/tour' as PageRoute, id: 'tour' },
+              { label: 'Virtual Tours', route: '/atelier-estates/tour' as PageRoute, id: 'tour' },
               {
                 label: `Compare (${savedIds.length})`,
                 route: '/atelier-estates/compare' as PageRoute,
@@ -317,10 +317,12 @@ export function AtelierEstatesPage({
                   type="button"
                   onClick={() => onNavigate(item.route)}
                   aria-current={active ? 'page' : undefined}
-                  className={`py-1 border-b-2 transition-colors ${
+                  className={`px-3 py-2 min-h-[40px] border-b-2 transition-colors ${
                     active
                       ? 'border-[#B59A6D] font-semibold'
-                      : 'border-transparent opacity-75 hover:opacity-100'
+                      : isDarkNav
+                        ? 'border-transparent text-white/85 hover:text-white'
+                        : 'border-transparent text-[#2B2924] hover:text-[#161616]'
                   }`}
                 >
                   {item.label}
@@ -329,15 +331,15 @@ export function AtelierEstatesPage({
             })}
           </nav>
 
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={cycleCurrency}
               title="Switch display currency"
-              className={`t-mono text-[11px] px-2.5 h-8 rounded-[3px] border transition-colors ${
+              className={`t-mono text-xs font-medium px-3 min-h-[38px] rounded-[3px] border transition-colors ${
                 isDarkNav
-                  ? 'border-white/20 bg-white/8 hover:border-[#B59A6D]'
-                  : 'border-[#DCD6CC] bg-[#EAE5DC]/70 hover:border-[#161616]'
+                  ? 'border-white/30 bg-white/12 text-white hover:border-[#B59A6D]'
+                  : 'border-[#C9C1B5] bg-[#EAE5DC] text-[#161616] hover:border-[#161616]'
               }`}
             >
               {CURRENCY_SYMBOL[currency]} {currency}
@@ -346,10 +348,10 @@ export function AtelierEstatesPage({
               type="button"
               onClick={() => setUnit((u) => (u === 'sqft' ? 'sqm' : 'sqft'))}
               title="Switch area unit"
-              className={`t-mono text-[11px] px-2.5 h-8 rounded-[3px] border transition-colors ${
+              className={`t-mono text-xs font-medium px-3 min-h-[38px] rounded-[3px] border transition-colors ${
                 isDarkNav
-                  ? 'border-white/20 bg-white/8 hover:border-[#B59A6D]'
-                  : 'border-[#DCD6CC] bg-[#EAE5DC]/70 hover:border-[#161616]'
+                  ? 'border-white/30 bg-white/12 text-white hover:border-[#B59A6D]'
+                  : 'border-[#C9C1B5] bg-[#EAE5DC] text-[#161616] hover:border-[#161616]'
               }`}
             >
               {unit === 'sqft' ? 'sq ft' : 'sq m'}
@@ -357,11 +359,11 @@ export function AtelierEstatesPage({
             <button
               type="button"
               onClick={cycleLighting}
-              title="Cycle architectural lighting mood"
-              className={`hidden sm:inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 h-8 rounded-[3px] border transition-colors ${
+              title="Cycle lighting"
+              className={`hidden sm:inline-flex items-center gap-1.5 text-xs font-medium px-3 min-h-[38px] rounded-[3px] border transition-colors ${
                 isDarkNav
-                  ? 'border-[#B59A6D]/50 bg-[#B59A6D]/15 text-[#F9F8F6]'
-                  : 'border-[#DCD6CC] bg-white hover:border-[#B59A6D] text-[#161616]'
+                  ? 'border-[#B59A6D]/70 bg-[#B59A6D]/22 text-white hover:bg-[#B59A6D]/32'
+                  : 'border-[#C9C1B5] bg-white hover:border-[#B59A6D] text-[#161616]'
               }`}
             >
               <LightIcon className="w-3.5 h-3.5 text-[#B59A6D]" aria-hidden="true" />
@@ -370,9 +372,9 @@ export function AtelierEstatesPage({
             <button
               type="button"
               onClick={() => openAdvisory(activeTourHouse.title)}
-              className={`hidden xl:inline-flex items-center px-4 h-9 rounded-[3px] text-xs font-semibold tracking-wide transition-colors ${
+              className={`hidden xl:inline-flex items-center px-4 min-h-[40px] rounded-[3px] text-xs font-semibold tracking-wide transition-colors ${
                 isDarkNav
-                  ? 'bg-[#B59A6D] text-[#161616] hover:opacity-90'
+                  ? 'bg-[#B59A6D] text-[#161616] hover:opacity-92'
                   : 'bg-[#161616] text-[#F9F8F6] hover:bg-[#32302A]'
               }`}
             >
@@ -382,8 +384,10 @@ export function AtelierEstatesPage({
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label="Toggle real estate navigation"
-              className={`lg:hidden w-9 h-9 rounded-[3px] border flex items-center justify-center ${
-                isDarkNav ? 'border-white/20 bg-white/8' : 'border-[#DCD6CC] bg-[#EAE5DC]/70'
+              className={`lg:hidden w-10 h-10 rounded-[3px] border flex items-center justify-center ${
+                isDarkNav
+                  ? 'border-white/30 bg-white/12 text-white'
+                  : 'border-[#C9C1B5] bg-[#EAE5DC] text-[#161616]'
               }`}
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -398,19 +402,19 @@ export function AtelierEstatesPage({
             }`}
           >
             {[
-              { label: 'Editorial Home', route: '/atelier-estates' as PageRoute, id: 'home' },
+              { label: 'Home', route: '/atelier-estates' as PageRoute, id: 'home' },
               {
-                label: 'Properties & Split-Map',
+                label: 'Properties',
                 route: '/atelier-estates/catalog' as PageRoute,
                 id: 'catalog',
               },
               {
-                label: 'Live 3D Virtual Tour Engine',
+                label: 'Virtual Tours',
                 route: '/atelier-estates/tour' as PageRoute,
                 id: 'tour',
               },
               {
-                label: `Compare Matrix (${savedIds.length})`,
+                label: `Compare Properties (${savedIds.length})`,
                 route: '/atelier-estates/compare' as PageRoute,
                 id: 'compare',
               },
@@ -422,7 +426,7 @@ export function AtelierEstatesPage({
                   setMobileMenuOpen(false);
                   onNavigate(item.route);
                 }}
-                className={`w-full text-left px-3 py-2.5 rounded-[3px] text-sm ${
+                className={`w-full text-left px-3.5 py-2.5 min-h-[42px] rounded-[3px] text-sm ${
                   activeView === item.id
                     ? 'bg-[#B59A6D] text-[#161616] font-semibold'
                     : 'hover:bg-[#B59A6D]/15'
@@ -434,10 +438,10 @@ export function AtelierEstatesPage({
             <button
               type="button"
               onClick={cycleLighting}
-              className="w-full text-left px-3 py-2 text-xs text-[#B59A6D] flex items-center gap-2"
+              className="w-full text-left px-3.5 py-2.5 min-h-[40px] text-xs font-medium text-[#B59A6D] flex items-center gap-2"
             >
               <LightIcon className="w-3.5 h-3.5" />
-              <span>Lighting mood: {lightCfg.label} (tap to cycle)</span>
+              <span>Lighting: {lightCfg.label}</span>
             </button>
           </div>
         )}
@@ -473,30 +477,30 @@ export function AtelierEstatesPage({
             <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 pt-20 pb-14 sm:pt-28 sm:pb-20 flex flex-col gap-10">
               <div className="max-w-3xl flex flex-col gap-4">
                 <span className="t-mono text-xs uppercase tracking-[0.22em] text-[#B59A6D]">
-                  Private Architectural Advisory · 6 Flagship Residences
+                  Private Architectural Advisory
                 </span>
                 <h1 className="t-display text-4xl sm:text-6xl lg:text-[68px] font-normal leading-[1.04] tracking-[-0.02em] text-[#F9F8F6]">
                   Residences of Quiet Architectural Permanence
                 </h1>
-                <p className="text-sm sm:text-base text-[#EAE5DC]/90 max-w-xl leading-relaxed">
-                  Explore museum-grade estates in Beverly Hills, Miami Beach, Tribeca, Santa
-                  Barbara, Big Sur, and Aspen — each wired for interactive 3D walkthroughs.
+                <p className="text-sm sm:text-base text-[#EAE5DC]/92 max-w-xl leading-relaxed">
+                  Discover museum-grade estates in Beverly Hills, Miami Beach, Tribeca, Santa
+                  Barbara, Big Sur, and Aspen with private virtual walkthroughs.
                 </p>
                 <div className="flex flex-wrap gap-3 pt-1">
                   <button
                     type="button"
                     onClick={() => launchTour('glass-pavilion', 'all-live')}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-[3px] bg-[#B59A6D] text-[#161616] text-xs sm:text-sm font-semibold hover:opacity-90 transition-opacity"
+                    className="inline-flex items-center gap-2 px-6 py-3 min-h-[46px] rounded-[3px] bg-[#B59A6D] text-[#161616] text-xs sm:text-sm font-semibold hover:opacity-92 transition-opacity shadow-lg"
                   >
                     <Compass className="w-4 h-4" aria-hidden="true" />
-                    <span>Step Inside 3D Tour (All 6 Live)</span>
+                    <span>Explore Virtual Tours</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => onNavigate('/atelier-estates/catalog')}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-[3px] bg-[#161616]/72 hover:bg-[#161616] border border-white/25 backdrop-blur-md text-[#F9F8F6] text-xs sm:text-sm font-semibold transition-colors"
+                    className="inline-flex items-center gap-2 px-6 py-3 min-h-[46px] rounded-[3px] bg-[#161616]/85 hover:bg-[#161616] border border-white/40 backdrop-blur-md text-white text-xs sm:text-sm font-semibold transition-colors shadow-lg"
                   >
-                    <span>Explore Split-Map Catalog</span>
+                    <span>Browse Properties</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </button>
                 </div>
@@ -541,7 +545,7 @@ export function AtelierEstatesPage({
                     onChange={(e) => setLiveTourOnly(e.target.checked)}
                     className="accent-[#161616] w-4 h-4"
                   />
-                  <span>360° Live Tour Ready</span>
+                  <span>Virtual Tour Available</span>
                 </label>
                 <div className="md:col-span-2">
                   <button
@@ -634,16 +638,16 @@ export function AtelierEstatesPage({
                         <button
                           type="button"
                           onClick={() => launchTour(res.id, 'single')}
-                          className="flex-1 py-2.5 px-3 rounded-[3px] bg-[#161616] text-[#F9F8F6] text-xs font-semibold hover:bg-[#32302A] transition-colors"
+                          className="flex-1 py-2.5 px-3 min-h-[40px] rounded-[3px] bg-[#161616] text-[#F9F8F6] text-xs font-semibold hover:bg-[#32302A] transition-colors"
                         >
-                          Launch Live Tour
+                          Take Virtual Tour
                         </button>
                         <button
                           type="button"
                           onClick={() => openAdvisory(res.title)}
-                          className="py-2.5 px-3 rounded-[3px] bg-[#EAE5DC] text-[#161616] border border-[#DCD6CC] text-xs font-semibold hover:border-[#161616] transition-colors"
+                          className="py-2.5 px-4 min-h-[40px] rounded-[3px] bg-[#EAE5DC] text-[#161616] border border-[#C9C1B5] text-xs font-semibold hover:border-[#161616] transition-colors"
                         >
-                          Dossier
+                          Inquire
                         </button>
                       </div>
                     </div>
@@ -664,7 +668,7 @@ export function AtelierEstatesPage({
                     priority
                     fallbackTone="atelier"
                     fallbackLabel="Elena Vance · Managing Partner"
-                    className="w-full h-full object-cover object-top"
+                    className="w-full h-full object-cover object-[50%_30%]"
                   />
                 </div>
               </div>
@@ -678,23 +682,23 @@ export function AtelierEstatesPage({
                 </h2>
                 <p className="text-sm text-[#494740] max-w-2xl leading-relaxed">
                   <strong>Elena Vance, Managing Partner</strong> — Discreet buyer representation,
-                  off-market dossier preparation, and live architect-guided virtual inspections
-                  across North America and Europe.
+                  off-market dossier preparation, and private virtual viewings across North America
+                  and Europe.
                 </p>
                 <div className="flex flex-wrap gap-3 pt-2">
                   <button
                     type="button"
                     onClick={() => openAdvisory('Private Portfolio Consultation')}
-                    className="px-6 py-3 rounded-[3px] bg-[#161616] text-[#F9F8F6] text-xs font-semibold uppercase tracking-[0.1em] hover:bg-[#32302A]"
+                    className="min-h-[44px] px-6 py-3 rounded-[3px] bg-[#161616] text-[#F9F8F6] text-xs font-semibold uppercase tracking-[0.1em] hover:bg-[#32302A] transition-colors"
                   >
                     Schedule Private Viewing
                   </button>
                   <button
                     type="button"
                     onClick={() => onNavigate('/atelier-estates/compare')}
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-[3px] bg-[#F9F8F6] border border-[#161616] text-[#161616] text-xs font-semibold uppercase tracking-[0.08em]"
+                    className="min-h-[44px] inline-flex items-center gap-2 px-5 py-3 rounded-[3px] bg-[#F9F8F6] border border-[#161616] text-[#161616] text-xs font-semibold uppercase tracking-[0.08em] hover:bg-[#161616] hover:text-[#F9F8F6] transition-colors"
                   >
-                    <ArrowLeftRight className="w-3.5 h-3.5" />
+                    <ArrowLeftRight className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Compare Shortlist ({savedIds.length})</span>
                   </button>
                 </div>
@@ -712,7 +716,7 @@ export function AtelierEstatesPage({
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#DCD6CC] pb-5">
             <div>
               <span className="t-mono text-xs uppercase tracking-[0.16em] text-[#715B34]">
-                Property Catalog &amp; Split-Map · {filteredResidences.length} Residences
+                Available Residences · {filteredResidences.length} Estates
               </span>
               <h1 className="t-display text-4xl sm:text-5xl font-normal text-[#161616] mt-1">
                 Architectural Portfolio
@@ -722,15 +726,15 @@ export function AtelierEstatesPage({
               <button
                 type="button"
                 onClick={() => setShowMobileMap((v) => !v)}
-                className="lg:hidden inline-flex items-center gap-1.5 px-4 py-2 rounded-[3px] bg-[#EAE5DC] border border-[#DCD6CC] text-xs font-semibold"
+                className="lg:hidden inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-[3px] bg-[#EAE5DC] border border-[#C9C1B5] text-xs font-semibold text-[#161616]"
               >
                 <MapPin className="w-3.5 h-3.5" />
-                <span>{showMobileMap ? 'Hide Map' : 'Show Split Map'}</span>
+                <span>{showMobileMap ? 'Hide Map' : 'Show Map'}</span>
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('/atelier-estates/compare')}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-[3px] bg-[#161616] text-[#F9F8F6] text-xs font-semibold"
+                className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-[3px] bg-[#161616] text-[#F9F8F6] text-xs font-semibold hover:bg-[#32302A] transition-colors"
               >
                 <ArrowLeftRight className="w-3.5 h-3.5 text-[#B59A6D]" />
                 <span>Compare Selected ({savedIds.length})</span>
@@ -804,8 +808,8 @@ export function AtelierEstatesPage({
                       >
                         <Bookmark className={`w-3.5 h-3.5 ${isSaved ? 'fill-current' : ''}`} />
                       </button>
-                      <span className="t-mono text-[10px] px-2 py-0.5 bg-[#161616]/80 text-[#B59A6D] absolute bottom-2.5 left-2.5">
-                        5 ROOMS · 360°
+                      <span className="t-mono text-[10px] px-2.5 py-1 bg-[#161616]/85 text-[#F2DEC0] absolute bottom-2.5 left-2.5">
+                        Virtual Tour
                       </span>
                     </div>
                     <div className="p-4 flex-1 flex flex-col justify-between gap-3">
@@ -826,9 +830,9 @@ export function AtelierEstatesPage({
                       <button
                         type="button"
                         onClick={() => launchTour(res.id, 'single')}
-                        className="w-full py-2 rounded-[3px] bg-[#161616] text-[#F9F8F6] text-xs font-semibold hover:bg-[#32302A]"
+                        className="w-full py-2.5 min-h-[40px] rounded-[3px] bg-[#161616] text-[#F9F8F6] text-xs font-semibold hover:bg-[#32302A] transition-colors"
                       >
-                        Launch Live Tour
+                        Take Virtual Tour
                       </button>
                     </div>
                   </article>
@@ -851,8 +855,8 @@ export function AtelierEstatesPage({
                     backgroundSize: '32px 32px',
                   }}
                 >
-                  <span className="t-mono text-[10px] uppercase tracking-[0.16em] text-[#715B34] bg-[#F9F8F6]/90 border border-[#DCD6CC] px-2.5 py-1 absolute top-3 left-3">
-                    North America Folio · Interactive Pins
+                  <span className="t-mono text-[10px] uppercase tracking-[0.16em] text-[#715B34] bg-[#F9F8F6]/95 border border-[#DCD6CC] px-2.5 py-1 absolute top-3 left-3">
+                    Residence Locations
                   </span>
                   {filteredResidences.map((res) => {
                     const active = res.id === mapFocused.id;
@@ -890,7 +894,7 @@ export function AtelierEstatesPage({
                     />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="t-mono text-[10px] text-[#715B34]">{mapFocused.coords}</div>
+                    <div className="t-mono text-[10px] text-[#715B34]">{mapFocused.location}</div>
                     <div className="t-headline text-xl text-[#161616] truncate">
                       {mapFocused.title}
                     </div>
@@ -901,9 +905,9 @@ export function AtelierEstatesPage({
                   <button
                     type="button"
                     onClick={() => launchTour(mapFocused.id, 'single')}
-                    className="px-3.5 py-2 rounded-[3px] bg-[#161616] text-[#B59A6D] text-xs font-semibold shrink-0"
+                    className="px-4 py-2.5 min-h-[40px] rounded-[3px] bg-[#161616] text-[#B59A6D] text-xs font-semibold shrink-0 hover:bg-[#32302A] transition-colors"
                   >
-                    Enter 3D Tour
+                    Start Tour
                   </button>
                 </div>
               </div>
@@ -992,9 +996,9 @@ export function AtelierEstatesPage({
                         <button
                           type="button"
                           onClick={() => launchTour(res.id, 'single')}
-                          className="mt-3 w-full py-2 rounded-[3px] bg-[#161616] text-[#F9F8F6] text-xs font-semibold hover:bg-[#32302A]"
+                          className="mt-3 w-full py-2.5 min-h-[40px] rounded-[3px] bg-[#161616] text-[#F9F8F6] text-xs font-semibold hover:bg-[#32302A] transition-colors"
                         >
-                          Launch Live Tour
+                          Take Virtual Tour
                         </button>
                       </th>
                     ))}
@@ -1081,36 +1085,35 @@ export function AtelierEstatesPage({
       {activeView === 'tour' && (
         <main className="w-full min-h-[calc(100svh-4rem)] bg-[#161616] text-[#F9F8F6] flex flex-col">
           {/* Sub-toolbar */}
-          <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3 border-b border-white/12">
-            <div className="flex items-center gap-3">
+          <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3 border-b border-white/15">
+            <div className="flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 onClick={() => onNavigate('/atelier-estates/catalog')}
-                className="inline-flex items-center gap-1.5 text-xs text-[#CAC6BD] hover:text-[#B59A6D]"
+                className="inline-flex items-center gap-2 px-3.5 min-h-[40px] rounded-[3px] bg-white/12 hover:bg-white/22 border border-white/30 text-xs font-medium text-white transition-colors"
               >
-                <ArrowLeft className="w-3.5 h-3.5" />
-                <span>Back to Catalog</span>
+                <ArrowLeft className="w-4 h-4" />
+                <span>Back to Properties</span>
               </button>
-              <span className="h-4 w-px bg-white/15" aria-hidden="true" />
-              <div className="inline-flex rounded-full bg-white/8 p-1 border border-white/15">
+              <div className="inline-flex rounded-full bg-white/10 p-1 border border-white/25">
                 <button
                   type="button"
                   onClick={() => setTourMode('single')}
-                  className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${
-                    tourMode === 'single' ? 'bg-[#B59A6D] text-[#161616]' : 'text-[#EAE5DC]'
+                  className={`px-3.5 min-h-[34px] rounded-full text-xs font-semibold transition-colors ${
+                    tourMode === 'single' ? 'bg-[#B59A6D] text-[#161616]' : 'text-white hover:bg-white/10'
                   }`}
                 >
-                  Single Residence
+                  Single Estate
                 </button>
                 <button
                   type="button"
                   onClick={() => setTourMode('all-live')}
-                  className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium transition-colors ${
-                    tourMode === 'all-live' ? 'bg-[#B59A6D] text-[#161616]' : 'text-[#EAE5DC]'
+                  className={`inline-flex items-center gap-1.5 px-3.5 min-h-[34px] rounded-full text-xs font-semibold transition-colors ${
+                    tourMode === 'all-live' ? 'bg-[#B59A6D] text-[#161616]' : 'text-white hover:bg-white/10'
                   }`}
                 >
-                  <LayoutGrid className="w-3 h-3" />
-                  <span>All 6 Live</span>
+                  <LayoutGrid className="w-3.5 h-3.5" />
+                  <span>All Estates</span>
                 </button>
               </div>
             </div>
@@ -1121,10 +1124,10 @@ export function AtelierEstatesPage({
                   key={m}
                   type="button"
                   onClick={() => setLighting(m)}
-                  className={`px-3 py-1 rounded-full text-[11px] border transition-colors ${
+                  className={`px-3.5 min-h-[38px] rounded-full text-xs font-medium border transition-colors ${
                     lighting === m
-                      ? 'bg-[#B59A6D]/25 border-[#B59A6D] text-[#F9F8F6]'
-                      : 'border-white/15 text-[#CAC6BD] hover:text-white'
+                      ? 'bg-[#B59A6D] border-[#B59A6D] text-[#161616] font-semibold'
+                      : 'bg-white/10 border-white/28 text-white hover:bg-white/20'
                   }`}
                 >
                   {LIGHTING_META[m].label}
@@ -1133,18 +1136,18 @@ export function AtelierEstatesPage({
               <button
                 type="button"
                 onClick={() => setTourAutoWalk((v) => !v)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-xs text-[#F9F8F6]"
+                className="inline-flex items-center gap-1.5 px-4 min-h-[38px] rounded-full bg-white/14 hover:bg-white/24 border border-white/32 text-xs font-semibold text-white transition-colors"
               >
-                {tourAutoWalk ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
-                <span>{tourAutoWalk ? 'Pause Auto-Tour' : 'Resume Auto-Tour'}</span>
+                {tourAutoWalk ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+                <span>{tourAutoWalk ? 'Pause Tour' : 'Auto-Walk'}</span>
               </button>
             </div>
           </div>
 
           {tourMode === 'all-live' ? (
             <section className="max-w-[1440px] w-full mx-auto px-4 sm:px-8 py-6 flex flex-col gap-5">
-              <h1 className="t-headline text-3xl sm:text-4xl font-normal text-[#F9F8F6]">
-                All 6 Residences Touring Live
+              <h1 className="t-headline text-3xl sm:text-4xl font-normal text-white">
+                All Residences
               </h1>
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
                 {ATELIER_RESIDENCES.map((house, hIdx) => {
@@ -1155,7 +1158,7 @@ export function AtelierEstatesPage({
                       key={house.id}
                       type="button"
                       onClick={() => launchTour(house.id, 'single')}
-                      className="group text-left rounded-[3px] overflow-hidden border border-white/15 hover:border-[#B59A6D] bg-[#24221D] transition-colors flex flex-col"
+                      className="group text-left rounded-[3px] overflow-hidden border border-white/20 hover:border-[#B59A6D] bg-[#24221D] transition-colors flex flex-col"
                     >
                       <div className="relative aspect-video overflow-hidden bg-[#1D1C16]">
                         <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-105">
@@ -1188,20 +1191,20 @@ export function AtelierEstatesPage({
                           style={{ background: lightCfg.overlay }}
                         />
                         <div className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-t from-[#161616]/90 via-transparent to-transparent" />
-                        <span className="t-mono text-[10px] px-2 py-0.5 bg-[#161616]/80 text-[#B59A6D] border border-[#B59A6D]/40 absolute top-2.5 left-2.5 z-20">
-                          LIVE · {room.label}
+                        <span className="t-mono text-[11px] font-medium px-2.5 py-1 bg-[#161616]/85 text-[#F2DEC0] border border-[#B59A6D]/50 absolute top-2.5 left-2.5 z-20">
+                          {room.label}
                         </span>
                         <div className="absolute inset-x-0 bottom-0 z-20 p-4 flex items-end justify-between gap-2">
                           <div>
                             <div className="t-headline text-2xl text-white leading-tight">
                               {house.title}
                             </div>
-                            <div className="t-mono text-[11px] text-[#CAC6BD]">
+                            <div className="t-mono text-[11px] text-[#DEDAD1]">
                               {house.location} · {formatPrice(house.priceUSD)}
                             </div>
                           </div>
-                          <span className="text-[11px] text-[#B59A6D] font-semibold shrink-0">
-                            Enter →
+                          <span className="px-3 py-1.5 rounded-[3px] bg-[#B59A6D] text-[#161616] text-xs font-semibold shrink-0">
+                            Tour →
                           </span>
                         </div>
                       </div>
@@ -1222,10 +1225,10 @@ export function AtelierEstatesPage({
                       setTourHouseId(h.id);
                       setTourRoomIdx(0);
                     }}
-                    className={`whitespace-nowrap shrink-0 px-3.5 py-1.5 rounded-[3px] text-xs border transition-colors ${
+                    className={`whitespace-nowrap shrink-0 px-4 min-h-[38px] rounded-[3px] text-xs border transition-colors ${
                       h.id === activeTourHouse.id
                         ? 'bg-[#B59A6D] text-[#161616] border-[#B59A6D] font-semibold'
-                        : 'bg-[#24221D] text-[#EAE5DC] border-white/15 hover:border-white/35'
+                        : 'bg-[#24221D] text-white border-white/25 hover:border-[#B59A6D]'
                     }`}
                   >
                     {h.title}
@@ -1234,7 +1237,7 @@ export function AtelierEstatesPage({
               </div>
 
               {/* Dual-layer spatial viewport */}
-              <div className="relative w-full aspect-[16/10] sm:aspect-video max-h-[68vh] rounded-[4px] overflow-hidden border border-white/20 bg-[#1D1C16]">
+              <div className="relative w-full aspect-[16/10] sm:aspect-video max-h-[68vh] rounded-[4px] overflow-hidden border border-white/25 bg-[#1D1C16]">
                 {activeTourHouse.rooms.map((room, idx) => {
                   const isActive = idx === tourRoomIdx;
                   return (
@@ -1274,31 +1277,58 @@ export function AtelierEstatesPage({
                   className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-t from-[#161616]/90 via-transparent to-[#161616]/35"
                 />
 
-                {/* Top-left coordinate & title HUD */}
-                <div className="absolute top-4 left-4 z-20 rounded-[4px] bg-[#161616]/75 backdrop-blur-xl border border-white/20 px-4 py-2.5">
+                {/* Top-left title & lighting HUD */}
+                <div className="absolute top-4 left-4 z-20 rounded-[4px] bg-[#161616]/82 backdrop-blur-xl border border-white/25 px-4 py-2.5">
                   <div className="t-mono text-[10px] uppercase tracking-[0.14em] text-[#B59A6D]">
-                    {activeTourHouse.coords} · {lightCfg.label}
+                    {activeTourHouse.collection} · {lightCfg.label}
                   </div>
-                  <div className="t-headline text-2xl text-[#F9F8F6] leading-tight">
+                  <div className="t-headline text-2xl text-white leading-tight">
                     {activeTourHouse.title}
                   </div>
-                  <div className="t-mono text-[11px] text-[#CAC6BD]">
+                  <div className="t-mono text-[11px] text-[#DEDAD1]">
                     {activeTourHouse.location} · {formatPrice(activeTourHouse.priceUSD)}
                   </div>
                 </div>
 
-                {/* Interactive spatial hotspot button */}
+                {/* Previous / Next Room buttons */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTourAutoWalk(false);
+                    setTourRoomIdx(
+                      (idx) => (idx - 1 + activeTourHouse.rooms.length) % activeTourHouse.rooms.length
+                    );
+                  }}
+                  aria-label="Previous room"
+                  className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-[#161616]/82 hover:bg-[#161616] border-2 border-white/35 text-white flex items-center justify-center shadow-lg transition-colors"
+                >
+                  <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTourAutoWalk(false);
+                    setTourRoomIdx((idx) => (idx + 1) % activeTourHouse.rooms.length);
+                  }}
+                  aria-label="Next room"
+                  className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-[#161616]/82 hover:bg-[#161616] border-2 border-white/35 text-white flex items-center justify-center shadow-lg transition-colors"
+                >
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </button>
+
+                {/* Interactive room detail toggle */}
                 <button
                   type="button"
                   onClick={() => setHotspotOpen((v) => !v)}
-                  aria-label="Toggle architectural material callout"
-                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#161616]/75 border-2 border-[#B59A6D] text-[#B59A6D] flex items-center justify-center shadow-xl hover:scale-110 transition-transform"
+                  aria-label="Toggle room details"
+                  title="Show or hide room details"
+                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-[#161616]/82 border-2 border-[#B59A6D] text-[#B59A6D] flex items-center justify-center shadow-xl hover:scale-110 transition-transform"
                 >
                   <Eye className="w-4 h-4" />
                 </button>
 
                 {hotspotOpen && (
-                  <div className="absolute bottom-20 left-4 sm:left-6 z-20 max-w-sm rounded-[4px] bg-[#161616]/82 backdrop-blur-xl border border-white/20 p-4 panel-fade-up">
+                  <div className="absolute bottom-20 left-4 sm:left-6 z-20 max-w-sm rounded-[4px] bg-[#161616]/88 backdrop-blur-xl border border-white/25 p-4 panel-fade-up">
                     <div className="flex items-center justify-between gap-2">
                       <span className="t-mono text-[10px] uppercase tracking-[0.14em] text-[#B59A6D]">
                         {activeTourHouse.rooms[tourRoomIdx].dims}
@@ -1306,16 +1336,16 @@ export function AtelierEstatesPage({
                       <button
                         type="button"
                         onClick={() => setHotspotOpen(false)}
-                        aria-label="Hide callout"
-                        className="text-[#CAC6BD] hover:text-white"
+                        aria-label="Hide details"
+                        className="text-white/80 hover:text-white"
                       >
-                        <X className="w-3.5 h-3.5" />
+                        <X className="w-4 h-4" />
                       </button>
                     </div>
                     <h2 className="t-headline text-xl text-white mt-0.5">
                       {activeTourHouse.rooms[tourRoomIdx].specTitle}
                     </h2>
-                    <p className="text-xs text-[#EAE5DC]/85 mt-1">
+                    <p className="text-xs text-[#EAE5DC]/90 mt-1">
                       {activeTourHouse.rooms[tourRoomIdx].specDesc}
                     </p>
                   </div>
@@ -1323,7 +1353,7 @@ export function AtelierEstatesPage({
 
                 {/* Bottom frosted-glass room-teleport dock */}
                 <div className="absolute inset-x-0 bottom-3 px-4 z-20 flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar rounded-full bg-[#161616]/80 backdrop-blur-xl border border-white/20 p-1">
+                  <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar rounded-full bg-[#161616]/88 backdrop-blur-xl border border-white/25 p-1.5">
                     {activeTourHouse.rooms.map((room, idx) => (
                       <button
                         key={room.id}
@@ -1332,10 +1362,10 @@ export function AtelierEstatesPage({
                           setTourRoomIdx(idx);
                           setTourAutoWalk(false);
                         }}
-                        className={`whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full text-xs transition-colors ${
+                        className={`whitespace-nowrap shrink-0 px-3.5 min-h-[34px] rounded-full text-xs font-medium transition-colors ${
                           idx === tourRoomIdx
                             ? 'bg-[#B59A6D] text-[#161616] font-semibold'
-                            : 'text-[#EAE5DC] hover:bg-white/10'
+                            : 'text-white hover:bg-white/15'
                         }`}
                       >
                         {room.label}
@@ -1345,7 +1375,7 @@ export function AtelierEstatesPage({
                   <button
                     type="button"
                     onClick={() => openAdvisory(activeTourHouse.title)}
-                    className="hidden md:inline-flex shrink-0 px-4 py-2 rounded-full bg-[#F9F8F6] text-[#161616] text-xs font-semibold hover:bg-[#EAE5DC]"
+                    className="hidden md:inline-flex items-center shrink-0 px-5 min-h-[42px] rounded-full bg-[#F9F8F6] text-[#161616] text-xs font-semibold hover:bg-[#EAE5DC] shadow-lg transition-colors"
                   >
                     Schedule Private Viewing
                   </button>

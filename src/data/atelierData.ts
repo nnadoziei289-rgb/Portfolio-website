@@ -41,7 +41,7 @@ export interface AtelierResidence {
   rooms: AtelierRoom[];
 }
 
-export const ATELIER_ADVISOR_IMAGE = "/assets/uploads/elena_vance_partner.jpg";
+export const ATELIER_ADVISOR_IMAGE = "/src/assets/images/elena_vance_upscaled_1797067139501.jpg";
 
 export const ATELIER_RESIDENCES: AtelierResidence[] = [
   {
