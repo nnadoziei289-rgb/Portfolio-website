@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { isImageCached, markImageCached } from '../utils/preloadImages';
 
 export type MediaFallbackTone =
   | 'lobby'
@@ -83,11 +84,22 @@ export function MediaImage({
 }: MediaImageProps) {
   const [activeSrc, setActiveSrc] = useState(src);
   const [failed, setFailed] = useState(false);
+  const [loaded, setLoaded] = useState(() => isImageCached(src));
+  const imgRef = useRef<HTMLImageElement | null>(null);
 
   useEffect(() => {
     setActiveSrc(src);
     setFailed(false);
+    setLoaded(isImageCached(src));
   }, [src]);
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) {
+      markImageCached(activeSrc);
+      setLoaded(true);
+    }
+  }, [activeSrc]);
 
   if (failed || !activeSrc) {
     return (
@@ -109,20 +121,28 @@ export function MediaImage({
 
   return (
     <img
+      ref={imgRef}
       src={activeSrc}
       alt={alt}
       loading={priority ? 'eager' : loading}
-      decoding={decoding}
+      decoding={priority ? 'sync' : decoding}
       fetchPriority={priority ? 'high' : fetchPriority}
       style={style}
+      onLoad={() => {
+        markImageCached(activeSrc);
+        setLoaded(true);
+      }}
       onError={() => {
         if (fallbackSrc && activeSrc !== fallbackSrc) {
           setActiveSrc(fallbackSrc);
+          setLoaded(isImageCached(fallbackSrc));
         } else {
           setFailed(true);
         }
       }}
-      className={className}
+      className={`${
+        /\btransition-/.test(className) ? '' : 'transition-opacity duration-300 ease-out '
+      }${loaded ? 'opacity-100' : 'opacity-0'} ${className}`}
     />
   );
 }

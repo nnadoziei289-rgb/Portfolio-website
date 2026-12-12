@@ -41,7 +41,7 @@ export interface AtelierResidence {
   rooms: AtelierRoom[];
 }
 
-export const ATELIER_ADVISOR_IMAGE = "https://lh3.googleusercontent.com/aida/ALJJyrDX9MqVyza1u1qI0w6gqfyVsqQ5LEDqtu1xOOFmj8r-SlOIUdapq3j_hhktJf99G5MPloN6GE-yvQlqX1pgt3oqA6JwLyTw8D87SegN4i6tMC805hozJaSIHmFXqMBK9pIzbkFyRABueicNsbwnczgwS3OtWNtpPJeqAChunzknlQQpEs3BdN8J0fTWJrEi7Kof5pQvidWUPRLWWbo07jpTm1pvufltBxp9_aM4XD4wXzvJvBqAtyMt_Vs";
+export const ATELIER_ADVISOR_IMAGE = "/assets/uploads/elena_vance_partner.jpg";
 
 export const ATELIER_RESIDENCES: AtelierResidence[] = [
   {

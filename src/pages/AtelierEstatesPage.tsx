@@ -29,6 +29,7 @@ import {
   LightingMode,
 } from '../data/atelierData';
 import { PageRoute, REEL_INTERVAL_MS } from '../data/portfolio';
+import { preloadImageUrls } from '../utils/preloadImages';
 
 type Currency = 'USD' | 'EUR' | 'GBP';
 type AreaUnit = 'sqft' | 'sqm';
@@ -150,6 +151,19 @@ export function AtelierEstatesPage({
     window.addEventListener('keydown', onKeyDown, true);
     return () => window.removeEventListener('keydown', onKeyDown, true);
   }, [advisoryOpen, mobileMenuOpen]);
+
+  // Preload & decode Atelier Estates hero, Elena Vance portrait, residence exteriors, and all 30 tour rooms
+  useEffect(() => {
+    return preloadImageUrls(
+      [
+        ATELIER_RESIDENCES[0].image,
+        ATELIER_ADVISOR_IMAGE,
+        ...ATELIER_RESIDENCES.map((r) => r.image),
+        ...ATELIER_RESIDENCES.flatMap((r) => r.rooms.map((rm) => rm.img)),
+      ],
+      7
+    );
+  }, []);
 
   const activeTourHouse =
     ATELIER_RESIDENCES.find((r) => r.id === tourHouseId) ?? ATELIER_RESIDENCES[0];
@@ -440,6 +454,7 @@ export function AtelierEstatesPage({
               <MediaImage
                 src={ATELIER_RESIDENCES[0].image}
                 alt="Cantilevered modernist glass and travertine residence"
+                priority
                 fallbackTone="atelier"
                 fallbackLabel="Atelier Estates — Flagship Collection"
                 className={`w-full h-full object-cover transition-all duration-500 ${lightCfg.filterClass}`}
@@ -646,6 +661,7 @@ export function AtelierEstatesPage({
                   <MediaImage
                     src={ATELIER_ADVISOR_IMAGE}
                     alt="Elena Vance, Managing Partner"
+                    priority
                     fallbackTone="atelier"
                     fallbackLabel="Elena Vance · Managing Partner"
                     className="w-full h-full object-cover object-top"
@@ -861,7 +877,10 @@ export function AtelierEstatesPage({
 
                 {/* Focused Pin Preview Card */}
                 <div className="bg-white border-t border-[#DCD6CC] p-4 flex gap-4 items-center">
-                  <div className="w-24 aspect-[4/3] bg-[#EAE5DC] shrink-0 overflow-hidden">
+                  <div
+                    key={mapFocused.id}
+                    className="w-24 aspect-[4/3] bg-[#EAE5DC] shrink-0 overflow-hidden panel-fade-up"
+                  >
                     <MediaImage
                       src={mapFocused.image}
                       alt={mapFocused.title}
@@ -1138,24 +1157,41 @@ export function AtelierEstatesPage({
                       onClick={() => launchTour(house.id, 'single')}
                       className="group text-left rounded-[3px] overflow-hidden border border-white/15 hover:border-[#B59A6D] bg-[#24221D] transition-colors flex flex-col"
                     >
-                      <div className="relative aspect-video overflow-hidden">
-                        <MediaImage
-                          src={room.img}
-                          alt={`${house.title} — ${room.label}`}
-                          fallbackTone="atelier"
-                          fallbackLabel={`${house.title} · ${room.label}`}
-                          className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 ${lightCfg.filterClass}`}
-                        />
+                      <div className="relative aspect-video overflow-hidden bg-[#1D1C16]">
+                        <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-105">
+                          {house.rooms.map((rm, rmIdx) => {
+                            const isRoomActive = rmIdx === rIdx;
+                            return (
+                              <div
+                                key={`${house.id}-${rm.id}`}
+                                aria-hidden={!isRoomActive}
+                                className={`absolute inset-0 will-change-[opacity,transform] transition-[opacity,transform] duration-700 ease-out ${
+                                  isRoomActive
+                                    ? 'opacity-100 scale-100 z-[5]'
+                                    : 'opacity-0 scale-[1.03] z-0 pointer-events-none'
+                                }`}
+                              >
+                                <MediaImage
+                                  src={rm.img}
+                                  alt={`${house.title} — ${rm.label}`}
+                                  fallbackTone="atelier"
+                                  fallbackLabel={`${house.title} · ${rm.label}`}
+                                  className={`w-full h-full object-cover ${lightCfg.filterClass}`}
+                                />
+                              </div>
+                            );
+                          })}
+                        </div>
                         <div
                           aria-hidden="true"
-                          className="absolute inset-0 pointer-events-none"
+                          className="absolute inset-0 z-10 pointer-events-none"
                           style={{ background: lightCfg.overlay }}
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#161616]/90 via-transparent to-transparent" />
-                        <span className="t-mono text-[10px] px-2 py-0.5 bg-[#161616]/80 text-[#B59A6D] border border-[#B59A6D]/40 absolute top-2.5 left-2.5">
+                        <div className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-t from-[#161616]/90 via-transparent to-transparent" />
+                        <span className="t-mono text-[10px] px-2 py-0.5 bg-[#161616]/80 text-[#B59A6D] border border-[#B59A6D]/40 absolute top-2.5 left-2.5 z-20">
                           LIVE · {room.label}
                         </span>
-                        <div className="absolute inset-x-0 bottom-0 p-4 flex items-end justify-between gap-2">
+                        <div className="absolute inset-x-0 bottom-0 z-20 p-4 flex items-end justify-between gap-2">
                           <div>
                             <div className="t-headline text-2xl text-white leading-tight">
                               {house.title}
@@ -1203,24 +1239,28 @@ export function AtelierEstatesPage({
                   const isActive = idx === tourRoomIdx;
                   return (
                     <div
-                      key={room.id}
+                      key={`${activeTourHouse.id}-${room.id}`}
                       aria-hidden={!isActive}
-                      className={`absolute inset-0 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                        isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
+                      className={`absolute inset-0 will-change-opacity transition-opacity duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                        isActive ? 'opacity-100 z-[5]' : 'opacity-0 z-0 pointer-events-none'
                       }`}
                     >
-                      <MediaImage
-                        src={room.img}
-                        alt={`${activeTourHouse.title} — ${room.specTitle}`}
-                        fallbackTone="atelier"
-                        fallbackLabel={`${activeTourHouse.title} — ${room.specTitle}`}
+                      <div
+                        className="w-full h-full will-change-transform transition-transform duration-1000 ease-out"
                         style={{
                           transform: isActive
                             ? ROOM_CAMERA_TRANSFORMS[idx % ROOM_CAMERA_TRANSFORMS.length]
                             : 'scale(1.0)',
                         }}
-                        className={`w-full h-full object-cover transition-transform duration-1000 ${lightCfg.filterClass}`}
-                      />
+                      >
+                        <MediaImage
+                          src={room.img}
+                          alt={`${activeTourHouse.title} — ${room.specTitle}`}
+                          fallbackTone="atelier"
+                          fallbackLabel={`${activeTourHouse.title} — ${room.specTitle}`}
+                          className={`w-full h-full object-cover ${lightCfg.filterClass}`}
+                        />
+                      </div>
                     </div>
                   );
                 })}

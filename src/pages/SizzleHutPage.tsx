@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { MediaImage } from '../components/MediaImage';
 import { PageRoute, SIZZLE_CYCLE_MS } from '../data/portfolio';
+import { preloadImageUrls } from '../utils/preloadImages';
 import {
   SIZZLE_CHEFS,
   SIZZLE_GALLERY_DISHES,
@@ -166,6 +167,27 @@ export function SizzleHutPage({
       // Ignore storage error
     }
   }, [tray]);
+
+  // Preload & decode Sizzle Hut hero, carousel dishes, chefs, kitchen tour, toppings, menu, and seating photos
+  useEffect(() => {
+    return preloadImageUrls(
+      [
+        SIZZLE_STATIC.hero,
+        SIZZLE_GALLERY_DISHES[0].image,
+        SIZZLE_CHEFS[0].image,
+        SIZZLE_KITCHEN_TOUR[0].image,
+        SIZZLE_STATIC.plateBase,
+        SIZZLE_STATIC.diningRoom,
+        ...SIZZLE_GALLERY_DISHES.map((d) => d.image),
+        ...SIZZLE_CHEFS.map((c) => c.image),
+        ...SIZZLE_KITCHEN_TOUR.map((k) => k.image),
+        ...SIZZLE_TOPPINGS.map((t) => t.image),
+        ...SIZZLE_MENU_ITEMS.map((m) => m.image),
+        ...SIZZLE_SEATING_AREAS.map((a) => a.image),
+      ],
+      6
+    );
+  }, []);
 
   const hasOverlay = trayOpen || mobileMenuOpen;
   useEffect(() => {
@@ -408,13 +430,16 @@ export function SizzleHutPage({
           {/* Roasted Timber Hero */}
           <section className="relative bg-[#2A1B12] text-[#FFF8F5] overflow-hidden border-b border-[#55423E]">
             <div className="absolute inset-0">
-              <MediaImage
-                src={SIZZLE_STATIC.hero}
-                alt="Roasted oak wood-fired kitchen counter with heirloom tomatoes and fresh pasta"
-                fallbackTone="sizzle"
-                fallbackLabel="Sizzle Hut — Wood-Fired Neighborhood Kitchen"
-                className="w-full h-full object-cover opacity-55"
-              />
+              <div className="w-full h-full opacity-55">
+                <MediaImage
+                  src={SIZZLE_STATIC.hero}
+                  alt="Roasted oak wood-fired kitchen counter with heirloom tomatoes and fresh pasta"
+                  priority
+                  fallbackTone="sizzle"
+                  fallbackLabel="Sizzle Hut — Wood-Fired Neighborhood Kitchen"
+                  className="w-full h-full object-cover"
+                />
+              </div>
               <div
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-r from-[#1C110B]/94 via-[#2A1B12]/72 to-[#1C110B]/48"
@@ -538,23 +563,30 @@ export function SizzleHutPage({
               {/* 9-Dish sliding track */}
               <div className="lg:col-span-7 rounded-2xl bg-white border border-[#DBC1BB] overflow-hidden shadow-[0_8px_24px_-6px_rgba(35,26,20,0.08)] flex flex-col">
                 <div className="relative aspect-[16/10] overflow-hidden bg-[#2A1B12]">
-                  <div
-                    className="flex h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                    style={{ transform: `translateX(-${galleryIdx * 100}%)` }}
-                  >
-                    {SIZZLE_GALLERY_DISHES.map((dish) => (
-                      <div key={dish.id} className="min-w-full h-full">
+                  {SIZZLE_GALLERY_DISHES.map((dish, idx) => {
+                    const isActive = idx === galleryIdx;
+                    return (
+                      <div
+                        key={dish.id}
+                        aria-hidden={!isActive}
+                        className={`absolute inset-0 will-change-[opacity,transform] transition-[opacity,transform] duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          isActive
+                            ? 'opacity-100 scale-100 z-10'
+                            : 'opacity-0 scale-[1.03] z-0 pointer-events-none'
+                        }`}
+                      >
                         <MediaImage
                           src={dish.image}
                           alt={dish.alt}
+                          priority={idx === 0}
                           fallbackTone="sizzle"
                           fallbackLabel={dish.title}
                           className="w-full h-full object-cover"
                         />
                       </div>
-                    ))}
-                  </div>
-                  <span className="t-mono text-xs px-3 py-1 rounded-full bg-[#1C110B]/80 text-[#FFF8F5] backdrop-blur-md absolute top-3 left-3">
+                    );
+                  })}
+                  <span className="t-mono text-xs px-3 py-1 rounded-full bg-[#1C110B]/80 text-[#FFF8F5] backdrop-blur-md absolute top-3 left-3 z-20">
                     0{galleryIdx + 1} / 0{SIZZLE_GALLERY_DISHES.length}
                   </span>
                 </div>
@@ -590,23 +622,30 @@ export function SizzleHutPage({
               {/* Meet the Six Chefs track */}
               <div className="lg:col-span-5 rounded-2xl bg-[#FFF1EA] border border-[#DBC1BB] overflow-hidden flex flex-col justify-between">
                 <div className="relative aspect-[4/3] lg:aspect-[16/11] overflow-hidden bg-[#2A1B12]">
-                  <div
-                    className="flex h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                    style={{ transform: `translateX(-${chefIdx * 100}%)` }}
-                  >
-                    {SIZZLE_CHEFS.map((chef) => (
-                      <div key={chef.name} className="min-w-full h-full">
+                  {SIZZLE_CHEFS.map((chef, idx) => {
+                    const isActive = idx === chefIdx;
+                    return (
+                      <div
+                        key={chef.name}
+                        aria-hidden={!isActive}
+                        className={`absolute inset-0 will-change-[opacity,transform] transition-[opacity,transform] duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          isActive
+                            ? 'opacity-100 scale-100 z-10'
+                            : 'opacity-0 scale-[1.03] z-0 pointer-events-none'
+                        }`}
+                      >
                         <MediaImage
                           src={chef.image}
                           alt={chef.name}
+                          priority={idx === 0}
                           fallbackTone="sizzle"
                           fallbackLabel={chef.name}
                           className="w-full h-full object-cover object-top"
                         />
                       </div>
-                    ))}
-                  </div>
-                  <span className="t-mono text-[11px] px-3 py-1 rounded-full bg-[#1C110B]/80 text-[#E69968] backdrop-blur-md absolute top-3 left-3">
+                    );
+                  })}
+                  <span className="t-mono text-[11px] px-3 py-1 rounded-full bg-[#1C110B]/80 text-[#E69968] backdrop-blur-md absolute top-3 left-3 z-20">
                     Meet the Six Chefs · 0{chefIdx + 1} / 0{SIZZLE_CHEFS.length}
                   </span>
                 </div>
@@ -666,27 +705,34 @@ export function SizzleHutPage({
               </div>
 
               <div className="relative rounded-2xl overflow-hidden border border-[#55423E] aspect-[16/9] max-h-[500px] bg-[#1C110B]">
-                <div
-                  className="flex h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                  style={{ transform: `translateX(-${tourIdx * 100}%)` }}
-                >
-                  {SIZZLE_KITCHEN_TOUR.map((station) => (
-                    <div key={station.chip} className="min-w-full h-full">
+                {SIZZLE_KITCHEN_TOUR.map((station, idx) => {
+                  const isActive = idx === tourIdx;
+                  return (
+                    <div
+                      key={station.chip}
+                      aria-hidden={!isActive}
+                      className={`absolute inset-0 will-change-[opacity,transform] transition-[opacity,transform] duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        isActive
+                          ? 'opacity-100 scale-100 z-[5]'
+                          : 'opacity-0 scale-[1.03] z-0 pointer-events-none'
+                      }`}
+                    >
                       <MediaImage
                         src={station.image}
                         alt={station.alt}
+                        priority={idx === 0}
                         fallbackTone="sizzle"
                         fallbackLabel={station.title}
                         className="w-full h-full object-cover"
                       />
                     </div>
-                  ))}
-                </div>
+                  );
+                })}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#1C110B]/92 via-[#1C110B]/25 to-transparent"
+                  className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-t from-[#1C110B]/92 via-[#1C110B]/25 to-transparent"
                 />
-                <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 flex flex-col gap-1">
+                <div className="absolute inset-x-0 bottom-0 z-20 p-6 sm:p-8 flex flex-col gap-1">
                   <span className="t-mono text-xs text-[#E69968] uppercase tracking-[0.14em]">
                     {activeStation.chip}
                   </span>

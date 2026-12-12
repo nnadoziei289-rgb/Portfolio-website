@@ -12,12 +12,20 @@ import {
   TOUR_STOPS,
   WIPE_DURATION_MS,
 } from './data/portfolio';
+import { ATELIER_ADVISOR_IMAGE, ATELIER_RESIDENCES } from './data/atelierData';
+import {
+  SIZZLE_CHEFS,
+  SIZZLE_GALLERY_DISHES,
+  SIZZLE_KITCHEN_TOUR,
+  SIZZLE_STATIC,
+} from './data/sizzleData';
 import { AtelierEstatesPage } from './pages/AtelierEstatesPage';
 import { CinemaLobbyPage } from './pages/CinemaLobbyPage';
 import { CinematographicRoomPage } from './pages/CinematographicRoomPage';
 import { FunnelMintPage } from './pages/FunnelMintPage';
 import { SizzleHutPage } from './pages/SizzleHutPage';
 import { VeronicaSellsPage } from './pages/VeronicaSellsPage';
+import { preloadImageUrls } from './utils/preloadImages';
 
 const TOUR_SESSION_KEY = 'portfolio_tour_active';
 const TOAST_DURATION_MS = 3800;
@@ -350,16 +358,34 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // Preload reel images once on mount for smooth cross-dissolves
+  // Preload reel images once on mount and gently warm Sizzle Hut + Atelier Estates previews when idle
   useEffect(() => {
-    const preloaded = ALL_REEL_IMAGES.map((src) => {
-      const img = new Image();
-      img.decoding = 'async';
-      img.src = src;
-      return img;
-    });
+    const cancelReel = preloadImageUrls(ALL_REEL_IMAGES, 8);
+    let cancelIdle: (() => void) | undefined;
+
+    const timerId = window.setTimeout(() => {
+      cancelIdle = preloadImageUrls(
+        [
+          SIZZLE_STATIC.hero,
+          SIZZLE_GALLERY_DISHES[0].image,
+          SIZZLE_CHEFS[0].image,
+          SIZZLE_KITCHEN_TOUR[0].image,
+          ATELIER_ADVISOR_IMAGE,
+          ...ATELIER_RESIDENCES.map((r) => r.image),
+          ...SIZZLE_GALLERY_DISHES.slice(1, 4).map((d) => d.image),
+          ...SIZZLE_CHEFS.slice(1, 3).map((c) => c.image),
+          ...SIZZLE_KITCHEN_TOUR.slice(1, 3).map((k) => k.image),
+          SIZZLE_STATIC.plateBase,
+          SIZZLE_STATIC.diningRoom,
+        ],
+        4
+      );
+    }, 900);
+
     return () => {
-      preloaded.length = 0;
+      cancelReel();
+      window.clearTimeout(timerId);
+      cancelIdle?.();
     };
   }, []);
 

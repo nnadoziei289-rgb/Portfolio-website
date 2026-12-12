@@ -734,11 +734,11 @@ export function CinemaLobbyPage({
             </div>
           </div>
 
-          {/* Interactive 3-Tab Pill Switcher */}
+          {/* Interactive 3-Tab Pill Switcher — Single-Line Horizontal Bar */}
           <div
             role="tablist"
             aria-label="Profile capabilities menu"
-            className={`lovable-card rounded-full! p-1.5 inline-flex flex-wrap items-center gap-1.5 self-start max-w-full ${
+            className={`lovable-card rounded-full! p-1 sm:p-1.5 inline-flex flex-nowrap items-center gap-1 sm:gap-1.5 self-start max-w-full overflow-x-auto! overflow-y-hidden! no-scrollbar ${
               profileTab === 0
                 ? 'liquid-accent-indigo'
                 : profileTab === 1
@@ -758,7 +758,7 @@ export function CinemaLobbyPage({
                     setProfileTab(tab.id);
                     setProfileResetKey((k) => k + 1);
                   }}
-                  className={`px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-normal ${
+                  className={`whitespace-nowrap shrink-0 px-3 sm:px-5 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-sm font-normal ${
                     selected ? tab.activeClass : PROFILE_TAB_INACTIVE
                   }`}
                 >
