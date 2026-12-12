@@ -171,14 +171,14 @@
       inset 0 12px 24px -14px rgba(255, 255, 255, 0.24),
       0 20px 48px -14px rgba(3, 6, 20, 0.66),
       0 2px 14px rgba(72, 92, 218, 0.14);
-    backdrop-filter: blur(20px) saturate(2) contrast(1.04) brightness(1.08);
-    -webkit-backdrop-filter: blur(20px) saturate(2) contrast(1.04) brightness(1.08);
+    backdrop-filter: blur(12px) saturate(1.45) contrast(1.03) brightness(1.06);
+    -webkit-backdrop-filter: blur(12px) saturate(1.45) contrast(1.03) brightness(1.06);
     transition:
-      border-color 400ms cubic-bezier(0.22, 1, 0.36, 1),
-      background-color 400ms cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 400ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 680ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+      border-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   /* Crisp diagonal glass pane reflection & subtle bottom caustic glow */
@@ -230,6 +230,11 @@
   [data-theme="lobby"] .lovable-card:not(.liquid-stage) > * {
     position: relative;
     z-index: 1;
+  }
+
+  [data-theme="lobby"] .lovable-card.liquid-stage {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 
   [data-theme="lobby"] .lovable-card.liquid-stage::before {
@@ -289,13 +294,13 @@
       inset 0 -1.5px 2px 0 rgba(var(--liquid-accent), 0.52),
       0 10px 24px -6px rgba(3, 6, 22, 0.58),
       0 0 18px -4px rgba(var(--liquid-accent), 0.32);
-    backdrop-filter: blur(18px) saturate(2.1) brightness(1.1);
-    -webkit-backdrop-filter: blur(18px) saturate(2.1) brightness(1.1);
+    backdrop-filter: blur(10px) saturate(1.5) brightness(1.06);
+    -webkit-backdrop-filter: blur(10px) saturate(1.5) brightness(1.06);
     transition:
-      transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 380ms cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 380ms cubic-bezier(0.22, 1, 0.36, 1),
-      background-color 380ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 280ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   [data-theme="lobby"] .liquid-icon-badge::before {
@@ -403,9 +408,8 @@
   backface-visibility: hidden;
   transform: translate3d(10px, 0, 0);
   transition:
-    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
 
@@ -413,6 +417,7 @@
   z-index: 2;
   opacity: 1;
   transform: translate3d(0, 0, 0);
+  will-change: opacity, transform;
   pointer-events: auto;
 }
 
@@ -420,6 +425,7 @@
   z-index: 1;
   opacity: 0;
   transform: translate3d(-10px, 0, 0);
+  will-change: opacity, transform;
   pointer-events: none;
 }
 
@@ -499,25 +505,25 @@
 
 [data-theme="lobby"] .profile-panel-enter {
   backface-visibility: hidden;
-  animation: profilePanelEnter 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: profilePanelEnter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 [data-theme="lobby"] .profile-panel-enter .glide-card {
   backface-visibility: hidden;
-  animation: profileCardGlide 640ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: profileCardGlide 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 [data-theme="lobby"] .profile-panel-enter .glide-card:nth-child(1) {
-  animation-delay: 60ms;
+  animation-delay: 30ms;
 }
 [data-theme="lobby"] .profile-panel-enter .glide-card:nth-child(2) {
-  animation-delay: 120ms;
+  animation-delay: 60ms;
 }
 [data-theme="lobby"] .profile-panel-enter .glide-card:nth-child(3) {
-  animation-delay: 180ms;
+  animation-delay: 90ms;
 }
 [data-theme="lobby"] .profile-panel-enter .glide-card:nth-child(4) {
-  animation-delay: 240ms;
+  animation-delay: 120ms;
 }
 
 /* Works Menu popover & Sizzle Hut interactive ingredient drop */
@@ -586,7 +592,7 @@
 @keyframes lensFocusIn {
   from {
     opacity: 0;
-    transform: scale(0.97) translate3d(0, 12px, 0);
+    transform: scale(0.988) translate3d(0, 6px, 0);
   }
   to {
     opacity: 1;
@@ -596,32 +602,31 @@
 
 .stage-shell {
   transition:
-    transform 620ms cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 540ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform, opacity, filter;
+    transform 360ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .stage-shell.is-zoomed-out {
-  transform: scale(0.86);
+  will-change: transform, opacity;
+  transform: scale(0.88);
   opacity: 0.25;
-  filter: blur(4px);
   pointer-events: none;
 }
 
 .stage-shell.is-wiping-out {
-  transform: scale(1.04);
-  opacity: 0.35;
+  will-change: transform, opacity;
+  transform: scale(1.02);
+  opacity: 0.45;
 }
 
 .page-enter {
-  animation: lensFocusIn 640ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: lensFocusIn 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes zoomPanelIn {
   from {
     opacity: 0;
-    transform: scale(1.06);
+    transform: scale(1.04);
   }
   to {
     opacity: 1;
@@ -630,12 +635,11 @@
 }
 
 .zoom-overview-panel {
-  animation: zoomPanelIn 540ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: zoomPanelIn 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .filmic-curtain {
-  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity;
+  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Smooth Tab Fade Inside Showcase Websites */

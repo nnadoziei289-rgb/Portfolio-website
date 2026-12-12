@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { PageErrorBoundary } from './components/PageErrorBoundary';
 import { PortfolioSwitcher, ZoomOverviewModal } from './components/PortfolioChrome';
 import { ToastBanner } from './components/ToastBanner';
@@ -9,23 +9,34 @@ import {
   PageRoute,
   PORTRAIT_IMAGE,
   ROUTE_MAP,
+  SITE_SHOWCASES,
   TOUR_STOPS,
   WIPE_DURATION_MS,
 } from './data/portfolio';
-import { ATELIER_ADVISOR_IMAGE, ATELIER_RESIDENCES } from './data/atelierData';
-import {
-  SIZZLE_CHEFS,
-  SIZZLE_GALLERY_DISHES,
-  SIZZLE_KITCHEN_TOUR,
-  SIZZLE_STATIC,
-} from './data/sizzleData';
-import { AtelierEstatesPage } from './pages/AtelierEstatesPage';
 import { CinemaLobbyPage } from './pages/CinemaLobbyPage';
-import { CinematographicRoomPage } from './pages/CinematographicRoomPage';
-import { FunnelMintPage } from './pages/FunnelMintPage';
-import { SizzleHutPage } from './pages/SizzleHutPage';
-import { VeronicaSellsPage } from './pages/VeronicaSellsPage';
 import { preloadImageUrls } from './utils/preloadImages';
+
+const loadCinematographicRoomPage = () => import('./pages/CinematographicRoomPage');
+const loadVeronicaSellsPage = () => import('./pages/VeronicaSellsPage');
+const loadFunnelMintPage = () => import('./pages/FunnelMintPage');
+const loadSizzleHutPage = () => import('./pages/SizzleHutPage');
+const loadAtelierEstatesPage = () => import('./pages/AtelierEstatesPage');
+
+const CinematographicRoomPage = lazy(() =>
+  loadCinematographicRoomPage().then((m) => ({ default: m.CinematographicRoomPage }))
+);
+const VeronicaSellsPage = lazy(() =>
+  loadVeronicaSellsPage().then((m) => ({ default: m.VeronicaSellsPage }))
+);
+const FunnelMintPage = lazy(() =>
+  loadFunnelMintPage().then((m) => ({ default: m.FunnelMintPage }))
+);
+const SizzleHutPage = lazy(() =>
+  loadSizzleHutPage().then((m) => ({ default: m.SizzleHutPage }))
+);
+const AtelierEstatesPage = lazy(() =>
+  loadAtelierEstatesPage().then((m) => ({ default: m.AtelierEstatesPage }))
+);
 
 const TOUR_SESSION_KEY = 'portfolio_tour_active';
 const TOAST_DURATION_MS = 3800;
@@ -359,34 +370,51 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // Preload reel images once on mount and gently warm Sizzle Hut + Atelier Estates previews when idle
+  // Prioritize above-the-fold lobby assets first, then quietly prefetch secondary route chunks & images on idle
   useEffect(() => {
-    const cancelReel = preloadImageUrls(ALL_REEL_IMAGES, 8);
-    let cancelIdle: (() => void) | undefined;
+    const immediateLobbyImages = [
+      PORTRAIT_IMAGE,
+      SITE_SHOWCASES[0].heroImage,
+      ...SITE_SHOWCASES.map((s) => s.filmstripImage),
+    ];
+    const cancelImmediate = preloadImageUrls(immediateLobbyImages, immediateLobbyImages.length);
+    let cancelIdleImages: (() => void) | undefined;
+    let cancelled = false;
 
     const timerId = window.setTimeout(() => {
-      cancelIdle = preloadImageUrls(
-        [
-          SIZZLE_STATIC.hero,
-          SIZZLE_GALLERY_DISHES[0].image,
-          SIZZLE_CHEFS[0].image,
-          SIZZLE_KITCHEN_TOUR[0].image,
-          ATELIER_ADVISOR_IMAGE,
-          ...ATELIER_RESIDENCES.map((r) => r.image),
-          ...SIZZLE_GALLERY_DISHES.slice(1, 4).map((d) => d.image),
-          ...SIZZLE_CHEFS.slice(1, 3).map((c) => c.image),
-          ...SIZZLE_KITCHEN_TOUR.slice(1, 3).map((k) => k.image),
-          SIZZLE_STATIC.plateBase,
-          SIZZLE_STATIC.diningRoom,
-        ],
-        4
+      if (cancelled) return;
+      void Promise.all([
+        loadCinematographicRoomPage(),
+        loadVeronicaSellsPage(),
+        loadFunnelMintPage(),
+        loadSizzleHutPage(),
+        loadAtelierEstatesPage(),
+      ]);
+
+      void Promise.all([import('./data/sizzleData'), import('./data/atelierData')]).then(
+        ([sizzleMod, atelierMod]) => {
+          if (cancelled) return;
+          cancelIdleImages = preloadImageUrls(
+            [
+              ...ALL_REEL_IMAGES,
+              sizzleMod.SIZZLE_STATIC.hero,
+              sizzleMod.SIZZLE_GALLERY_DISHES[0].image,
+              sizzleMod.SIZZLE_CHEFS[0].image,
+              sizzleMod.SIZZLE_KITCHEN_TOUR[0].image,
+              atelierMod.ATELIER_ADVISOR_IMAGE,
+              ...atelierMod.ATELIER_RESIDENCES.map((r) => r.image),
+            ],
+            4
+          );
+        }
       );
-    }, 900);
+    }, 650);
 
     return () => {
-      cancelReel();
+      cancelled = true;
+      cancelImmediate();
       window.clearTimeout(timerId);
-      cancelIdle?.();
+      cancelIdleImages?.();
     };
   }, []);
 
@@ -640,7 +668,17 @@ export default function App() {
             onResetToHome={handleResetToHome}
           >
             <div key={topSection} className="page-enter min-h-screen w-full">
-              {renderActivePage()}
+              <Suspense
+                fallback={
+                  <div
+                    className="min-h-screen w-full"
+                    style={{ backgroundColor: effectiveBg }}
+                    aria-busy="true"
+                  />
+                }
+              >
+                {renderActivePage()}
+              </Suspense>
             </div>
           </PageErrorBoundary>
         </div>

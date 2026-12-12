@@ -43,7 +43,7 @@ export interface RouteMeta {
 export const REEL_INTERVAL_MS = 2800; // Cinema Lobby & Parallel Screening Wall (2.8s)
 export const PROFILE_CYCLE_MS = 3500; // Cinema Lobby Profile Menu auto-cycle (3.5s)
 export const SIZZLE_CYCLE_MS = 1500; // Sizzle Hut parallel gallery, chefs & live kitchen tour (1.5s)
-export const WIPE_DURATION_MS = 320; // Filmic cross-route wipe transition
+export const WIPE_DURATION_MS = 180; // Filmic cross-route wipe transition
 
 // User's uploaded portrait with hallway background cleanly removed (transparent cutout PNG)
 export const PORTRAIT_IMAGE = '/assets/uploads/nnadozie_portrait_cutout.png';

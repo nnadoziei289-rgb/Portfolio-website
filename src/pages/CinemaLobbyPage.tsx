@@ -577,10 +577,10 @@ export function CinemaLobbyPage({
             <div className="relative isolate lg:col-span-4 order-2 lg:order-1 flex flex-col items-center lg:items-start lg:pb-10">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-5 left-1/2 -translate-x-1/2 lg:left-0 lg:translate-x-0 w-72 h-28 rounded-full blur-3xl opacity-70 -z-10"
+                className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 lg:left-0 lg:translate-x-0 w-96 h-40 opacity-65 -z-10"
                 style={{
                   background:
-                    'linear-gradient(90deg, rgba(124,138,255,0.45) 0%, rgba(108,211,247,0.36) 55%, rgba(224,194,146,0.28) 100%)',
+                    'radial-gradient(closest-side, rgba(116,134,255,0.38) 0%, rgba(108,211,247,0.18) 55%, transparent 100%)',
                 }}
               />
               <div className="grid grid-cols-3 gap-2.5 w-full max-w-md lg:max-w-sm">
@@ -665,35 +665,37 @@ export function CinemaLobbyPage({
           onMouseLeave={() => setIsProfileHovered(false)}
           className="relative isolate scroll-mt-24 flex flex-col gap-6"
         >
-          {/* Soft luminous orbs behind the grid so frosted glass visibly refracts color */}
+          {/* Soft luminous radial glows behind the grid (zero Gaussian blur pass) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-20 bottom-0 -z-10 overflow-visible"
+            className="pointer-events-none absolute inset-x-0 top-12 bottom-0 -z-10 overflow-visible"
           >
             <div
-              className="absolute left-[8%] top-[18%] w-72 h-44 rounded-full blur-[72px] transition-colors duration-700"
+              className="absolute left-[2%] top-[6%] w-96 h-72 transition-opacity duration-500"
               style={{
-                backgroundColor:
+                background:
                   profileTab === 0
-                    ? 'rgba(116, 130, 255, 0.34)'
+                    ? 'radial-gradient(closest-side, rgba(116, 130, 255, 0.32), transparent)'
                     : profileTab === 1
-                      ? 'rgba(224, 194, 146, 0.28)'
-                      : 'rgba(108, 211, 247, 0.32)',
+                      ? 'radial-gradient(closest-side, rgba(224, 194, 146, 0.26), transparent)'
+                      : 'radial-gradient(closest-side, rgba(108, 211, 247, 0.30), transparent)',
               }}
             />
             <div
-              className="absolute left-[44%] top-[34%] w-80 h-40 rounded-full blur-[78px]"
-              style={{ backgroundColor: 'rgba(82, 102, 232, 0.28)' }}
+              className="absolute left-[38%] top-[22%] w-[26rem] h-64"
+              style={{
+                background: 'radial-gradient(closest-side, rgba(82, 102, 232, 0.26), transparent)',
+              }}
             />
             <div
-              className="absolute right-[8%] top-[12%] w-64 h-44 rounded-full blur-[72px] transition-colors duration-700"
+              className="absolute right-[2%] top-[4%] w-80 h-68 transition-opacity duration-500"
               style={{
-                backgroundColor:
+                background:
                   profileTab === 0
-                    ? 'rgba(108, 211, 247, 0.24)'
+                    ? 'radial-gradient(closest-side, rgba(108, 211, 247, 0.22), transparent)'
                     : profileTab === 1
-                      ? 'rgba(126, 138, 252, 0.3)'
-                      : 'rgba(136, 144, 255, 0.32)',
+                      ? 'radial-gradient(closest-side, rgba(126, 138, 252, 0.28), transparent)'
+                      : 'radial-gradient(closest-side, rgba(136, 144, 255, 0.30), transparent)',
               }}
             />
           </div>
