@@ -161,7 +161,7 @@ export function AtelierEstatesPage({
         ...ATELIER_RESIDENCES.map((r) => r.image),
         ...ATELIER_RESIDENCES.flatMap((r) => r.rooms.map((rm) => rm.img)),
       ],
-      7
+      12
     );
   }, []);
 
@@ -594,6 +594,7 @@ export function AtelierEstatesPage({
                       <MediaImage
                         src={res.image}
                         alt={res.title}
+                        priority
                         fallbackTone="atelier"
                         fallbackLabel={res.title}
                         className={`w-full h-full object-cover transition-all duration-500 ${lightCfg.filterClass}`}
@@ -1177,6 +1178,7 @@ export function AtelierEstatesPage({
                                 <MediaImage
                                   src={rm.img}
                                   alt={`${house.title} — ${rm.label}`}
+                                  priority={rmIdx === 0 || isRoomActive}
                                   fallbackTone="atelier"
                                   fallbackLabel={`${house.title} · ${rm.label}`}
                                   className={`w-full h-full object-cover ${lightCfg.filterClass}`}
@@ -1244,7 +1246,7 @@ export function AtelierEstatesPage({
                     <div
                       key={`${activeTourHouse.id}-${room.id}`}
                       aria-hidden={!isActive}
-                      className={`absolute inset-0 will-change-opacity transition-opacity duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                      className={`absolute inset-0 will-change-[opacity] transition-opacity duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                         isActive ? 'opacity-100 z-[5]' : 'opacity-0 z-0 pointer-events-none'
                       }`}
                     >
@@ -1259,6 +1261,7 @@ export function AtelierEstatesPage({
                         <MediaImage
                           src={room.img}
                           alt={`${activeTourHouse.title} — ${room.specTitle}`}
+                          priority={idx === 0 || isActive}
                           fallbackTone="atelier"
                           fallbackLabel={`${activeTourHouse.title} — ${room.specTitle}`}
                           className={`w-full h-full object-cover ${lightCfg.filterClass}`}

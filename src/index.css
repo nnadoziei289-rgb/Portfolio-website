@@ -393,37 +393,28 @@
 .cinema-scene {
   position: absolute;
   inset: 0;
+  z-index: 0;
   opacity: 0;
-  visibility: hidden;
   backface-visibility: hidden;
   transform: translate3d(10px, 0, 0);
   transition:
     opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0s linear 700ms;
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
   pointer-events: none;
 }
 
 .cinema-scene.is-active {
+  z-index: 2;
   opacity: 1;
-  visibility: visible;
   transform: translate3d(0, 0, 0);
-  transition:
-    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0s linear 0s;
   pointer-events: auto;
 }
 
 .cinema-scene.is-exiting {
+  z-index: 1;
   opacity: 0;
-  visibility: hidden;
   transform: translate3d(-10px, 0, 0);
-  transition:
-    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0s linear 700ms;
   pointer-events: none;
 }
 
@@ -658,10 +649,26 @@
   animation: panelFadeUp 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Active Live Tour Spotlight Cue (non-blocking ring on focused section) */
+/* Active Live Tour Spotlight Cue (non-blocking ring blended to active website palette) */
 .tour-spotlight-target {
   box-shadow: 0 0 0 2px rgba(108, 211, 247, 0.72), 0 0 36px rgba(108, 211, 247, 0.22);
   transition: box-shadow 350ms ease;
+}
+
+[data-theme="veronica"] .tour-spotlight-target {
+  box-shadow: 0 0 0 2px rgba(198, 192, 255, 0.75), 0 0 36px rgba(112, 99, 236, 0.28);
+}
+
+[data-theme="funnelmint"] .tour-spotlight-target {
+  box-shadow: 0 0 0 2px rgba(73, 252, 222, 0.75), 0 0 36px rgba(73, 252, 222, 0.22);
+}
+
+[data-theme="sizzle"] .tour-spotlight-target {
+  box-shadow: 0 0 0 2px rgba(215, 117, 95, 0.82), 0 0 36px rgba(230, 153, 104, 0.28);
+}
+
+[data-theme="atelier"] .tour-spotlight-target {
+  box-shadow: 0 0 0 2px rgba(181, 154, 109, 0.85), 0 0 36px rgba(181, 154, 109, 0.26);
 }
 
 /* Hide scrollbars inside horizontal pill switcher cleanly */

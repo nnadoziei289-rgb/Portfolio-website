@@ -155,12 +155,14 @@ export function CinematographicRoomPage({
                   {site.images.map((frame, i) => {
                     const isActive = i === activeIdx;
                     const isExiting = i === prevIdx && prevIdx !== activeIdx;
-                    if (!isActive && !isExiting) return null;
 
                     return (
                       <div
                         key={frame.src}
-                        className={`cinema-scene ${isActive ? 'is-active' : 'is-exiting'}`}
+                        aria-hidden={!isActive}
+                        className={`cinema-scene ${
+                          isActive ? 'is-active' : isExiting ? 'is-exiting' : ''
+                        }`}
                       >
                         <MediaImage
                           src={frame.src}
@@ -169,7 +171,7 @@ export function CinematographicRoomPage({
                           fallbackTone={
                             site.index === 1 ? 'mint' : site.index === 2 ? 'warm' : 'dark'
                           }
-                          priority={i === 0}
+                          priority={i <= 1 || isActive}
                           className="w-full h-full object-cover"
                         />
                       </div>

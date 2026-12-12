@@ -266,7 +266,7 @@ function WorksMenuDropdown({
               </span>
             </button>
 
-            {/* 3. Sizzle Hut */}
+            {/* 3. Sizzle Hut — Roasted Timber & Terracotta Ember (#2A1B12, #5C1809, #E69968) */}
             <button
               type="button"
               role="menuitem"
@@ -275,7 +275,7 @@ function WorksMenuDropdown({
                 setOpen(false);
                 onNavigate('/sizzle-hut');
               }}
-              className="group w-full text-left rounded-xl px-4 py-3 bg-[#FFF8F5] hover:bg-[#FFF1EA] border border-[#DBC1BB] hover:border-[#5C1809] shadow-[0_6px_20px_rgba(42,27,18,0.28)] transition-all flex items-center justify-between gap-3"
+              className="group w-full text-left rounded-xl px-4 py-3 bg-gradient-to-r from-[#2A1B12] via-[#5C1809] to-[#7A2E1D] border border-[#E69968]/50 hover:border-[#E69968] shadow-[0_6px_20px_rgba(42,27,18,0.45)] transition-all flex items-center justify-between gap-3"
             >
               <div className="flex items-center gap-2.5 min-w-0">
                 <img
@@ -283,26 +283,26 @@ function WorksMenuDropdown({
                   alt=""
                   aria-hidden="true"
                   referrerPolicy="no-referrer"
-                  className="w-9 h-9 rounded-full object-cover border border-[#DBC1BB] shrink-0"
+                  className="w-9 h-9 rounded-full object-cover border border-[#E69968]/60 shrink-0"
                 />
                 <div className="min-w-0 flex flex-col">
-                  <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#B84C35]">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#E69968]">
                     Wood-Fired Kitchen
                   </span>
-                  <span className="t-headline text-xl font-bold leading-tight text-[#5C1809] truncate">
+                  <span className="t-headline text-xl font-bold leading-tight text-[#FFF8F5] truncate">
                     Sizzle Hut
                   </span>
-                  <span className="text-[11px] text-[#55423E] truncate">
+                  <span className="text-[11px] text-[#F2DFD5]/85 truncate">
                     Menu · Order Online · Reservations
                   </span>
                 </div>
               </div>
-              <span className="w-8 h-8 rounded-[10px] bg-[#5C1809] text-[#FFF8F5] flex items-center justify-center shrink-0 group-hover:translate-x-0.5 transition-transform">
+              <span className="w-8 h-8 rounded-[10px] bg-[#D7755F] text-[#1C110B] flex items-center justify-center shrink-0 group-hover:translate-x-0.5 transition-transform">
                 <ArrowForwardIcon className="w-4 h-4" />
               </span>
             </button>
 
-            {/* 4. Atelier Estates */}
+            {/* 4. Atelier Estates — Architectural Obsidian & Aged Brass (#161616, #B59A6D) */}
             <button
               type="button"
               role="menuitem"
@@ -311,20 +311,20 @@ function WorksMenuDropdown({
                 setOpen(false);
                 onNavigate('/atelier-estates');
               }}
-              className="group w-full text-left rounded-[4px] px-4 py-3 bg-[#F9F8F6] hover:bg-[#EAE5DC] border border-[#DCD6CC] hover:border-[#B59A6D] shadow-[0_6px_20px_rgba(0,0,0,0.28)] transition-all flex items-center justify-between gap-3"
+              className="group w-full text-left rounded-[4px] px-4 py-3 bg-gradient-to-r from-[#161616] via-[#24211B] to-[#342C1F] border border-[#B59A6D]/50 hover:border-[#B59A6D] shadow-[0_6px_20px_rgba(0,0,0,0.42)] transition-all flex items-center justify-between gap-3"
             >
               <div className="min-w-0 flex flex-col gap-0.5">
-                <span className="t-mono text-[10px] uppercase tracking-[0.16em] text-[#715B34]">
+                <span className="t-mono text-[10px] uppercase tracking-[0.16em] text-[#B59A6D]">
                   Luxury Real Estate
                 </span>
-                <span className="t-headline text-[21px] font-normal leading-tight text-[#161616] truncate">
+                <span className="t-headline text-[21px] font-normal leading-tight text-[#F9F8F6] truncate">
                   Atelier Estates
                 </span>
-                <span className="text-[11px] text-[#494740] truncate">
+                <span className="text-[11px] text-[#EAE5DC]/80 truncate">
                   Residences · Compare · Virtual Tours
                 </span>
               </div>
-              <span className="w-8 h-8 rounded-[3px] bg-[#161616] text-[#B59A6D] border border-[#B59A6D]/50 flex items-center justify-center shrink-0 group-hover:translate-x-0.5 transition-transform">
+              <span className="w-8 h-8 rounded-[3px] bg-[#B59A6D] text-[#161616] flex items-center justify-center shrink-0 group-hover:translate-x-0.5 transition-transform">
                 <ArrowForwardIcon className="w-4 h-4" />
               </span>
             </button>
@@ -1006,7 +1006,7 @@ export function CinemaLobbyPage({
             {SITE_SHOWCASES.map((site, idx) => {
               const isActive = currentScene === idx;
               const isExiting = exitingScene === idx && !isActive;
-              const frame = site.images[imageCursors[idx]] ?? site.images[0];
+              const frameCursor = imageCursors[idx] ?? 0;
               const tone =
                 idx === 0
                   ? 'veronica'
@@ -1026,22 +1026,37 @@ export function CinemaLobbyPage({
                   }`}
                 >
                   <div className={`absolute inset-0 bg-gradient-to-br ${site.fallbackGradient}`}>
-                    <MediaImage
-                      src={frame.src}
-                      alt={frame.alt}
-                      fallbackTone={tone}
-                      fallbackLabel={`${site.name} — ${site.tagline}`}
-                      className="w-full h-full object-cover"
-                    />
+                    {site.images.map((frame, frameIdx) => {
+                      const isFrameVisible = frameIdx === frameCursor;
+                      return (
+                        <div
+                          key={frame.src}
+                          aria-hidden={!isFrameVisible}
+                          className={`absolute inset-0 transition-opacity duration-700 ease-out ${
+                            isFrameVisible ? 'opacity-100 z-[2]' : 'opacity-0 z-[1] pointer-events-none'
+                          }`}
+                        >
+                          <MediaImage
+                            src={frame.src}
+                            alt={frame.alt}
+                            fallbackTone={tone}
+                            fallbackLabel={`${site.name} — ${site.tagline}`}
+                            priority={frameIdx === 0 || (isActive && isFrameVisible)}
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                      );
+                    })}
                   </div>
 
                   {/* Readability scrim over lower third */}
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#090D1F]/94 via-[#090D1F]/42 to-[#090D1F]/18"
+                    className="absolute inset-0 z-[3] bg-gradient-to-t from-[#090D1F]/94 via-[#090D1F]/42 to-[#090D1F]/18"
                   />
 
-                  <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8 lg:p-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                  <div className="relative z-[4] h-full flex items-end">
+                    <div className="w-full p-5 sm:p-8 lg:p-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
                     <div className="flex flex-col gap-1.5 max-w-2xl">
                       <span className="t-mono text-[11px] uppercase tracking-[0.16em] text-[#DEE1FB]/85">
                         {site.categoryLabel}
@@ -1066,6 +1081,7 @@ export function CinemaLobbyPage({
                       <span>Visit Website</span>
                       <ArrowForwardIcon className="w-4 h-4" />
                     </button>
+                    </div>
                   </div>
                 </div>
               );
@@ -1133,6 +1149,7 @@ export function CinemaLobbyPage({
                       alt={site.filmstripAlt}
                       fallbackTone={tone}
                       fallbackLabel={site.code}
+                      priority
                       className="w-full h-full object-cover"
                     />
                     <span

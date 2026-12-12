@@ -185,7 +185,7 @@ export function SizzleHutPage({
         ...SIZZLE_MENU_ITEMS.map((m) => m.image),
         ...SIZZLE_SEATING_AREAS.map((a) => a.image),
       ],
-      6
+      12
     );
   }, []);
 
@@ -570,7 +570,7 @@ export function SizzleHutPage({
                       <div
                         key={dish.id}
                         aria-hidden={!isActive}
-                        className={`absolute inset-0 will-change-[opacity,transform] transition-[opacity,transform] duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        className={`absolute inset-0 will-change-[opacity,transform] transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                           isActive
                             ? 'opacity-100 scale-100 z-10'
                             : 'opacity-0 scale-[1.03] z-0 pointer-events-none'
@@ -579,7 +579,7 @@ export function SizzleHutPage({
                         <MediaImage
                           src={dish.image}
                           alt={dish.alt}
-                          priority={idx === 0}
+                          priority={idx === 0 || isActive}
                           fallbackTone="sizzle"
                           fallbackLabel={dish.title}
                           className="w-full h-full object-cover"
@@ -629,7 +629,7 @@ export function SizzleHutPage({
                       <div
                         key={chef.name}
                         aria-hidden={!isActive}
-                        className={`absolute inset-0 will-change-[opacity,transform] transition-[opacity,transform] duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        className={`absolute inset-0 will-change-[opacity,transform] transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                           isActive
                             ? 'opacity-100 scale-100 z-10'
                             : 'opacity-0 scale-[1.03] z-0 pointer-events-none'
@@ -638,7 +638,7 @@ export function SizzleHutPage({
                         <MediaImage
                           src={chef.image}
                           alt={chef.name}
-                          priority={idx === 0}
+                          priority={idx === 0 || isActive}
                           fallbackTone="sizzle"
                           fallbackLabel={chef.name}
                           className="w-full h-full object-cover object-top"
@@ -712,7 +712,7 @@ export function SizzleHutPage({
                     <div
                       key={station.chip}
                       aria-hidden={!isActive}
-                      className={`absolute inset-0 will-change-[opacity,transform] transition-[opacity,transform] duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      className={`absolute inset-0 will-change-[opacity,transform] transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                         isActive
                           ? 'opacity-100 scale-100 z-[5]'
                           : 'opacity-0 scale-[1.03] z-0 pointer-events-none'
@@ -721,7 +721,7 @@ export function SizzleHutPage({
                       <MediaImage
                         src={station.image}
                         alt={station.alt}
-                        priority={idx === 0}
+                        priority={idx === 0 || isActive}
                         fallbackTone="sizzle"
                         fallbackLabel={station.title}
                         className="w-full h-full object-cover"

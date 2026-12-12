@@ -128,6 +128,7 @@ export function MediaImage({
       loading={priority ? 'eager' : loading}
       decoding={priority ? 'sync' : decoding}
       fetchPriority={priority ? 'high' : fetchPriority}
+      data-loaded={loaded ? 'true' : 'false'}
       style={style}
       onLoad={() => {
         markImageCached(activeSrc);
@@ -141,9 +142,7 @@ export function MediaImage({
           setFailed(true);
         }
       }}
-      className={`${
-        /\btransition-/.test(className) ? '' : 'transition-opacity duration-300 ease-out '
-      }${priority || loaded ? 'opacity-100' : 'opacity-0'} ${className}`}
+      className={`opacity-100 ${className}`}
     />
   );
 }

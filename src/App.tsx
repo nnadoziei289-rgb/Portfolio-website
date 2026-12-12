@@ -29,6 +29,7 @@ import { preloadImageUrls } from './utils/preloadImages';
 
 const TOUR_SESSION_KEY = 'portfolio_tour_active';
 const TOAST_DURATION_MS = 3800;
+const SOCIAL_CARD_IMAGE = '/assets/portfolio-x-card.jpg';
 
 function readInitialRoute(): PageRoute {
   if (typeof window === 'undefined') return '/';
@@ -413,13 +414,14 @@ export default function App() {
 
     const origin = window.location.origin;
     const canonicalUrl = `${origin}${route}`;
-    const absoluteImage = `${origin}${PORTRAIT_IMAGE}`;
+    const absoluteImage = `${origin}${SOCIAL_CARD_IMAGE}`;
 
     setCanonicalLink(canonicalUrl);
     setMetaTag('property', 'og:title', activeMeta.title);
     setMetaTag('property', 'og:description', activeMeta.description);
     setMetaTag('property', 'og:url', canonicalUrl);
     setMetaTag('property', 'og:image', absoluteImage);
+    setMetaTag('property', 'og:image:secure_url', absoluteImage);
     setMetaTag('name', 'twitter:title', activeMeta.title);
     setMetaTag('name', 'twitter:description', activeMeta.description);
     setMetaTag('name', 'twitter:image', absoluteImage);
@@ -488,7 +490,9 @@ export default function App() {
       if (!target) return;
       target.classList.add('tour-spotlight-target');
       if (shouldScroll) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const rect = target.getBoundingClientRect();
+        const block = rect.height > window.innerHeight * 0.72 ? 'start' : 'center';
+        target.scrollIntoView({ behavior: 'smooth', block });
       }
     }, 360);
 
@@ -657,6 +661,7 @@ export default function App() {
 
         <PortfolioSwitcher
           activeRoute={topSection}
+          currentRoute={route}
           onNavigate={(nextRoute) => navigateWithWipe(nextRoute, { keepTour: false })}
           onOpenZoom={() => setZoomOpen(true)}
           tourActive={tourActive}

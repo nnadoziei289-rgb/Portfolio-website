@@ -71,16 +71,16 @@ export function preloadImageUrls(urls: readonly string[], priorityCount = 6): ()
 
   const pump = () => {
     if (cancelled || cursor >= rest.length) return;
-    const batch = rest.slice(cursor, cursor + 4);
-    cursor += 4;
+    const batch = rest.slice(cursor, cursor + 6);
+    cursor += 6;
     void Promise.all(batch.map((src) => loadSingleImage(src, false))).then(() => {
       if (!cancelled && cursor < rest.length) {
-        timerId = window.setTimeout(pump, 50);
+        timerId = window.setTimeout(pump, 40);
       }
     });
   };
 
-  timerId = window.setTimeout(pump, 60);
+  timerId = window.setTimeout(pump, 40);
 
   return () => {
     cancelled = true;

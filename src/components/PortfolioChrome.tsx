@@ -20,28 +20,28 @@ import {
 const ACCENT_DOT_CLASS: Record<TopSectionRoute, string> = {
   '/': 'bg-[#C3C0FF]',
   '/cinema-room': 'bg-[#6CD3F7]',
-  '/veronica-sells': 'bg-[#C3C0FF]',
+  '/veronica-sells': 'bg-[#C6C0FF]',
   '/funnelmint': 'bg-[#49FCDE]',
-  '/sizzle-hut': 'bg-[#EFC377]',
-  '/atelier-estates': 'bg-[#5CD995]',
+  '/sizzle-hut': 'bg-[#D7755F]',
+  '/atelier-estates': 'bg-[#B59A6D]',
 };
 
 const ACCENT_TEXT_CLASS: Record<TopSectionRoute, string> = {
   '/': 'text-[#C3C0FF]',
   '/cinema-room': 'text-[#6CD3F7]',
-  '/veronica-sells': 'text-[#C3C0FF]',
+  '/veronica-sells': 'text-[#C6C0FF]',
   '/funnelmint': 'text-[#49FCDE]',
-  '/sizzle-hut': 'text-[#EFC377]',
-  '/atelier-estates': 'text-[#5CD995]',
+  '/sizzle-hut': 'text-[#E69968]',
+  '/atelier-estates': 'text-[#B59A6D]',
 };
 
 const ACCENT_BORDER_CLASS: Record<TopSectionRoute, string> = {
   '/': 'border-[#C3C0FF]/70',
   '/cinema-room': 'border-[#6CD3F7]/70',
-  '/veronica-sells': 'border-[#C3C0FF]/70',
+  '/veronica-sells': 'border-[#C6C0FF]/70',
   '/funnelmint': 'border-[#49FCDE]/70',
-  '/sizzle-hut': 'border-[#EFC377]/70',
-  '/atelier-estates': 'border-[#5CD995]/70',
+  '/sizzle-hut': 'border-[#D7755F]/80',
+  '/atelier-estates': 'border-[#B59A6D]/80',
 };
 
 const DWELL_DURATION_CLASS: Record<number, string> = {
@@ -52,8 +52,189 @@ const DWELL_DURATION_CLASS: Record<number, string> = {
   6000: '[animation:tourDwellSweep_6000ms_linear_forwards]',
 };
 
+interface SwitcherTheme {
+  bar: string;
+  activeBtn: string;
+  activeDot: string;
+  inactiveBtn: string;
+  divider: string;
+  allPagesBtn: string;
+  allPagesIcon: string;
+  tourBtn: string;
+  tourBar: string;
+  tourPulseRunning: string;
+  tourPulsePaused: string;
+  tourBadge: string;
+  tourCueText: string;
+  tourPausedText: string;
+  tourStepBtn: string;
+  tourPlayBtn: string;
+  tourExitBtn: string;
+  tourTrack: string;
+  tourFill: string;
+}
+
+function getSwitcherTheme(activeRoute: PageRoute): SwitcherTheme {
+  const top = getTopSectionRoute(activeRoute);
+
+  if (top === '/sizzle-hut') {
+    return {
+      bar: 'bg-[#FFF8F5]/95 border-[#C69A91] text-[#231A14] shadow-[0_18px_48px_rgba(42,27,18,0.22)]',
+      activeBtn: 'bg-[#5C1809] text-[#FFF8F5] font-semibold shadow-sm',
+      activeDot: 'bg-[#E69968]',
+      inactiveBtn: 'text-[#3B2A26] font-medium hover:text-[#5C1809] hover:bg-[#FDEAE0]',
+      divider: 'bg-[#DBC1BB]',
+      allPagesBtn:
+        'bg-[#FDEAE0] hover:bg-[#FECDB7] border border-[#C69A91] text-[#5C1809]',
+      allPagesIcon: 'text-[#7A2E1D]',
+      tourBtn: 'bg-[#D7755F] text-[#1C110B] hover:bg-[#C6634D]',
+      tourBar:
+        'bg-[#2A1B12]/96 border-2 border-[#E69968]/75 shadow-[0_20px_56px_rgba(28,17,11,0.72)] text-[#FFF8F5]',
+      tourPulseRunning: 'bg-[#E69968] animate-pulse',
+      tourPulsePaused: 'bg-[#D7755F]',
+      tourBadge: 'bg-[#E69968] text-[#1C110B]',
+      tourCueText: 'text-[#FFF8F5]',
+      tourPausedText: 'text-[#E69968]',
+      tourStepBtn: 'bg-white/10 border border-[#E69968]/35 text-[#FFF8F5] hover:bg-white/20',
+      tourPlayBtn: 'bg-[#5C1809] border border-[#E69968]/60 text-[#FFF8F5]',
+      tourExitBtn: 'text-[#FFF8F5] bg-white/12 hover:bg-white/22 border border-[#E69968]/40',
+      tourTrack: 'bg-white/14',
+      tourFill: 'bg-[#E69968]',
+    };
+  }
+
+  if (top === '/atelier-estates') {
+    if (activeRoute === '/atelier-estates/tour') {
+      return {
+        bar: 'bg-[#161616]/95 border-[#B59A6D]/55 text-[#F9F8F6] shadow-[0_18px_50px_rgba(0,0,0,0.72)]',
+        activeBtn: 'bg-[#B59A6D] text-[#161616] font-semibold shadow-sm',
+        activeDot: 'bg-[#161616]',
+        inactiveBtn: 'text-[#EAE5DC] font-medium hover:text-white hover:bg-white/14',
+        divider: 'bg-white/20',
+        allPagesBtn:
+          'bg-white/10 hover:bg-white/20 border border-white/25 text-[#F9F8F6]',
+        allPagesIcon: 'text-[#B59A6D]',
+        tourBtn: 'bg-[#B59A6D] text-[#161616] hover:bg-[#C6AC7E]',
+        tourBar:
+          'bg-[#161616]/96 border-2 border-[#B59A6D]/80 shadow-[0_20px_56px_rgba(0,0,0,0.78)] text-[#F9F8F6]',
+        tourPulseRunning: 'bg-[#B59A6D] animate-pulse',
+        tourPulsePaused: 'bg-[#EAE5DC]',
+        tourBadge: 'bg-[#B59A6D] text-[#161616]',
+        tourCueText: 'text-[#F9F8F6]',
+        tourPausedText: 'text-[#B59A6D]',
+        tourStepBtn: 'bg-white/10 border border-white/25 text-[#F9F8F6] hover:bg-white/22',
+        tourPlayBtn: 'bg-[#F9F8F6] text-[#161616]',
+        tourExitBtn: 'text-[#F9F8F6] bg-white/12 hover:bg-white/22 border border-white/30',
+        tourTrack: 'bg-white/14',
+        tourFill: 'bg-[#B59A6D]',
+      };
+    }
+
+    return {
+      bar: 'bg-[#F9F8F6]/95 border-[#C9C1B5] text-[#161616] shadow-[0_18px_48px_rgba(22,22,22,0.16)]',
+      activeBtn: 'bg-[#161616] text-[#B59A6D] font-semibold shadow-sm',
+      activeDot: 'bg-[#B59A6D]',
+      inactiveBtn: 'text-[#2B2924] font-medium hover:text-[#161616] hover:bg-[#EAE5DC]',
+      divider: 'bg-[#DCD6CC]',
+      allPagesBtn:
+        'bg-[#EAE5DC] hover:bg-[#DFD8CB] border border-[#C9C1B5] text-[#161616]',
+      allPagesIcon: 'text-[#715B34]',
+      tourBtn: 'bg-[#B59A6D] text-[#161616] hover:bg-[#A5885B]',
+      tourBar:
+        'bg-[#F9F8F6]/96 border-2 border-[#B59A6D] shadow-[0_20px_56px_rgba(22,22,22,0.22)] text-[#161616]',
+      tourPulseRunning: 'bg-[#B59A6D] animate-pulse',
+      tourPulsePaused: 'bg-[#715B34]',
+      tourBadge: 'bg-[#161616] text-[#B59A6D]',
+      tourCueText: 'text-[#161616]',
+      tourPausedText: 'text-[#715B34]',
+      tourStepBtn: 'bg-[#EAE5DC] border border-[#C9C1B5] text-[#161616] hover:bg-[#DFD8CB]',
+      tourPlayBtn: 'bg-[#B59A6D] text-[#161616]',
+      tourExitBtn: 'text-[#161616] bg-[#EAE5DC] hover:bg-[#DFD8CB] border border-[#C9C1B5]',
+      tourTrack: 'bg-[#DCD6CC]',
+      tourFill: 'bg-[#B59A6D]',
+    };
+  }
+
+  if (top === '/veronica-sells') {
+    return {
+      bar: 'bg-[#1A1837]/94 border-[#C6C0FF]/40 text-[#E3DFFF] shadow-[0_18px_50px_rgba(12,9,42,0.72)]',
+      activeBtn: 'bg-[#C6C0FF] text-[#18008F] font-semibold shadow-sm',
+      activeDot: 'bg-[#18008F]',
+      inactiveBtn: 'text-[#EAE7FF] font-medium hover:text-white hover:bg-white/14',
+      divider: 'bg-[#474554]/80',
+      allPagesBtn:
+        'bg-[#282647] hover:bg-[#36345C] border border-[#6C698A] text-[#E3DFFF]',
+      allPagesIcon: 'text-[#C6C0FF]',
+      tourBtn: 'bg-[#FFB4A2] text-[#5C1908] hover:bg-[#FFC4B5]',
+      tourBar:
+        'bg-[#1A1837]/96 border-2 border-[#C6C0FF]/70 shadow-[0_20px_56px_rgba(12,9,42,0.82)] text-[#E3DFFF]',
+      tourPulseRunning: 'bg-[#FFB4A2] animate-pulse',
+      tourPulsePaused: 'bg-[#C6C0FF]',
+      tourBadge: 'bg-[#C6C0FF] text-[#18008F]',
+      tourCueText: 'text-[#E3DFFF]',
+      tourPausedText: 'text-[#FFB4A2]',
+      tourStepBtn: 'bg-[#282647] border border-[#6C698A] text-[#E3DFFF] hover:bg-[#36345C]',
+      tourPlayBtn: 'bg-[#FFB4A2] text-[#5C1908]',
+      tourExitBtn: 'text-[#E3DFFF] bg-[#282647] hover:bg-[#36345C] border border-[#6C698A]',
+      tourTrack: 'bg-white/12',
+      tourFill: 'bg-[#FFB4A2]',
+    };
+  }
+
+  if (top === '/funnelmint') {
+    return {
+      bar: 'bg-[#151D1B]/94 border-[#49FCDE]/40 text-[#DCE4E1] shadow-[0_18px_50px_rgba(8,16,14,0.75)]',
+      activeBtn: 'bg-[#49FCDE] text-[#00382F] font-semibold shadow-sm',
+      activeDot: 'bg-[#00382F]',
+      inactiveBtn: 'text-[#DCE4E1] font-medium hover:text-[#49FCDE] hover:bg-white/10',
+      divider: 'bg-[#3B4A46]',
+      allPagesBtn:
+        'bg-[#19211F] hover:bg-[#242C29] border border-[#3B4A46] text-[#DCE4E1]',
+      allPagesIcon: 'text-[#49FCDE]',
+      tourBtn: 'bg-[#49FCDE] text-[#00382F] hover:bg-[#6BFFE7]',
+      tourBar:
+        'bg-[#151D1B]/96 border-2 border-[#49FCDE]/75 shadow-[0_20px_56px_rgba(8,16,14,0.84)] text-[#DCE4E1]',
+      tourPulseRunning: 'bg-[#49FCDE] animate-pulse',
+      tourPulsePaused: 'bg-[#2EE59D]',
+      tourBadge: 'bg-[#49FCDE] text-[#00382F]',
+      tourCueText: 'text-[#DCE4E1]',
+      tourPausedText: 'text-[#49FCDE]',
+      tourStepBtn: 'bg-[#19211F] border border-[#3B4A46] text-[#DCE4E1] hover:bg-[#242C29]',
+      tourPlayBtn: 'bg-[#49FCDE] text-[#00382F]',
+      tourExitBtn: 'text-[#DCE4E1] bg-[#19211F] hover:bg-[#242C29] border border-[#3B4A46]',
+      tourTrack: 'bg-white/12',
+      tourFill: 'bg-[#49FCDE]',
+    };
+  }
+
+  return {
+    bar: 'bg-[#090D1F]/94 border-white/25 text-[#EEF0FF] shadow-[0_18px_50px_rgba(0,0,0,0.72)]',
+    activeBtn: 'bg-[#C3C0FF] text-[#18008F] font-semibold shadow-sm',
+    activeDot: 'bg-[#18008F]',
+    inactiveBtn: 'text-[#EEF0FF] font-medium hover:text-white hover:bg-white/15',
+    divider: 'bg-white/20',
+    allPagesBtn:
+      'bg-white/10 hover:bg-white/20 border border-white/20 text-white',
+    allPagesIcon: 'text-[#C3C0FF]',
+    tourBtn: 'bg-[#6CD3F7] text-[#032632] hover:bg-[#8BE0FB]',
+    tourBar:
+      'bg-[#090D1F]/96 border-2 border-[#6CD3F7]/75 shadow-[0_20px_56px_rgba(0,0,0,0.78)] text-white',
+    tourPulseRunning: 'bg-[#6CD3F7] animate-pulse',
+    tourPulsePaused: 'bg-[#EFC377]',
+    tourBadge: 'bg-[#6CD3F7] text-[#032632]',
+    tourCueText: 'text-white',
+    tourPausedText: 'text-[#EFC377]',
+    tourStepBtn: 'bg-white/10 border border-white/25 text-white hover:bg-white/22',
+    tourPlayBtn: 'bg-[#C3C0FF] text-[#18008F]',
+    tourExitBtn: 'text-white bg-white/12 hover:bg-white/24 border border-white/30',
+    tourTrack: 'bg-white/12',
+    tourFill: 'bg-[#6CD3F7]',
+  };
+}
+
 interface PortfolioSwitcherProps {
   activeRoute: PageRoute;
+  currentRoute?: PageRoute;
   onNavigate: (route: PageRoute) => void;
   onOpenZoom: () => void;
   tourActive: boolean;
@@ -72,6 +253,7 @@ interface PortfolioSwitcherProps {
 
 export function PortfolioSwitcher({
   activeRoute,
+  currentRoute,
   onNavigate,
   onOpenZoom,
   tourActive,
@@ -87,6 +269,8 @@ export function PortfolioSwitcher({
   onNextStop,
   onExitTour,
 }: PortfolioSwitcherProps) {
+  const theme = getSwitcherTheme(currentRoute ?? activeRoute);
+
   if (tourActive) {
     const isRunning = tourPlaying && !tourPausedByOverlay;
     const isLastStop = tourStopIndex === TOUR_STOPS.length - 1;
@@ -98,28 +282,34 @@ export function PortfolioSwitcher({
         aria-label="Guided tour controls"
         className="portfolio-chrome fixed bottom-4 left-1/2 -translate-x-1/2 z-[70] max-w-[95vw]"
       >
-        <div className="relative overflow-hidden rounded-full bg-[#090D1F]/96 backdrop-blur-2xl border-2 border-[#6CD3F7]/75 shadow-[0_20px_56px_rgba(0,0,0,0.78)] px-3.5 sm:px-5 py-2 flex items-center gap-2.5 sm:gap-3.5 text-white">
+        <div
+          className={`relative overflow-hidden rounded-full backdrop-blur-2xl px-3.5 sm:px-5 py-2 flex items-center gap-2.5 sm:gap-3.5 transition-colors duration-300 ${theme.tourBar}`}
+        >
           <div className="flex items-center gap-2 min-w-0">
             <span
               className={`w-2.5 h-2.5 rounded-full shrink-0 ${
-                isRunning ? 'bg-[#6CD3F7] animate-pulse' : 'bg-[#EFC377]'
+                isRunning ? theme.tourPulseRunning : theme.tourPulsePaused
               }`}
               aria-hidden="true"
             />
-            <span className="portfolio-chrome-mono text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#6CD3F7] text-[#032632] shrink-0">
+            <span
+              className={`portfolio-chrome-mono text-[11px] font-semibold px-2.5 py-1 rounded-full shrink-0 ${theme.tourBadge}`}
+            >
               Stop {tourStopIndex + 1} of {TOUR_STOPS.length}
             </span>
-            <span className="text-xs sm:text-sm font-medium text-white truncate max-w-[30vw] sm:max-w-[240px]">
+            <span
+              className={`text-xs sm:text-sm font-medium truncate max-w-[30vw] sm:max-w-[240px] ${theme.tourCueText}`}
+            >
               {currentStop.tourCue}
             </span>
             {!isRunning && (
-              <span className="hidden md:inline text-xs font-medium text-[#EFC377] shrink-0">
+              <span className={`hidden md:inline text-xs font-medium shrink-0 ${theme.tourPausedText}`}>
                 Paused
               </span>
             )}
           </div>
 
-          <span className="h-5 w-px bg-white/20 shrink-0" aria-hidden="true" />
+          <span className={`h-5 w-px shrink-0 ${theme.divider}`} aria-hidden="true" />
 
           <div className="flex items-center gap-1.5 shrink-0">
             <button
@@ -127,7 +317,7 @@ export function PortfolioSwitcher({
               onClick={onPrevStop}
               aria-label="Previous tour stop"
               title="Previous stop"
-              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center bg-white/10 border border-white/25 text-white hover:bg-white/22 transition-colors"
+              className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-colors ${theme.tourStepBtn}`}
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -136,7 +326,7 @@ export function PortfolioSwitcher({
               onClick={onToggleTourPlay}
               aria-label={tourPlaying ? 'Pause tour' : 'Resume tour'}
               title={tourPlaying ? 'Pause tour' : 'Resume tour'}
-              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center bg-[#C3C0FF] text-[#18008F] shadow-md hover:opacity-92 transition-opacity"
+              className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shadow-md hover:opacity-92 transition-opacity ${theme.tourPlayBtn}`}
             >
               {tourPlaying ? (
                 <Pause className="w-4 h-4" aria-hidden="true" />
@@ -149,7 +339,7 @@ export function PortfolioSwitcher({
               onClick={onNextStop}
               aria-label={isLastStop ? 'Back to Profile' : 'Next tour stop'}
               title={isLastStop ? 'Back to Profile' : 'Next stop'}
-              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center bg-white/10 border border-white/25 text-white hover:bg-white/22 transition-colors"
+              className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-colors ${theme.tourStepBtn}`}
             >
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -158,7 +348,7 @@ export function PortfolioSwitcher({
               onClick={onExitTour}
               aria-label="Exit guided tour"
               title="Exit Tour"
-              className="ml-0.5 inline-flex items-center gap-1.5 px-3.5 h-9 sm:h-10 rounded-full text-xs font-semibold text-white bg-white/12 hover:bg-white/24 border border-white/30 transition-colors"
+              className={`ml-0.5 inline-flex items-center gap-1.5 px-3.5 h-9 sm:h-10 rounded-full text-xs font-semibold transition-colors ${theme.tourExitBtn}`}
             >
               <X className="w-3.5 h-3.5" aria-hidden="true" />
               <span className="hidden sm:inline">Exit</span>
@@ -166,12 +356,12 @@ export function PortfolioSwitcher({
           </div>
 
           <div
-            className="absolute inset-x-0 bottom-0 h-[3px] bg-white/12 pointer-events-none"
+            className={`absolute inset-x-0 bottom-0 h-[3px] pointer-events-none ${theme.tourTrack}`}
             aria-hidden="true"
           >
             <div
               key={`${currentStop.route}-${dwellRunId}-${dwellDurationMs}`}
-              className={`tour-dwell-bar h-full w-full bg-[#6CD3F7] ${durationClass} ${
+              className={`tour-dwell-bar h-full w-full ${theme.tourFill} ${durationClass} ${
                 isRunning ? '[animation-play-state:running]' : '[animation-play-state:paused]'
               }`}
             />
@@ -186,7 +376,9 @@ export function PortfolioSwitcher({
       aria-label="Portfolio navigation"
       className="portfolio-chrome fixed bottom-4 left-1/2 -translate-x-1/2 z-[70] max-w-[96vw]"
     >
-      <div className="flex items-center gap-1.5 rounded-full bg-[#090D1F]/94 backdrop-blur-2xl border border-white/25 shadow-[0_18px_50px_rgba(0,0,0,0.72)] p-1.5 sm:p-2 overflow-x-auto no-scrollbar">
+      <div
+        className={`flex items-center gap-1.5 rounded-full backdrop-blur-2xl border p-1.5 sm:p-2 overflow-x-auto no-scrollbar transition-colors duration-300 ${theme.bar}`}
+      >
         {TOUR_STOPS.map((stop) => {
           const isActive = stop.route === getTopSectionRoute(activeRoute);
           return (
@@ -196,14 +388,12 @@ export function PortfolioSwitcher({
               onClick={() => onNavigate(stop.route)}
               aria-current={isActive ? 'page' : undefined}
               className={`whitespace-nowrap shrink-0 px-3.5 py-2 min-h-[38px] rounded-full text-xs sm:text-[13px] transition-colors flex items-center gap-2 ${
-                isActive
-                  ? 'bg-[#C3C0FF] text-[#18008F] font-semibold shadow-sm'
-                  : 'text-[#EEF0FF] font-medium hover:text-white hover:bg-white/15'
+                isActive ? theme.activeBtn : theme.inactiveBtn
               }`}
             >
               <span
                 className={`w-2 h-2 rounded-full shrink-0 ${
-                  isActive ? 'bg-[#18008F]' : ACCENT_DOT_CLASS[stop.route]
+                  isActive ? theme.activeDot : ACCENT_DOT_CLASS[stop.route]
                 }`}
                 aria-hidden="true"
               />
@@ -212,22 +402,22 @@ export function PortfolioSwitcher({
           );
         })}
 
-        <span className="h-5 w-px bg-white/20 mx-0.5 shrink-0" aria-hidden="true" />
+        <span className={`h-5 w-px mx-0.5 shrink-0 ${theme.divider}`} aria-hidden="true" />
 
         <button
           type="button"
           onClick={onOpenZoom}
           title="View all pages"
-          className="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-full text-xs sm:text-[13px] font-medium bg-white/10 hover:bg-white/20 border border-white/20 text-white transition-colors"
+          className={`whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-full text-xs sm:text-[13px] font-medium transition-colors ${theme.allPagesBtn}`}
         >
-          <LayoutGrid className="w-3.5 h-3.5 text-[#C3C0FF]" aria-hidden="true" />
+          <LayoutGrid className={`w-3.5 h-3.5 ${theme.allPagesIcon}`} aria-hidden="true" />
           <span>All Pages</span>
         </button>
 
         <button
           type="button"
           onClick={onStartTour}
-          className="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-4 py-2 min-h-[38px] rounded-full text-xs sm:text-[13px] font-semibold bg-[#6CD3F7] text-[#032632] hover:bg-[#8BE0FB] transition-colors shadow-sm"
+          className={`whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-4 py-2 min-h-[38px] rounded-full text-xs sm:text-[13px] font-semibold transition-colors shadow-sm ${theme.tourBtn}`}
         >
           <PlayCircle className="w-4 h-4" aria-hidden="true" />
           <span>Guided Tour</span>
