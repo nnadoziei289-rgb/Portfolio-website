@@ -1,0 +1,603 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cinematographic Room — 4-Site Parallel Screening Wall</title>
+  <style>
+    html, body { background-color: #0E1225; color: #DEE1FB; margin: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+    .screening-stage {
+      transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1), opacity 540ms cubic-bezier(0.22, 1, 0.36, 1), filter 540ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity, filter;
+      animation: lensFocusIn 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    @keyframes lensFocusIn {
+      from { opacity: 0; transform: scale(0.97) translate3d(0, 12px, 0); }
+      to { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
+    }
+    /* Hollywood Cinema Reel: Clean, unhurried 700ms optical cross-dissolve + gentle glide */
+    .cinema-scene {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      backface-visibility: hidden;
+      transform: translate3d(10px, 0, 0);
+      transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 700ms;
+      will-change: opacity, transform;
+      pointer-events: none;
+    }
+    .cinema-scene.is-active {
+      opacity: 1;
+      visibility: visible;
+      transform: translate3d(0, 0, 0);
+      transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+      pointer-events: auto;
+    }
+    .cinema-scene.is-exiting {
+      opacity: 0;
+      visibility: hidden;
+      transform: translate3d(-10px, 0, 0);
+      transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 700ms;
+      pointer-events: none;
+    }
+    .reel-progress-bar {
+      transform-origin: left center;
+      will-change: transform;
+    }
+    .room-card {
+      transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1), opacity 500ms cubic-bezier(0.22, 1, 0.36, 1), border-color 400ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+    .screening-wall:hover .room-card:not(:hover) {
+      opacity: 0.58;
+      transform: scale(0.985);
+    }
+    .screening-wall .room-card:hover {
+      opacity: 1;
+      transform: scale(1.015);
+    }
+    .filmic-curtain {
+      transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity;
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#34D399',
+        'warning': '#FBBF24',
+        'light-primary': '#3525CD',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4F46E5',
+        'light-on-primary-container': '#DAD7FF',
+        'light-secondary': '#006780',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#76DCFF',
+        'light-on-secondary-container': '#006077',
+        'light-tertiary': '#5A4520',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#735D35',
+        'light-on-tertiary-container': '#F6D7A6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF8FF',
+        'light-on-background': '#161B2D',
+        'light-surface': '#FBF8FF',
+        'light-surface-dim': '#D6D8F2',
+        'light-surface-bright': '#FBF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FF',
+        'light-surface-container': '#ECECFF',
+        'light-surface-container-high': '#E4E7FF',
+        'light-surface-container-highest': '#DEE1FB',
+        'light-on-surface': '#161B2D',
+        'light-surface-variant': '#E3E0F4',
+        'light-on-surface-variant': '#464555',
+        'light-outline': '#777587',
+        'light-outline-variant': '#C7C4D8',
+        'light-inverse-surface': '#2B2F43',
+        'light-inverse-on-surface': '#F0EFFF',
+        'light-inverse-primary': '#C3C0FF',
+        'dark-primary': '#C3C0FF',
+        'dark-on-primary': '#1D00A5',
+        'dark-primary-container': '#4F46E5',
+        'dark-on-primary-container': '#DAD7FF',
+        'dark-secondary': '#6CD3F7',
+        'dark-on-secondary': '#003543',
+        'dark-secondary-container': '#269DBE',
+        'dark-on-secondary-container': '#001F29',
+        'dark-tertiary': '#E0C292',
+        'dark-on-tertiary': '#3F2D0A',
+        'dark-tertiary-container': '#735D35',
+        'dark-on-tertiary-container': '#F6D7A6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0E1225',
+        'dark-on-background': '#DEE1FB',
+        'dark-surface': '#0E1225',
+        'dark-surface-dim': '#0E1225',
+        'dark-surface-bright': '#34384C',
+        'dark-surface-container-lowest': '#090D1F',
+        'dark-surface-container-low': '#161B2D',
+        'dark-surface-container': '#1B1F31',
+        'dark-surface-container-high': '#25293C',
+        'dark-surface-container-highest': '#303448',
+        'dark-on-surface': '#DEE1FB',
+        'dark-surface-variant': '#464555',
+        'dark-on-surface-variant': '#C7C4D8',
+        'dark-outline': '#918FA1',
+        'dark-outline-variant': '#464555',
+        'dark-inverse-surface': '#DEE1FB',
+        'dark-inverse-on-surface': '#2B2F43',
+        'dark-inverse-primary': '#4D44E3',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '72px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Alata"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Alata"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.0px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['42px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '400' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'stage-dissolve': '350ms',
+        'filmic-wipe': '360ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'stage-dissolve': '0ms',
+        'filmic-wipe': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'stage-dissolve': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'filmic-wipe': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@600;700&amp;family=Alata&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-primary selection:text-dark-on-primary">
+
+  <!-- Ambient Liquid Depth -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden -z-10">
+    <div class="absolute -top-44 left-1/4 w-[760px] h-[460px] rounded-full bg-dark-primary-container/20 blur-3xl"></div>
+    <div class="absolute bottom-0 right-1/4 w-[580px] h-[380px] rounded-full bg-dark-secondary-container/15 blur-3xl"></div>
+  </div>
+
+  <!-- Filmic Curtain -->
+  <div id="filmic-curtain" aria-hidden="true" class="filmic-curtain pointer-events-none fixed inset-0 z-[90] bg-dark-surface-container-lowest opacity-0"></div>
+
+  <div id="screening-stage" class="screening-stage min-h-[1024px] flex flex-col justify-between pb-28" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Bar -->
+    <header class="w-full max-w-[1360px] mx-auto px-gutter-md md:px-page-margin pt-gutter-lg pb-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" onclick="navigateWithWipe(&#39;../page-1-cinema-lobby/CinemaLobby.html&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container/80 border border-dark-outline-variant/60 text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-md">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+          <span>Profile Lobby</span>
+        </button>
+        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-secondary hidden sm:inline">CINEMATOGRAPHIC ROOM · 4 PARALLEL SCREENINGS</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <span id="reel-status-label" class="font-label text-label-sm text-dark-on-surface-variant hidden sm:inline">Playing</span>
+        <button id="reel-play-pause-btn" type="button" onclick="toggleReelAutoplay()" aria-label="Pause cinema reel" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-10 rounded-full bg-dark-surface-container/80 border border-dark-outline-variant/60 text-dark-on-surface hover:border-dark-secondary font-label text-label-md transition-colors duration-state-change">
+          <span id="reel-play-pause-icon" class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">pause</span>
+          <span id="reel-play-pause-text">Pause Reel</span>
+        </button>
+        <button type="button" onclick="startLiveTour()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-10 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-inverse-primary hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_circle</span>
+          <span>Start Live Tour</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main 4-Website Parallel Screening Wall -->
+    <main class="w-full max-w-[1360px] mx-auto px-gutter-md md:px-page-margin py-gutter-md flex-1 flex flex-col justify-center gap-gutter-lg">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-sm">
+        <div>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-tertiary uppercase tracking-wider">NNADOZIE IKENNA · SCREENING THEATRE</span>
+          <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-dark-on-surface text-balance">
+            Four Independent Worlds, Playing in Parallel.
+          </h1>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant max-w-md">
+          Explore all four websites side by side. Hover any frame to pause, or zoom in to view the full site.
+        </p>
+      </div>
+
+      <!-- 2x2 Parallel Screening Wall -->
+      <section id="screening-wall" aria-label="Parallel Website Screening Wall" class="screening-wall grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+
+        <!-- Room 1: Veronica Sells -->
+        <article data-room-index="0" class="room-card group relative aspect-[16/10] rounded-xl overflow-hidden border border-dark-outline-variant/70 bg-dark-surface-container-lowest">
+          <img data-room-layer="a" src="https://lh3.googleusercontent.com/aida/ALJJyrCYmnNXbhcHaeLDkqHYJON1_zrqnNKm1TroLH9Y3LCSGISoRhlQCbxJvaXEfcRMTErlJGNhWVZsR7Gg5uv4bK4lfWAeUjtxjCzT3-W2u1llTiP2XkwIYx4hQ0r6vH-AJjOvxOS5GExeW30DY0WaNHjchyWa52faBrjH7qumfWffuI1AmrNMkTJ1s-oTauItRACUCwGagX4mKmXIeMEo3F96I3zZ96nWiGNQ3j1IkpwRhpAN1GJDJpnT" alt="Veronica Sells — E-Commerce Storefront" class="cinema-scene is-active w-full h-full object-cover">
+          <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-dark-surface-container-lowest via-dark-surface-container-lowest/45 to-transparent pointer-events-none"></div>
+          <div class="relative z-10 h-full p-gutter-lg flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-lowest/80 backdrop-blur-md border border-dark-primary/40 font-mono text-mono-md text-dark-primary">01 · E-COMMERCE</span>
+              <span data-room-counter="0" class="px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-lowest/75 backdrop-blur-md font-mono text-mono-sm text-dark-on-surface tabular-nums">FRAME 01 / 07</span>
+            </div>
+            <div class="flex items-end justify-between gap-gutter-md">
+              <div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Veronica Sells</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Catalog filters, quick-view modal, live bag drawer &amp; checkout.</p>
+              </div>
+              <button type="button" onclick="navigateWithWipe(&#39;../page-2-veronica-sells/VeronicaSells.html&#39;)" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-10 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-md hover:opacity-90">
+                <span>Zoom In</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">zoom_in</span>
+              </button>
+            </div>
+          </div>
+          <div aria-hidden="true" class="absolute bottom-0 inset-x-0 h-1 bg-white/10 z-20">
+            <div data-room-progress="0" class="reel-progress-bar h-full w-full bg-dark-primary" style="transform: scaleX(0);"></div>
+          </div>
+        </article>
+
+        <!-- Room 2: FunnelMint -->
+        <article data-room-index="1" class="room-card group relative aspect-[16/10] rounded-xl overflow-hidden border border-dark-outline-variant/70 bg-dark-surface-container-lowest">
+          <img data-room-layer="a" src="https://lh3.googleusercontent.com/aida/ALJJyrAEpDPzepgMk_4UGWngl0LVQrj5HrZYgN200zXLPSJCJojwjCOHvzMGDikeo5oXJKFkIyhRvwO3NKRBHV5cN6YYJbiVyDIjqToyP8yeeHT73f6GldujrzIWBKHZ4tKawwWe-e0sQBJTnciNVHkVNYkmAFUX1eDk9Tjn8mNN--WsShEjx4-DqkCGBbJ2gWFNuWPnfmYhPRlZhTfGiIQBslBFsYkiROeNapPJb6z8qiwuhKIjdM5Y5w" alt="FunnelMint — SaaS Revenue Intelligence" class="cinema-scene is-active w-full h-full object-cover">
+          <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-dark-surface-container-lowest via-dark-surface-container-lowest/45 to-transparent pointer-events-none"></div>
+          <div class="relative z-10 h-full p-gutter-lg flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-lowest/80 backdrop-blur-md border border-dark-secondary/40 font-mono text-mono-md text-dark-secondary">02 · SAAS ARCHITECTURE</span>
+              <span data-room-counter="1" class="px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-lowest/75 backdrop-blur-md font-mono text-mono-sm text-dark-on-surface tabular-nums">FRAME 01 / 02</span>
+            </div>
+            <div class="flex items-end justify-between gap-gutter-md">
+              <div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">FunnelMint</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Edge telemetry, use-case tabs, billing toggle &amp; trial signup.</p>
+              </div>
+              <button type="button" onclick="navigateWithWipe(&#39;../page-3-funnelmint/FunnelMint.html&#39;)" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-10 rounded-full bg-dark-secondary text-dark-on-secondary font-label text-label-md hover:opacity-90">
+                <span>Zoom In</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">zoom_in</span>
+              </button>
+            </div>
+          </div>
+          <div aria-hidden="true" class="absolute bottom-0 inset-x-0 h-1 bg-white/10 z-20">
+            <div data-room-progress="1" class="reel-progress-bar h-full w-full bg-dark-secondary" style="transform: scaleX(0);"></div>
+          </div>
+        </article>
+
+        <!-- Room 3: Sizzle Hut -->
+        <article data-room-index="2" class="room-card group relative aspect-[16/10] rounded-xl overflow-hidden border border-dark-outline-variant/70 bg-dark-surface-container-lowest">
+          <img data-room-layer="a" src="https://lh3.googleusercontent.com/aida/ALJJyrCvpSkGrhTcqJ-2fT6Jv-wqPso-s8X9zQxumikCIW_g18uuqRSDvzp5mjS3IFTd93t5F8yBXsviqoGb_TSgycCaaWvpoD_TrFSNgHa4H77StpGFl5B2SdexxrJLCh5pp3NtM2UrxzCsjwXSHpEfiNZ__337f8ljhvgysrxRJ5pAohcT3YII8Wvf_3YD3VUaEjf2EoJntAGj8feG0KoOTBWSZ-9-1w2E2J8_9z004wfeIqUDxGQhL-xf" alt="Sizzle Hut — Wood-Fired Neighborhood Kitchen" class="cinema-scene is-active w-full h-full object-cover">
+          <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-dark-surface-container-lowest via-dark-surface-container-lowest/45 to-transparent pointer-events-none"></div>
+          <div class="relative z-10 h-full p-gutter-lg flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-lowest/80 backdrop-blur-md border border-dark-tertiary/40 font-mono text-mono-md text-dark-tertiary">03 · LOCAL BUSINESS</span>
+              <span data-room-counter="2" class="px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-lowest/75 backdrop-blur-md font-mono text-mono-sm text-dark-on-surface tabular-nums">FRAME 01 / 05</span>
+            </div>
+            <div class="flex items-end justify-between gap-gutter-md">
+              <div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Sizzle Hut</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Wood-fired menu filters, hours, reviews &amp; table reservations.</p>
+              </div>
+              <button type="button" onclick="navigateWithWipe(&#39;../page-4-sizzle-hut/SizzleHut.html&#39;)" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-10 rounded-full bg-dark-tertiary text-dark-on-tertiary font-label text-label-md hover:opacity-90">
+                <span>Zoom In</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">zoom_in</span>
+              </button>
+            </div>
+          </div>
+          <div aria-hidden="true" class="absolute bottom-0 inset-x-0 h-1 bg-white/10 z-20">
+            <div data-room-progress="2" class="reel-progress-bar h-full w-full bg-dark-tertiary" style="transform: scaleX(0);"></div>
+          </div>
+        </article>
+
+        <!-- Room 4: Atelier Estates -->
+        <article data-room-index="3" class="room-card group relative aspect-[16/10] rounded-xl overflow-hidden border border-dark-outline-variant/70 bg-dark-surface-container-lowest">
+          <img data-room-layer="a" src="https://lh3.googleusercontent.com/aida/ALJJyrApRDEEKfVFsljf_1-6ZJ0HKUG98MEZXWwvrBPOA5mKGHugu76OI8PWp97FK7JDUirT1fOMuxGOq_CBvDlsnOfTTNBUOBo90alnhDyKOj2qzacQHUSlJ5Jsh8eNccnx9hXXFHbJbf6R_zN8pHIp1EXh3YWhMtAFd2SmwoLgnZUIqXaDylPtSaXPhSVfvEOWk_8osGvcsKtAz1srd7kzIJZ9R5VRdoVrKW66W0HNI2g4TU3MKQw4RzN2Mww" alt="Atelier Estates — Architectural Luxury Real Estate" class="cinema-scene is-active w-full h-full object-cover">
+          <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-dark-surface-container-lowest via-dark-surface-container-lowest/45 to-transparent pointer-events-none"></div>
+          <div class="relative z-10 h-full p-gutter-lg flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-lowest/80 backdrop-blur-md border border-success/40 font-mono text-mono-md text-success">04 · LUXURY REAL ESTATE</span>
+              <span data-room-counter="3" class="px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-lowest/75 backdrop-blur-md font-mono text-mono-sm text-dark-on-surface tabular-nums">FRAME 01 / 05</span>
+            </div>
+            <div class="flex items-end justify-between gap-gutter-md">
+              <div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Atelier Estates</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Architectural catalog, currency/unit toggles &amp; 3D tour engine.</p>
+              </div>
+              <button type="button" onclick="navigateWithWipe(&#39;../page-5-atelier-estates/AtelierEstates.html&#39;)" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-10 rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:border-dark-primary font-label text-label-md">
+                <span>Zoom In</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">zoom_in</span>
+              </button>
+            </div>
+          </div>
+          <div aria-hidden="true" class="absolute bottom-0 inset-x-0 h-1 bg-white/10 z-20">
+            <div data-room-progress="3" class="reel-progress-bar h-full w-full bg-success" style="transform: scaleX(0);"></div>
+          </div>
+        </article>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- Persistent Floating Portfolio Switcher + Guided Live Tour HUD -->
+  <nav id="portfolio-switcher" aria-label="Portfolio Switcher" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[70] max-w-[95vw]">
+    <div id="switcher-pill" class="flex items-center gap-1 p-1.5 rounded-full bg-dark-surface-container-lowest/85 backdrop-blur-xl border border-dark-outline-variant/70 shadow-2xl overflow-x-auto">
+      <button type="button" onclick="navigateWithWipe(&#39;../page-1-cinema-lobby/CinemaLobby.html&#39;)" class="px-3.5 py-1.5 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high font-label text-label-md whitespace-nowrap">Profile</button>
+      <a href="../page-6-cinematographic-room/CinematographicRoom.html" aria-current="page" class="px-3.5 py-1.5 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-md whitespace-nowrap">Cinema Room</a>
+      <button type="button" onclick="navigateWithWipe(&#39;../page-2-veronica-sells/VeronicaSells.html&#39;)" class="px-3.5 py-1.5 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high font-label text-label-md whitespace-nowrap">1 · Veronica Sells</button>
+      <button type="button" onclick="navigateWithWipe(&#39;../page-3-funnelmint/FunnelMint.html&#39;)" class="px-3.5 py-1.5 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high font-label text-label-md whitespace-nowrap">2 · FunnelMint</button>
+      <button type="button" onclick="navigateWithWipe(&#39;../page-4-sizzle-hut/SizzleHut.html&#39;)" class="px-3.5 py-1.5 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high font-label text-label-md whitespace-nowrap">3 · Sizzle Hut</button>
+      <button type="button" onclick="navigateWithWipe(&#39;../page-5-atelier-estates/AtelierEstates.html&#39;)" class="px-3.5 py-1.5 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high font-label text-label-md whitespace-nowrap">4 · Atelier Estates</button>
+      <span class="w-px h-5 bg-dark-outline-variant/60 mx-1 shrink-0" aria-hidden="true"></span>
+      <button type="button" onclick="startLiveTour()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-dark-secondary text-dark-on-secondary font-label text-label-md whitespace-nowrap hover:opacity-90">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">slideshow</span>
+        <span>Live Tour</span>
+      </button>
+    </div>
+
+    <div id="live-tour-hud" class="hidden flex items-center gap-3 px-4 py-2 rounded-full bg-dark-surface-container-lowest/90 backdrop-blur-xl border border-dark-secondary/60 shadow-2xl">
+      <span class="px-2.5 py-0.5 rounded-full bg-dark-secondary/20 text-dark-secondary font-mono text-mono-md tabular-nums">THEATRE</span>
+      <span class="font-label text-label-md text-dark-on-surface whitespace-nowrap hidden sm:inline">Cinematographic Room · 4 Parallel Sites</span>
+      <div class="flex items-center gap-1">
+        <button type="button" onclick="tourStep(-1)" aria-label="Previous stop" class="w-8 h-8 rounded-full bg-dark-surface-container-high text-dark-on-surface flex items-center justify-center"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span></button>
+        <button type="button" onclick="toggleTourPlay()" aria-label="Pause tour" class="w-8 h-8 rounded-full bg-dark-primary text-dark-on-primary flex items-center justify-center"><span id="tour-play-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">pause</span></button>
+        <button type="button" onclick="tourStep(1)" aria-label="Next stop" class="w-8 h-8 rounded-full bg-dark-surface-container-high text-dark-on-surface flex items-center justify-center"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></button>
+        <button type="button" onclick="exitLiveTour()" class="ml-1 px-3 py-1 rounded-full bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface border border-dark-outline-variant font-label text-label-md">Exit</button>
+      </div>
+    </div>
+  </nav>
+
+  <script data-stitch-original-script="41bfaf6834e93410===../../images/vs_hero_living.jpg|||2622da79b9148d66===../../images/vs_prod_1.jpg|||fb391c9edd7fd6a0===../../images/vs_prod_2.jpg|||d02d34d372da52ce===../../images/vs_prod_3.jpg|||4def09607efbe2cd===../../images/vs_prod_4.jpg|||9192979a285caa33===../../images/vs_prod_5.jpg|||d97d03879712f998===../../images/vs_prod_6.jpg|||cfadb67ed971f55a===../../images/fm_hero_prism.jpg|||3604683030271d38===../../images/fm_arch_diagram.jpg|||99c300f9412b71e3===../../images/sh_hero_hearth.jpg|||2986b66a0115968e===../../images/sh_dish_1.jpg|||a6d19c971cc28043===../../images/sh_dish_2.jpg|||76c218f1a5c33106===../../images/sh_dish_3.jpg|||0c44286c1d246cd9===../../images/sh_dish_4.jpg|||9d26a4e01f90b869===../../images/ae_hero_residence.jpg|||ed7e372701120ca8===../../images/ae_prop_1.jpg|||86e2ca2046764b7c===../../images/ae_prop_2.jpg|||6d5f4ea131c3258a===../../images/ae_prop_3.jpg|||a3bce2daf296a437===../../images/ae_prop_4.jpg">
+    const TOUR_ROUTES = [
+      '../page-1-cinema-lobby/CinemaLobby.html',
+      '../page-6-cinematographic-room/CinematographicRoom.html',
+      '../page-2-veronica-sells/VeronicaSells.html',
+      '../page-3-funnelmint/FunnelMint.html',
+      '../page-4-sizzle-hut/SizzleHut.html',
+      '../page-5-atelier-estates/AtelierEstates.html'
+    ];
+    const SITE_IMAGES = [
+      [
+        'https://lh3.googleusercontent.com/aida/ALJJyrCYmnNXbhcHaeLDkqHYJON1_zrqnNKm1TroLH9Y3LCSGISoRhlQCbxJvaXEfcRMTErlJGNhWVZsR7Gg5uv4bK4lfWAeUjtxjCzT3-W2u1llTiP2XkwIYx4hQ0r6vH-AJjOvxOS5GExeW30DY0WaNHjchyWa52faBrjH7qumfWffuI1AmrNMkTJ1s-oTauItRACUCwGagX4mKmXIeMEo3F96I3zZ96nWiGNQ3j1IkpwRhpAN1GJDJpnT',
+        'https://lh3.googleusercontent.com/aida/ALJJyrB3WYov4s3-24owmAAaubIEV7MKDAGHIYtAS-tDq7Nd5EkOJiCRAXkNFU3qrciWCfgNt5-tHqqCifxbrqYCVh_GJKCIsxI7lK9UtxKlrbWAA5-Ywa8JVAkKGkYaRmTg8f-346tHlPB8acMwt-xP46LZ6PfbpMA2r_pRAy9s8F_Kk8ckFzY9MfuzlOhimVGS18IRHY9dQdLxmu2jme-5JlQTB2EADGPjUOvt_zUjVqo3ZRnp',
+        'https://lh3.googleusercontent.com/aida/ALJJyrBqFl6Ya05P3qPaMAtIB4Hv0qzeJYvUlZjH-WfAs0Rz0MbYFbCTdHI2J2lSQYOv_pClnDb2KpV8q8qgd6iNA7p-JL2AFP4ezkITS5jjuzEmU0V05wJcv-23FTnOpmU53asF-KxTF6iJs8S-DwcXo1l1Zj74xEghsxG0wEgpCiQjo7nUkelqOIXm-ZgmX2O_d-N-A6ZpmR5lqNhrPmR5g02S-f-wfhiXh6GOnxHPUDYVHlk',
+        'https://lh3.googleusercontent.com/aida/ALJJyrA9SeZXNWeHlvQo7QXBV8hFCxrnGU7cnEuQxnUzWjSNL6bjg4MC8uX-Aikp0frITBU69jwjn1TpF7qS8rhhtCvUBrRtBi8Y1YlYzTkx5wn545hOVRNW2XKydpVaAcNi3-Vn4MiPWFlgi4siF0gvw8kBc37qFrU0OmcLoRooobZXUDRyrWl3Tm0FwNz7EhLn4SdARDEJ3psd0MJBnU2WnKEQdtXbr3czyz67TZIW4M6gXi8g',
+        'https://lh3.googleusercontent.com/aida/ALJJyrCTy8mAlsd_wDsxEo67fdPqK9SLv0zvSO82sJWnDQd3F78rtJOOo9MmqGBYh1qcM8kCIALZOt5rU9G1ZLWMP7EL220BHGP_jO9wHxK0_4tLl49zvYFqvYEH1Qfx3Gf_kbidhFtQ7b5oQeVgYEaKWfxhx21QJm8s4lhFnpqo8nq5jq1oG-W0v4iW8kPbMJNWV4aq7XpghDoiAhhAPufctDh1XC_hUtJ1aDbBkn-NsRUJX5KF',
+        'https://lh3.googleusercontent.com/aida/ALJJyrBviKb8FEwDc0k0Txv3Spoa5d84s-qw2PNjIgF-3byCAkELShxoDaZzaQPEKBrXUITd0RPhqPN0eNlS0zg8jhxyga4lXS1b6p2nZPP5oVv25UJ8k-Zz7Ia6pLrtx764WqX98HRaMzZZ5KEy97_0unK6Zjqa-M6xdU0b7aSNYkWU_NrbKII95o0nrlyK0jBxpKx0ZL--z_5uVol331yzjmzFM6Kh6slA8ycFBIjCbjLv-vkh',
+        'https://lh3.googleusercontent.com/aida/ALJJyrDejHpiaa6xGSzdwJCY9yLcb-b2qnr8SlIGGM5zQFk-07F4cLtnARVv9F8EUAZvHs_JlNhv_4VgLOv1e8ZNEP8kFi2Yc38hJv8KK9a3iSNu45SoydHOntQ2kUJVvSVlV9EIXlVIIgXBqXdFBrGePk0nU5Ydybhub_CTKqFj5SGIcHL4h2W2QYvkqCbuTZoIoqUNB0nJ0VdVzlxyIovN7r184UZdd8z_U1vYGiYg7SXvwMVd'
+      ],
+      [
+        'https://lh3.googleusercontent.com/aida/ALJJyrAEpDPzepgMk_4UGWngl0LVQrj5HrZYgN200zXLPSJCJojwjCOHvzMGDikeo5oXJKFkIyhRvwO3NKRBHV5cN6YYJbiVyDIjqToyP8yeeHT73f6GldujrzIWBKHZ4tKawwWe-e0sQBJTnciNVHkVNYkmAFUX1eDk9Tjn8mNN--WsShEjx4-DqkCGBbJ2gWFNuWPnfmYhPRlZhTfGiIQBslBFsYkiROeNapPJb6z8qiwuhKIjdM5Y5w',
+        'https://lh3.googleusercontent.com/aida/ALJJyrC5oTUydcu9Efe-VdhBBbgprMWraeXAvzYJpWRG-NoE1fyhEPs_5-LCF9JBVasO2K5iR4YyF00iO1pH1Le-ey4uza5oOzEP8wFavhMF3LxgWWxwmbUJMsBO9DfnQnXTzKTuwlpn9qlPcIqG8v6hOJaROspmPQGfXM_gvlbEud7dTU0JJyHWVZ7GfSewkw1XN5-arRaAhSWauopP_UhdFM4491pHw5W5ESzIs9owKmn5rG1oZ60N1rYq'
+      ],
+      [
+        'https://lh3.googleusercontent.com/aida/ALJJyrCvpSkGrhTcqJ-2fT6Jv-wqPso-s8X9zQxumikCIW_g18uuqRSDvzp5mjS3IFTd93t5F8yBXsviqoGb_TSgycCaaWvpoD_TrFSNgHa4H77StpGFl5B2SdexxrJLCh5pp3NtM2UrxzCsjwXSHpEfiNZ__337f8ljhvgysrxRJ5pAohcT3YII8Wvf_3YD3VUaEjf2EoJntAGj8feG0KoOTBWSZ-9-1w2E2J8_9z004wfeIqUDxGQhL-xf',
+        'https://lh3.googleusercontent.com/aida/ALJJyrBC-DNCCqn2a4RN1E7_pbp5rMsUlbtGVSul8eRLSJ1rNoX5KYahorjW4-eCaitNYBkt9OZQTIXx92zA2BrCDuXNuj2jUUYjd8Ayp9MPZLYV3UsbfiR8thtZ-1cnMAhlRshZ-_aApGBaF6rQXpjw9Oyh7oWISl1EJpMGeOfTJGxPpRvwBof0eYJvNgZHsNo8B74XFAJnvPxyLwJCDQtKP_Q8Cf-Nvo6sH8la8gjFkMEzSA3g',
+        'https://lh3.googleusercontent.com/aida/ALJJyrB5eHnZ_eY3_-EO1D4n_f_I6_DKHH1wY87N_PlYmaUeYb5kSVxdgFpzx_FjVN4aw1UnujA3BY1CXvJDDfHUd70Xn36fajwOlcP5kqwaEmPInYHK1tPFI0hQwyC9_bOcmFD8ErgViA0pe0Oq9xAoR_Wt8s3_6y6ozN9ZTlyH8VPOW1TlIu4tmG0WGHMZYXuFtyZbm2D6AVISYXh4uKEPFRz3foazhxD6eY5p8KeNueZyuPnm',
+        'https://lh3.googleusercontent.com/aida/ALJJyrBgp8Nn1hI_RtFPzSl_imBvjSdCZgEy285Ny-sEp5cVV2WJByL2XC02Cfc7bLn5AqRbhHGS7dEo6knQrm65316PcCo5kbZnPBdIk4d6BvDE0_Vc-a3RunFs9ZvGJE--1OcJPAO7AqW4mF06ncQkDL-tQ0Ib1AB7D8xXseG6q2FExuJZdv3gv_fblHFQYWzWZIBIPVq5D3wrgTh2BiIXQVlZhVKL8P76q0OsoNucVsJGDMux',
+        'https://lh3.googleusercontent.com/aida/ALJJyrBerz1vppsLNwyMMstHd0qA2rAR4vSUC2bDild-ie_-uX_kznB1CKBVM7K1u01OYYo_7ZQFjluuvRaJr-1Y6r1gAuYSZwtCUcg5sOltEZur2DSHWA5PDUAbEl9b5byygu6U3EJF_b3E5-CQZk4G0wXC-59DbscPTygJTJdyhnmdUHbzxGrZ6FVbi3rSxYmwCSATJ0zqrWKw0JpW9PqPjjXtQ2S-QiwdDCyGWY40vjm8mBFK'
+      ],
+      [
+        'https://lh3.googleusercontent.com/aida/ALJJyrApRDEEKfVFsljf_1-6ZJ0HKUG98MEZXWwvrBPOA5mKGHugu76OI8PWp97FK7JDUirT1fOMuxGOq_CBvDlsnOfTTNBUOBo90alnhDyKOj2qzacQHUSlJ5Jsh8eNccnx9hXXFHbJbf6R_zN8pHIp1EXh3YWhMtAFd2SmwoLgnZUIqXaDylPtSaXPhSVfvEOWk_8osGvcsKtAz1srd7kzIJZ9R5VRdoVrKW66W0HNI2g4TU3MKQw4RzN2Mww',
+        'https://lh3.googleusercontent.com/aida/ALJJyrAlcErLlNPn1yQZ856rhTj4X1pl7yqbEi2f1BnIq4m4NZkze3m_adPRmJQfwh6YTt3gpb0rtmFNwX-4fwHtZOqvGbFKb0BRka-tWgCd4u4H3s4aEGtS16fPJBnlAVdRw88XZwaUOWRBGRLifOMLbsB-BSC9pwVg5Mwi9ShdMNjjC4qa5t-UIeFQ_4w53Brc_r3C0zJs9opyuYDjx0k084ORPQRBnDmEt4MAf9GLQOxnDawE',
+        'https://lh3.googleusercontent.com/aida/ALJJyrBz7_OownygOhpqMOCe8xl0fK47rR9zJwKaDXi7V5Tb2-XmI7iB1RRJj3IZDUXflaIndHwYMjReiwA46ZsrusZulBeS5hYIOq7iPL2URTth3jnq9qea9ov3n8ID7r8h3Ql8yXcNW8a2F6MWRmc9wWt9svyUd8OdMJ-uDp9c3vsLoMWb2xjm5ky1XoC6_ATK4ny6HgizZ5jeLLbeqQE0hYNY2VEnwYbJPO9GrZcHQa7ptVAE',
+        'https://lh3.googleusercontent.com/aida/ALJJyrBJuQzhoT9Uup2WykmBNY8GEnpx-hb5_5aMewZfo2RykVTk7rcOqxhI78H2N88Z9VMadZ-miZKMY8zWoAubZAa_2s5XmdcXPOjyFN-qfPZe0aZzAQPSyem19UGcfjnu0KnZkAgV4Qu00jrGJW3CghXNfgj9UcCHeMeOG-XsvmJfaeQx8tCvjtkOhcqGOOG4IxYr7lv83dstRBLsOBGXX5UIiOws5Ti3iZ8BhmC-nwfe8pA',
+        'https://lh3.googleusercontent.com/aida/ALJJyrAF079g3kJ6A4zzA2aHL8gv_0h1SNMR-hGPtsqyG5slB8ZdBKTbutuZ4pYkQnctfCQRIo1xlokhTbOc_MADG08YmeZK6Lt94F9IjjuwUbNlirVsxI7Cf4EI-lUQlLn-AeNuOH2yS90AWzCusgGB5o6PEB4d7eT1hfu5mX04FppSC4AYf8O3xbWh_nAUJpKzhEwayWkiKv2SStGDHSZ_eCRYxpSNz7ETp0MBSBh5C_gTyxsX'
+      ]
+    ];
+    let roomImageCursor = [0, 0, 0, 0];
+    let isReelPlaying = true;
+    let reelTimer = null;
+    let tourActive = false, tourPlaying = true, tourTimer = null;
+
+    function navigateWithWipe(url, isTour) {
+      const stage = document.getElementById('screening-stage');
+      if (stage) { stage.style.transform = 'scale(1.06)'; stage.style.opacity = '0.25'; }
+      document.getElementById('filmic-curtain').style.opacity = '1';
+      setTimeout(() => { window.location.href = isTour ? url + '?tour=1' : url; }, 260);
+    }
+
+    function restartRoomProgressBars(active) {
+      document.querySelectorAll('[data-room-progress]').forEach(bar => {
+        bar.style.transition = 'none';
+        bar.style.transform = 'scaleX(0)';
+        if (!active) return;
+        void bar.offsetWidth;
+        bar.style.transition = 'transform 2800ms linear';
+        bar.style.transform = 'scaleX(1)';
+      });
+    }
+
+    function advanceAllRooms() {
+      document.querySelectorAll('[data-room-index]').forEach(article => {
+        const idx = parseInt(article.getAttribute('data-room-index'), 10);
+        const images = SITE_IMAGES[idx];
+        roomImageCursor[idx] = (roomImageCursor[idx] + 1) % images.length;
+
+        const layerA = article.querySelector('[data-room-layer="a"]');
+        let layerB = article.querySelector('[data-room-layer="b"]');
+        if (!layerB && layerA) {
+          layerB = document.createElement('img');
+          layerB.setAttribute('data-room-layer', 'b');
+          layerB.alt = layerA.alt;
+          layerB.className = 'cinema-scene w-full h-full object-cover';
+          layerA.insertAdjacentElement('afterend', layerB);
+        }
+
+        const activeLayer = layerA && layerA.classList.contains('is-active') ? layerA : layerB;
+        const nextLayer = activeLayer === layerA ? layerB : layerA;
+        if (activeLayer && nextLayer) {
+          nextLayer.src = images[roomImageCursor[idx]];
+          nextLayer.classList.remove('is-active', 'is-exiting');
+          void nextLayer.offsetWidth;
+          requestAnimationFrame(() => {
+            activeLayer.classList.remove('is-active');
+            activeLayer.classList.add('is-exiting');
+            nextLayer.classList.add('is-active');
+          });
+        }
+
+        const counter = article.querySelector('[data-room-counter="' + idx + '"]');
+        if (counter) {
+          const frameNum = String(roomImageCursor[idx] + 1).padStart(2, '0');
+          const frameTot = String(images.length).padStart(2, '0');
+          counter.textContent = 'FRAME ' + frameNum + ' / ' + frameTot;
+        }
+      });
+
+      if (isReelPlaying && !tourActive) {
+        restartRoomProgressBars(true);
+      }
+    }
+
+    function updateReelUI(reason) {
+      const icon = document.getElementById('reel-play-pause-icon');
+      const text = document.getElementById('reel-play-pause-text');
+      const status = document.getElementById('reel-status-label');
+      if (isReelPlaying) {
+        if (icon) icon.textContent = 'pause';
+        if (text) text.textContent = 'Pause Reel';
+        if (status) status.textContent = 'Playing';
+      } else {
+        if (icon) icon.textContent = 'play_arrow';
+        if (text) text.textContent = 'Play Reel';
+        if (status) status.textContent = reason || 'Paused';
+      }
+    }
+
+    function startReelAutoplay() {
+      clearInterval(reelTimer);
+      isReelPlaying = true;
+      updateReelUI();
+      restartRoomProgressBars(true);
+      reelTimer = setInterval(() => {
+        if (!tourActive) {
+          advanceAllRooms();
+        }
+      }, 2800);
+    }
+
+    function pauseReelAutoplay(reason) {
+      clearInterval(reelTimer);
+      isReelPlaying = false;
+      restartRoomProgressBars(false);
+      updateReelUI(reason);
+    }
+
+    function toggleReelAutoplay() {
+      if (isReelPlaying) {
+        pauseReelAutoplay('Reel Paused');
+      } else {
+        startReelAutoplay();
+      }
+    }
+
+    const wall = document.getElementById('screening-wall');
+    if (wall) {
+      wall.addEventListener('mouseenter', () => {
+        if (isReelPlaying) {
+          clearInterval(reelTimer);
+          restartRoomProgressBars(false);
+          const status = document.getElementById('reel-status-label');
+          if (status) status.textContent = 'Paused on hover';
+        }
+      });
+      wall.addEventListener('mouseleave', () => {
+        if (isReelPlaying && !tourActive) {
+          startReelAutoplay();
+        }
+      });
+    }
+
+    function startLiveTour() {
+      tourActive = true; tourPlaying = true;
+      pauseReelAutoplay('Paused for Live Tour');
+      try { sessionStorage.setItem('portfolio_tour_active', '1'); } catch (e) {}
+      document.getElementById('switcher-pill').classList.add('hidden');
+      document.getElementById('live-tour-hud').classList.remove('hidden');
+      clearTimeout(tourTimer);
+      tourTimer = setTimeout(() => { if (tourActive && tourPlaying) navigateWithWipe(TOUR_ROUTES[2], true); }, 5500);
+    }
+    function toggleTourPlay() {
+      tourPlaying = !tourPlaying;
+      document.getElementById('tour-play-icon').textContent = tourPlaying ? 'pause' : 'play_arrow';
+      clearTimeout(tourTimer);
+      if (tourPlaying) tourTimer = setTimeout(() => { if (tourActive && tourPlaying) navigateWithWipe(TOUR_ROUTES[2], true); }, 4500);
+    }
+    function tourStep(delta) {
+      clearTimeout(tourTimer);
+      navigateWithWipe(TOUR_ROUTES[(1 + delta + TOUR_ROUTES.length) % TOUR_ROUTES.length], true);
+    }
+    function exitLiveTour() {
+      tourActive = false; clearTimeout(tourTimer);
+      try { sessionStorage.removeItem('portfolio_tour_active'); } catch (e) {}
+      document.getElementById('live-tour-hud').classList.add('hidden');
+      document.getElementById('switcher-pill').classList.remove('hidden');
+      startReelAutoplay();
+    }
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && tourActive) exitLiveTour(); });
+
+    (function init() {
+      SITE_IMAGES.forEach(list => list.forEach(src => { const img = new Image(); img.src = src; }));
+      const p = new URLSearchParams(window.location.search);
+      let isTour = p.get('tour') === '1';
+      try { if (sessionStorage.getItem('portfolio_tour_active') === '1') isTour = true; } catch (e) {}
+      if (isTour) {
+        startLiveTour();
+      } else {
+        startReelAutoplay();
+      }
+    })();
+  </script>
+
+
+</body></html>

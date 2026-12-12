@@ -1,0 +1,797 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atelier Estates — Architectural Luxury Real Estate</title>
+  <style>
+    html, body { background-color: #F9F8F6; color: #161616; margin: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+    .screening-stage { transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1), opacity 540ms cubic-bezier(0.22, 1, 0.36, 1), filter 540ms cubic-bezier(0.22, 1, 0.36, 1); will-change: transform, opacity, filter; }
+    .zoom-overview-panel { opacity: 0; transform: scale(1.06); transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), transform 560ms cubic-bezier(0.16, 1, 0.3, 1); will-change: opacity, transform; }
+    .zoom-overview-panel.is-open { opacity: 1; transform: scale(1); }
+    main { animation: lensFocusIn 560ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+    @keyframes lensFocusIn { from { opacity: 0; transform: scale(0.95) translate3d(0, 12px, 0); } to { opacity: 1; transform: scale(1) translate3d(0, 0, 0); } }
+    .reveal-ready { opacity: 0; transform: translate3d(0, 14px, 0); transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1), transform 520ms cubic-bezier(0.16, 1, 0.3, 1); will-change: opacity, transform; }
+    .reveal-visible { opacity: 1; transform: translate3d(0, 0, 0); }
+    .filmic-curtain { transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1); will-change: opacity; }
+  </style>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'alabaster-white': '#F9F8F6',
+        'obsidian-charcoal': '#161616',
+        'warm-travertine': '#EAE5DC',
+        'brushed-brass': '#B59A6D',
+        'structural-border': '#DCD6CC',
+        'success': '#2E6F40',
+        'on-success': '#FFFFFF',
+        'warning': '#8C734A',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#161616',
+        'light-on-primary': '#F9F8F6',
+        'light-primary-container': '#B59A6D',
+        'light-on-primary-container': '#161616',
+        'light-secondary': '#715B34',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EAE5DC',
+        'light-on-secondary-container': '#161616',
+        'light-surface': '#F9F8F6',
+        'light-on-surface': '#161616',
+        'light-surface-variant': '#EAE5DC',
+        'light-on-surface-variant': '#494740',
+        'light-surface-container-low': '#F5F0E7',
+        'light-surface-container': '#EAE5DC',
+        'light-surface-container-high': '#E7E2D9',
+        'light-outline': '#DCD6CC',
+        'light-outline-variant': '#CAC6BD',
+        'dark-primary': '#B59A6D',
+        'dark-on-primary': '#161616',
+        'dark-surface': '#161616',
+        'dark-on-surface': '#F9F8F6',
+        'dark-surface-container-low': '#1D1C16',
+        'dark-surface-container': '#24221D',
+        'dark-surface-container-high': '#32302A',
+        'dark-outline': '#494740',
+        'dark-outline-variant': '#615E57',
+      },
+      borderRadius: { 'none': '0px', 'xs': '2px', 'sm': '4px', 'DEFAULT': '6px', 'md': '8px', 'lg': '12px', 'xl': '16px', 'full': '9999px' },
+      spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '64px', 'page-margin': '32px' },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'serif'],
+        'headline': ['"Instrument Serif"', 'serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.2px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-md': ['48px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+    },
+  },
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-brushed-brass selection:text-obsidian-charcoal">
+
+  <div id="filmic-curtain" aria-hidden="true" class="filmic-curtain pointer-events-none fixed inset-0 z-[90] bg-obsidian-charcoal opacity-0"></div>
+
+  <div class="min-h-[1024px] flex flex-col pb-24" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Sticky Glassmorphic Header -->
+    <header class="sticky top-0 z-40 bg-light-surface/90 backdrop-blur-md border-b border-light-outline">
+      <div class="max-w-[1440px] mx-auto px-gutter-md lg:px-gutter-xl h-20 flex items-center justify-between gap-6">
+        <a href="#top" class="flex items-center gap-3 shrink-0">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="26" height="26" stroke="#161616" stroke-width="1.5"></rect>
+            <path d="M7 21V11L14 6L21 11V21" stroke="#B59A6D" stroke-width="1.5"></path>
+            <line x1="14" y1="6" x2="14" y2="21" stroke="#161616" stroke-width="1.2"></line>
+          </svg>
+          <span class="font-headline text-headline-md tracking-tight text-light-on-surface">Atelier Estates</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-7">
+          <a href="#collections" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors">Properties</a>
+          <a href="#spotlight" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors">Live 3D Tours</a>
+          <a href="#insights" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors">Market Insights</a>
+          <button type="button" onclick="openCompareDrawer()" class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors">
+            <span>Saved</span>
+            <span id="saved-count" class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface text-label-sm tabular-nums">2</span>
+          </button>
+        </nav>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full border border-light-outline bg-light-surface-container-low">
+            <button type="button" id="currency-btn" onclick="toggleCurrency()" class="font-mono text-mono-md text-light-on-surface hover:text-light-secondary">$ USD</button>
+            <span class="text-light-outline-variant" aria-hidden="true">•</span>
+            <button type="button" id="unit-btn" onclick="toggleUnit()" class="font-mono text-mono-md text-light-on-surface-variant hover:text-light-on-surface">sq ft</button>
+          </div>
+
+          <button type="button" onclick="openAdvisoryModal(&#39;Private Portfolio Consultation&#39;)" class="inline-flex items-center justify-center px-5 py-2.5 rounded-sm bg-light-primary text-light-on-primary border border-light-primary transition-colors hover:bg-brushed-brass hover:text-obsidian-charcoal hover:border-brushed-brass font-label text-label-lg">
+            Private Advisory
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Full-Bleed Architectural Hero -->
+      <section id="top" class="relative min-h-[700px] flex flex-col justify-end bg-dark-surface text-dark-on-surface overflow-hidden">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrApRDEEKfVFsljf_1-6ZJ0HKUG98MEZXWwvrBPOA5mKGHugu76OI8PWp97FK7JDUirT1fOMuxGOq_CBvDlsnOfTTNBUOBo90alnhDyKOj2qzacQHUSlJ5Jsh8eNccnx9hXXFHbJbf6R_zN8pHIp1EXh3YWhMtAFd2SmwoLgnZUIqXaDylPtSaXPhSVfvEOWk_8osGvcsKtAz1srd7kzIJZ9R5VRdoVrKW66W0HNI2g4TU3MKQw4RzN2Mww" alt="Cantilevered modernist glass and travertine residence overlooking Beverly Hills at twilight" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-obsidian-charcoal/95 via-obsidian-charcoal/50 to-obsidian-charcoal/30"></div>
+
+        <div class="relative z-10 max-w-[1440px] w-full mx-auto px-gutter-md lg:px-gutter-xl pt-24 pb-14 flex flex-col gap-8">
+          <div class="max-w-3xl">
+            <span class="inline-block px-3.5 py-1.5 rounded-full bg-dark-surface/80 backdrop-blur-md border border-alabaster-white/20 font-label text-label-sm uppercase tracking-widest text-brushed-brass mb-4">
+              Beverly Hills • Miami Beach • Tribeca • Big Sur
+            </span>
+            <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-alabaster-white text-balance mb-4">
+              Architecture, Curated for Private Living
+            </h1>
+            <p class="font-body text-body-lg text-warm-travertine max-w-xl text-pretty">
+              Explore off-market estates, waterfront villas, and full-floor penthouses through our real-time room-by-room virtual tour engine.
+            </p>
+          </div>
+
+          <!-- Floating Glassmorphic Omni-Search Bar -->
+          <div class="w-full rounded-md bg-dark-surface/85 backdrop-blur-md border border-alabaster-white/20 p-4 shadow-2xl">
+            <form class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center" onsubmit="applySearchFilter(event)">
+              <div class="md:col-span-3 px-4 py-2.5 rounded-sm bg-dark-surface-container/80 border border-alabaster-white/15">
+                <label for="search-location" class="block font-label text-label-sm uppercase tracking-wider text-brushed-brass mb-1">Location / Neighborhood</label>
+                <input id="search-location" type="text" placeholder="All Markets (e.g. Beverly Hills)" class="w-full bg-transparent border-0 p-0 text-body-md text-alabaster-white placeholder:text-warm-travertine/50 focus:ring-0">
+              </div>
+
+              <div class="md:col-span-3 px-4 py-2.5 rounded-sm bg-dark-surface-container/80 border border-alabaster-white/15">
+                <label for="search-type" class="block font-label text-label-sm uppercase tracking-wider text-brushed-brass mb-1">Property Type</label>
+                <select id="search-type" class="w-full bg-transparent border-0 p-0 text-body-md text-alabaster-white focus:ring-0">
+                  <option value="All" class="bg-obsidian-charcoal">All Residences</option>
+                  <option value="Modernist Estates" class="bg-obsidian-charcoal">Modernist Estates</option>
+                  <option value="Waterfront Villas" class="bg-obsidian-charcoal">Waterfront Villas</option>
+                  <option value="Sky Penthouses" class="bg-obsidian-charcoal">Sky Penthouses</option>
+                  <option value="Architectural Land" class="bg-obsidian-charcoal">Architectural Land</option>
+                </select>
+              </div>
+
+              <div class="md:col-span-3 px-4 py-2.5 rounded-sm bg-dark-surface-container/80 border border-alabaster-white/15">
+                <label for="search-price" class="block font-label text-label-sm uppercase tracking-wider text-brushed-brass mb-1">Price Ceiling</label>
+                <select id="search-price" class="w-full bg-transparent border-0 p-0 text-body-md text-alabaster-white tabular-nums focus:ring-0">
+                  <option value="all" class="bg-obsidian-charcoal">All Valuations ($6M – $22M+)</option>
+                  <option value="12" class="bg-obsidian-charcoal">Up to $12M</option>
+                  <option value="18" class="bg-obsidian-charcoal">Up to $18M</option>
+                </select>
+              </div>
+
+              <div class="md:col-span-3 flex items-center justify-between gap-3 pl-1">
+                <label class="flex items-center gap-2 cursor-pointer select-none">
+                  <input type="checkbox" checked class="rounded-xs bg-dark-surface-container border-alabaster-white/30 text-brushed-brass focus:ring-brushed-brass">
+                  <span class="font-label text-label-sm text-alabaster-white">360° Live Tour Ready</span>
+                </label>
+
+                <button type="submit" class="inline-flex items-center justify-center px-5 py-3 rounded-sm bg-brushed-brass text-obsidian-charcoal border border-brushed-brass transition-colors hover:bg-alabaster-white hover:border-alabaster-white font-label text-label-lg shrink-0">
+                  Explore
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-1 text-warm-travertine/85">
+            <span class="font-mono text-mono-md tabular-nums">34.0736° N, 118.4004° W • 4 Flagship Live 3D Residences</span>
+            <a href="#collections" class="inline-flex items-center gap-2 font-label text-label-sm uppercase tracking-widest hover:text-brushed-brass">
+              <span>Scroll to Curated Collections</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">south</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Curated Architectural Collections & Filterable Catalog -->
+      <section id="collections" class="max-w-[1440px] mx-auto px-gutter-md lg:px-gutter-xl py-section border-b border-light-outline">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+          <div>
+            <span class="font-label text-label-sm uppercase tracking-widest text-light-secondary block mb-2">Portfolio Taxonomy</span>
+            <h2 class="font-headline text-headline-lg text-light-on-surface">Curated Architectural Collections</h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter residences by collection">
+            <button type="button" onclick="filterCollection(&#39;All&#39;)" data-col="All" class="col-chip px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">All Residences</button>
+            <button type="button" onclick="filterCollection(&#39;Modernist Estates&#39;)" data-col="Modernist Estates" class="col-chip px-4 py-1.5 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline font-label text-label-sm">Modernist Estates</button>
+            <button type="button" onclick="filterCollection(&#39;Waterfront Villas&#39;)" data-col="Waterfront Villas" class="col-chip px-4 py-1.5 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline font-label text-label-sm">Waterfront Villas</button>
+            <button type="button" onclick="filterCollection(&#39;Sky Penthouses&#39;)" data-col="Sky Penthouses" class="col-chip px-4 py-1.5 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline font-label text-label-sm">Sky Penthouses</button>
+            <button type="button" onclick="filterCollection(&#39;Architectural Land&#39;)" data-col="Architectural Land" class="col-chip px-4 py-1.5 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline font-label text-label-sm">Architectural Land</button>
+          </div>
+        </div>
+
+        <div id="residence-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- Featured Live-Tour Spotlight -->
+      <section id="spotlight" class="bg-dark-surface text-dark-on-surface py-section border-b border-dark-outline">
+        <div class="max-w-[1440px] mx-auto px-gutter-md lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            <span class="font-label text-label-sm uppercase tracking-widest text-brushed-brass">Live Virtual Tour Engine</span>
+            <h2 class="font-display text-display-md text-alabaster-white text-balance">
+              Walk Every Cantilever Before Boarding a Flight
+            </h2>
+            <p class="font-body text-body-lg text-warm-travertine/85">
+              Our spatial frosted-glass HUD lets private buyers inspect room proportions, natural light angles, and stone finishes across all four flagship estates.
+            </p>
+            <div class="grid grid-cols-2 gap-4 pt-2">
+              <div class="p-4 rounded-sm bg-dark-surface-container border border-dark-outline">
+                <p class="font-mono text-mono-md text-brushed-brass tabular-nums">60 FPS</p>
+                <p class="font-body text-body-md text-warm-travertine/80 mt-1">Spatial Room Transitions</p>
+              </div>
+              <div class="p-4 rounded-sm bg-dark-surface-container border border-dark-outline">
+                <p class="font-mono text-mono-md text-brushed-brass tabular-nums">4 Estates</p>
+                <p class="font-body text-body-md text-warm-travertine/80 mt-1">Interactive Room Dossiers</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button type="button" onclick="openTourModal(&#39;glass-pavilion&#39;)" class="inline-flex items-center gap-2 px-6 py-3 rounded-sm bg-brushed-brass text-obsidian-charcoal hover:bg-alabaster-white font-label text-label-lg">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">360</span>
+                <span>Launch Live 3D Tour</span>
+              </button>
+              <button type="button" onclick="openCompareDrawer()" class="inline-flex items-center gap-2 px-5 py-3 rounded-sm border border-dark-outline-variant text-alabaster-white hover:border-brushed-brass font-label text-label-lg">
+                <span>Compare Saved Estates</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="rounded-sm bg-dark-surface-container border border-dark-outline p-4">
+              <div class="flex items-center justify-between border-b border-dark-outline pb-3 mb-4">
+                <div>
+                  <span class="font-mono text-mono-md text-brushed-brass">FEATURED DOSSIER • 01</span>
+                  <h3 class="font-headline text-headline-md text-alabaster-white">The Glass Pavilion · Beverly Hills</h3>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-dark-surface-container-high border border-dark-outline-variant font-mono text-mono-md text-warm-travertine tabular-nums">32&#39; × 24&#39; Great Room</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <button type="button" onclick="openTourModal(&#39;glass-pavilion&#39;, 0)" class="text-left p-4 rounded-sm bg-dark-surface-container-low border border-dark-outline hover:border-brushed-brass transition-colors">
+                  <span class="font-mono text-mono-md text-brushed-brass block mb-1">01 · GALLERY</span>
+                  <span class="font-title text-title-md text-alabaster-white block">Travertine Atrium</span>
+                  <span class="font-body text-body-md text-warm-travertine/75 block mt-1">18ft floor-to-ceiling acoustic glazing</span>
+                </button>
+                <button type="button" onclick="openTourModal(&#39;glass-pavilion&#39;, 1)" class="text-left p-4 rounded-sm bg-dark-surface-container-low border border-dark-outline hover:border-brushed-brass transition-colors">
+                  <span class="font-mono text-mono-md text-brushed-brass block mb-1">02 · TERRACE</span>
+                  <span class="font-title text-title-md text-alabaster-white block">Infinity Cantilever</span>
+                  <span class="font-body text-body-md text-warm-travertine/75 block mt-1">270° Los Angeles basin vista</span>
+                </button>
+                <button type="button" onclick="openTourModal(&#39;glass-pavilion&#39;, 2)" class="text-left p-4 rounded-sm bg-dark-surface-container-low border border-dark-outline hover:border-brushed-brass transition-colors">
+                  <span class="font-mono text-mono-md text-brushed-brass block mb-1">03 · CELLAR</span>
+                  <span class="font-title text-title-md text-alabaster-white block">Private Tasting Vault</span>
+                  <span class="font-body text-body-md text-warm-travertine/75 block mt-1">1,400-bottle climate-locked cedar</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Market Insights & Provenance -->
+      <section id="insights" class="max-w-[1440px] mx-auto px-gutter-md lg:px-gutter-xl py-section">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="font-label text-label-sm uppercase tracking-widest text-light-secondary block mb-2">Advisory Research</span>
+            <h2 class="font-headline text-headline-lg text-light-on-surface">Market Insights &amp; Provenance</h2>
+          </div>
+          <span class="font-mono text-mono-md text-light-on-surface-variant">Q4 Architectural Monograph</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          <article class="p-gutter-lg rounded-sm bg-light-surface-container-low border border-light-outline flex flex-col justify-between gap-4">
+            <div>
+              <span class="font-mono text-mono-md text-light-secondary">01 • VALUATION</span>
+              <h3 class="font-headline text-headline-md text-light-on-surface mt-2 mb-2">The Enduring Premium of Trophy Modernism</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">Architect-signed steel and travertine residences outperformed broader luxury indices by 14.2% over the past decade.</p>
+            </div>
+            <button type="button" onclick="openAdvisoryModal(&#39;Request Q4 Trophy Modernism Brief&#39;)" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary text-left inline-flex items-center gap-1.5">
+              <span>Request Dossier</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </article>
+
+          <article class="p-gutter-lg rounded-sm bg-light-surface-container-low border border-light-outline flex flex-col justify-between gap-4">
+            <div>
+              <span class="font-mono text-mono-md text-light-secondary">02 • ENGINEERING</span>
+              <h3 class="font-headline text-headline-md text-light-on-surface mt-2 mb-2">Acoustic Glazing &amp; Coastal Resilience</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">How triple-laminated low-iron glass systems deliver gallery-grade quietness along exposed oceanfront bluffs.</p>
+            </div>
+            <button type="button" onclick="openAdvisoryModal(&#39;Request Coastal Engineering Brief&#39;)" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary text-left inline-flex items-center gap-1.5">
+              <span>Request Dossier</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </article>
+
+          <article class="p-gutter-lg rounded-sm bg-light-surface-container-low border border-light-outline flex flex-col justify-between gap-4">
+            <div>
+              <span class="font-mono text-mono-md text-light-secondary">03 • ADVISORY</span>
+              <h3 class="font-headline text-headline-md text-light-on-surface mt-2 mb-2">Cross-Border Structuring for UHNW Buyers</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">Confidential escrow, family-office trust coordination, and off-market acquisition protocols across four time zones.</p>
+            </div>
+            <button type="button" onclick="openAdvisoryModal(&#39;Schedule Senior Partner Call&#39;)" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary text-left inline-flex items-center gap-1.5">
+              <span>Schedule Advisory Call</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark-surface text-dark-on-surface border-t border-dark-outline py-10">
+      <div class="max-w-[1440px] mx-auto px-gutter-md lg:px-gutter-xl flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="font-headline text-headline-md text-alabaster-white">Atelier Estates</span>
+          <span class="font-mono text-mono-md text-brushed-brass">Beverly Hills · Miami · New York</span>
+        </div>
+        <p class="font-body text-body-md text-warm-travertine/70">Screening Room 4 of 4 · Independent Luxury Real Estate Template</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Interactive 360° Live Room Tour Modal -->
+  <div id="tour-modal" class="hidden fixed inset-0 z-[80] bg-obsidian-charcoal/90 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-4xl rounded-md bg-dark-surface border border-dark-outline-variant overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-dark-outline">
+        <div>
+          <span class="font-mono text-mono-md text-brushed-brass">360° SPATIAL TOUR ENGINE</span>
+          <h3 id="tour-modal-title" class="font-headline text-headline-md text-alabaster-white">The Glass Pavilion</h3>
+        </div>
+        <button type="button" onclick="closeTourModal()" aria-label="Close virtual tour" class="w-9 h-9 rounded-full bg-dark-surface-container-high text-alabaster-white flex items-center justify-center hover:bg-brushed-brass hover:text-obsidian-charcoal">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="relative aspect-video w-full overflow-hidden bg-obsidian-charcoal">
+        <img id="tour-modal-img" src="https://lh3.googleusercontent.com/aida/ALJJyrAlcErLlNPn1yQZ856rhTj4X1pl7yqbEi2f1BnIq4m4NZkze3m_adPRmJQfwh6YTt3gpb0rtmFNwX-4fwHtZOqvGbFKb0BRka-tWgCd4u4H3s4aEGtS16fPJBnlAVdRw88XZwaUOWRBGRLifOMLbsB-BSC9pwVg5Mwi9ShdMNjjC4qa5t-UIeFQ_4w53Brc_r3C0zJs9opyuYDjx0k084ORPQRBnDmEt4MAf9GLQOxnDawE" alt="Architectural interior view" class="w-full h-full object-cover">
+        <div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-obsidian-charcoal/95 via-obsidian-charcoal/60 to-transparent flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span id="tour-room-eyebrow" class="font-mono text-mono-md text-brushed-brass">ROOM 01 / 03</span>
+            <h4 id="tour-room-name" class="font-headline text-headline-md text-alabaster-white">Travertine Atrium</h4>
+            <p id="tour-room-spec" class="font-body text-body-md text-warm-travertine/90">32&#39; × 24&#39; · 18ft Acoustic Low-Iron Glazing · Natural Oak Soffits</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="selectTourRoom(0)" class="room-btn px-3 py-1.5 rounded-full bg-brushed-brass text-obsidian-charcoal font-label text-label-sm">01 Atrium</button>
+            <button type="button" onclick="selectTourRoom(1)" class="room-btn px-3 py-1.5 rounded-full bg-dark-surface/80 text-alabaster-white border border-alabaster-white/25 font-label text-label-sm">02 Terrace</button>
+            <button type="button" onclick="selectTourRoom(2)" class="room-btn px-3 py-1.5 rounded-full bg-dark-surface/80 text-alabaster-white border border-alabaster-white/25 font-label text-label-sm">03 Cellar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Saved & Comparison Drawer -->
+  <div id="compare-backdrop" class="hidden fixed inset-0 z-[80] bg-obsidian-charcoal/60 backdrop-blur-sm flex justify-end">
+    <div class="w-full max-w-lg bg-light-surface h-full border-l border-light-outline p-6 flex flex-col justify-between overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-light-outline">
+          <div>
+            <span class="font-mono text-mono-md text-light-secondary">SHORTLIST MATRIX</span>
+            <h3 class="font-headline text-headline-md text-light-on-surface">Saved Residences</h3>
+          </div>
+          <button type="button" onclick="closeCompareDrawer()" aria-label="Close saved residences" class="w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div id="compare-list" class="mt-6 flex flex-col gap-4"></div>
+      </div>
+      <div class="pt-6 border-t border-light-outline mt-6">
+        <button type="button" onclick="closeCompareDrawer(); openAdvisoryModal(&#39;Schedule Private Viewing for Shortlist&#39;);" class="w-full py-3 rounded-sm bg-light-primary text-light-on-primary hover:bg-brushed-brass hover:text-obsidian-charcoal font-label text-label-lg">
+          Schedule Private Viewing for Shortlist
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Private Advisory Modal -->
+  <div id="advisory-modal" class="hidden fixed inset-0 z-[80] bg-obsidian-charcoal/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-sm bg-light-surface border border-light-outline p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div>
+          <span class="font-mono text-mono-md text-light-secondary">PRIVATE ADVISORY</span>
+          <h3 id="advisory-title" class="font-headline text-headline-md text-light-on-surface">Private Portfolio Consultation</h3>
+        </div>
+        <button type="button" onclick="closeAdvisoryModal()" aria-label="Close advisory form" class="w-8 h-8 rounded-full bg-light-surface-container text-light-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form onsubmit="submitAdvisory(event)" class="flex flex-col gap-3">
+        <input type="text" required placeholder="Principal or Family Office Name" class="w-full rounded-sm border-light-outline bg-light-surface-container-low text-body-md text-light-on-surface">
+        <input type="email" required placeholder="Private Email Address" class="w-full rounded-sm border-light-outline bg-light-surface-container-low text-body-md text-light-on-surface">
+        <select class="w-full rounded-sm border-light-outline bg-light-surface-container-low text-body-md text-light-on-surface">
+          <option>Confidential In-Person Viewing</option>
+          <option>Live Guided 3D Walkthrough</option>
+          <option>Architectural Dossier &amp; Disclosures</option>
+        </select>
+        <button type="submit" class="mt-2 w-full py-3 rounded-sm bg-light-primary text-light-on-primary hover:bg-brushed-brass hover:text-obsidian-charcoal font-label text-label-lg">
+          Confirm Advisory Request
+        </button>
+      </form>
+      <p id="advisory-confirm" class="hidden mt-4 p-3 rounded-sm bg-success/10 border border-success/30 text-success font-body text-body-md">
+        Request logged. Senior Partner Elena Vance will respond with confidential dossier credentials.
+      </p>
+    </div>
+  </div>
+
+  <!-- Zoom-Out Cinematographic Screening Room Overview -->
+  <div id="zoom-overview" role="dialog" aria-modal="true" aria-label="Screening Room Overview" class="zoom-overview-panel hidden fixed inset-0 z-[85] bg-[#090D1F]/90 backdrop-blur-xl flex items-center justify-center p-6">
+    <div class="w-full max-w-5xl flex flex-col gap-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="font-mono text-[13px] text-[#6CD3F7]">CINEMATOGRAPHIC OVERVIEW</span>
+          <h2 class="font-headline text-[30px] text-[#DEE1FB]">Choose a Screening Room to Focus</h2>
+        </div>
+        <button type="button" onclick="toggleZoomOverview(false)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#25293C] text-[#DEE1FB] border border-[#464555] font-label text-label-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">zoom_in</span>
+          <span>Resume Site</span>
+        </button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+        <button type="button" onclick="navigateWithWipe(&#39;../page-1-cinema-lobby/CinemaLobby.html&#39;)" class="text-left p-5 rounded-xl bg-[#161A2C] border border-[#464555] hover:border-[#C3C0FF] transition-transform hover:scale-[1.02] flex flex-col justify-between gap-4">
+          <div><span class="font-mono text-[12px] text-[#C3C0FF]">LOBBY</span><h3 class="font-headline text-[22px] text-[#DEE1FB] mt-1">NNADOZIE IKENNA</h3><p class="font-body text-[13px] text-[#C7C4D8] mt-1">Profile &amp; Reel</p></div>
+          <span class="font-label text-[13px] text-[#C3C0FF]">Zoom In →</span>
+        </button>
+        <button type="button" onclick="navigateWithWipe(&#39;../page-6-cinematographic-room/CinematographicRoom.html&#39;)" class="text-left p-5 rounded-xl bg-[#161A2C] border border-[#464555] hover:border-[#6CD3F7] transition-transform hover:scale-[1.02] flex flex-col justify-between gap-4">
+          <div><span class="font-mono text-[12px] text-[#6CD3F7]">4-SITE WALL</span><h3 class="font-headline text-[22px] text-[#DEE1FB] mt-1">Cinema Room</h3><p class="font-body text-[13px] text-[#C7C4D8] mt-1">Parallel Screening</p></div>
+          <span class="font-label text-[13px] text-[#6CD3F7]">Zoom In →</span>
+        </button>
+        <button type="button" onclick="navigateWithWipe(&#39;../page-2-veronica-sells/VeronicaSells.html&#39;)" class="text-left p-5 rounded-xl bg-[#161A2C] border border-[#464555] hover:border-[#C3C0FF] transition-transform hover:scale-[1.02] flex flex-col justify-between gap-4">
+          <div><span class="font-mono text-[12px] text-[#C3C0FF]">01 · E-COMMERCE</span><h3 class="font-headline text-[22px] text-[#DEE1FB] mt-1">Veronica Sells</h3><p class="font-body text-[13px] text-[#C7C4D8] mt-1">E-Commerce Storefront</p></div>
+          <span class="font-label text-[13px] text-[#C3C0FF]">Zoom In →</span>
+        </button>
+        <button type="button" onclick="navigateWithWipe(&#39;../page-3-funnelmint/FunnelMint.html&#39;)" class="text-left p-5 rounded-xl bg-[#161A2C] border border-[#464555] hover:border-[#6CD3F7] transition-transform hover:scale-[1.02] flex flex-col justify-between gap-4">
+          <div><span class="font-mono text-[12px] text-[#6CD3F7]">02 · SAAS</span><h3 class="font-headline text-[22px] text-[#DEE1FB] mt-1">FunnelMint</h3><p class="font-body text-[13px] text-[#C7C4D8] mt-1">SaaS Marketing</p></div>
+          <span class="font-label text-[13px] text-[#6CD3F7]">Zoom In →</span>
+        </button>
+        <button type="button" onclick="navigateWithWipe(&#39;../page-4-sizzle-hut/SizzleHut.html&#39;)" class="text-left p-5 rounded-xl bg-[#161A2C] border border-[#464555] hover:border-[#EFC377] transition-transform hover:scale-[1.02] flex flex-col justify-between gap-4">
+          <div><span class="font-mono text-[12px] text-[#EFC377]">03 · DINING</span><h3 class="font-headline text-[22px] text-[#DEE1FB] mt-1">Sizzle Hut</h3><p class="font-body text-[13px] text-[#C7C4D8] mt-1">Local Restaurant</p></div>
+          <span class="font-label text-[13px] text-[#EFC377]">Zoom In →</span>
+        </button>
+        <button type="button" onclick="toggleZoomOverview(false)" class="text-left p-5 rounded-xl bg-[#1F2336] border-2 border-[#5CD995] flex flex-col justify-between gap-4">
+          <div><span class="font-mono text-[12px] text-[#5CD995]">04 · ACTIVE</span><h3 class="font-headline text-[22px] text-[#DEE1FB] mt-1">Atelier Estates</h3><p class="font-body text-[13px] text-[#C7C4D8] mt-1">Luxury Real Estate</p></div>
+          <span class="font-label text-[13px] text-[#5CD995]">Focused</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Persistent Floating Portfolio Switcher & Guided Live Tour HUD -->
+  <nav id="portfolio-switcher" aria-label="Portfolio Switcher" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[70] max-w-[95vw]">
+    <div id="switcher-pill" class="flex items-center gap-1 p-1.5 rounded-full bg-[#090D1F]/85 backdrop-blur-xl border border-[#464555]/70 shadow-2xl overflow-x-auto">
+      <button type="button" onclick="navigateWithWipe(&#39;../page-1-cinema-lobby/CinemaLobby.html&#39;)" class="px-3.5 py-1.5 rounded-full text-[#C7C4D8] hover:text-[#DEE1FB] hover:bg-[#25293C] font-label text-label-sm whitespace-nowrap">Profile</button>
+      <button type="button" onclick="navigateWithWipe(&#39;../page-6-cinematographic-room/CinematographicRoom.html&#39;)" class="px-3.5 py-1.5 rounded-full text-[#6CD3F7] hover:text-[#DEE1FB] hover:bg-[#25293C] font-label text-label-sm whitespace-nowrap">Cinema Room</button>
+      <button type="button" onclick="navigateWithWipe(&#39;../page-2-veronica-sells/VeronicaSells.html&#39;)" class="px-3.5 py-1.5 rounded-full text-[#C7C4D8] hover:text-[#DEE1FB] hover:bg-[#25293C] font-label text-label-sm whitespace-nowrap">1 · Veronica Sells</button>
+      <button type="button" onclick="navigateWithWipe(&#39;../page-3-funnelmint/FunnelMint.html&#39;)" class="px-3.5 py-1.5 rounded-full text-[#C7C4D8] hover:text-[#DEE1FB] hover:bg-[#25293C] font-label text-label-sm whitespace-nowrap">2 · FunnelMint</button>
+      <button type="button" onclick="navigateWithWipe(&#39;../page-4-sizzle-hut/SizzleHut.html&#39;)" class="px-3.5 py-1.5 rounded-full text-[#C7C4D8] hover:text-[#DEE1FB] hover:bg-[#25293C] font-label text-label-sm whitespace-nowrap">3 · Sizzle Hut</button>
+      <a href="../page-5-atelier-estates/AtelierEstates.html" aria-current="page" class="px-3.5 py-1.5 rounded-full bg-[#C3C0FF] text-[#1D00A5] font-label text-label-sm whitespace-nowrap">4 · Atelier Estates</a>
+      <span class="w-px h-5 bg-[#464555]/60 mx-1 shrink-0" aria-hidden="true"></span>
+      <button type="button" onclick="toggleZoomOverview(true)" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#25293C] text-[#DEE1FB] font-label text-label-sm whitespace-nowrap hover:bg-[#31354A]">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">zoom_out_map</span>
+        <span>Zoom Out</span>
+      </button>
+      <button type="button" onclick="startLiveTour()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#6CD3F7] text-[#003543] font-label text-label-sm whitespace-nowrap hover:opacity-90">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">slideshow</span>
+        <span>Live Tour</span>
+      </button>
+    </div>
+
+    <div id="live-tour-hud" class="hidden flex items-center gap-3 px-4 py-2 rounded-full bg-[#090D1F]/90 backdrop-blur-xl border border-[#6CD3F7]/60 shadow-2xl">
+      <span class="px-2.5 py-0.5 rounded-full bg-[#6CD3F7]/20 text-[#6CD3F7] font-mono text-[12px] tabular-nums">6 / 6</span>
+      <span class="font-label text-label-sm text-[#DEE1FB] whitespace-nowrap hidden sm:inline">Atelier Estates · Luxury Real Estate</span>
+      <div class="flex items-center gap-1">
+        <button type="button" onclick="tourStep(-1)" aria-label="Previous stop" class="w-8 h-8 rounded-full bg-[#25293C] text-[#DEE1FB] flex items-center justify-center"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span></button>
+        <button type="button" onclick="toggleTourPlay()" aria-label="Pause tour" class="w-8 h-8 rounded-full bg-[#C3C0FF] text-[#1D00A5] flex items-center justify-center"><span id="tour-play-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">pause</span></button>
+        <button type="button" onclick="tourStep(1)" aria-label="Next stop" class="w-8 h-8 rounded-full bg-[#25293C] text-[#DEE1FB] flex items-center justify-center"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></button>
+        <button type="button" onclick="exitLiveTour()" class="ml-1 px-3 py-1 rounded-full bg-[#1B1F31] text-[#C7C4D8] hover:text-[#DEE1FB] border border-[#464555] font-label text-label-sm">Exit</button>
+      </div>
+    </div>
+  </nav>
+
+  <script data-stitch-original-script="ed7e372701120ca8===../../images/ae_prop_1.jpg|||86e2ca2046764b7c===../../images/ae_prop_2.jpg|||6d5f4ea131c3258a===../../images/ae_prop_3.jpg|||a3bce2daf296a437===../../images/ae_prop_4.jpg">
+    const ESTATES = [
+      {
+        id: 'glass-pavilion',
+        title: 'The Glass Pavilion',
+        location: 'Beverly Hills, CA',
+        collection: 'Modernist Estates',
+        priceM: 18.5,
+        sqft: 9400,
+        beds: 6,
+        baths: 8,
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrAlcErLlNPn1yQZ856rhTj4X1pl7yqbEi2f1BnIq4m4NZkze3m_adPRmJQfwh6YTt3gpb0rtmFNwX-4fwHtZOqvGbFKb0BRka-tWgCd4u4H3s4aEGtS16fPJBnlAVdRw88XZwaUOWRBGRLifOMLbsB-BSC9pwVg5Mwi9ShdMNjjC4qa5t-UIeFQ_4w53Brc_r3C0zJs9opyuYDjx0k084ORPQRBnDmEt4MAf9GLQOxnDawE',
+        rooms: [
+          { name: 'Travertine Atrium', spec: "32' × 24' · 18ft Acoustic Low-Iron Glazing · Natural Oak Soffits" },
+          { name: 'Infinity Cantilever Terrace', spec: "68' Zero-Edge Lap Pool · 270° Los Angeles Basin Vista" },
+          { name: 'Private Tasting Vault', spec: "1,400-Bottle Climate-Locked Cedar · Smoked Brass Hardware" }
+        ]
+      },
+      {
+        id: 'villa-solis',
+        title: 'Villa Solis Waterfront',
+        location: 'Miami Beach, FL',
+        collection: 'Waterfront Villas',
+        priceM: 14.8,
+        sqft: 7200,
+        beds: 5,
+        baths: 6,
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrBz7_OownygOhpqMOCe8xl0fK47rR9zJwKaDXi7V5Tb2-XmI7iB1RRJj3IZDUXflaIndHwYMjReiwA46ZsrusZulBeS5hYIOq7iPL2URTth3jnq9qea9ov3n8ID7r8h3Ql8yXcNW8a2F6MWRmc9wWt9svyUd8OdMJ-uDp9c3vsLoMWb2xjm5ky1XoC6_ATK4ny6HgizZ5jeLLbeqQE0hYNY2VEnwYbJPO9GrZcHQa7ptVAE',
+        rooms: [
+          { name: 'Biscayne Bay Salon', spec: "36' × 22' · Coral Stone Flooring · Hurricane-Rated Motorized Glass" },
+          { name: 'Private Deep-Water Dock', spec: "110' Yacht Berth · Limestone Pool Deck & Outdoor Kitchen" },
+          { name: 'Primary Ocean Suite', spec: "24' × 20' · Wraparound Corner Balcony · Travertine Wet Room" }
+        ]
+      },
+      {
+        id: 'skyline-42b',
+        title: 'Skyline Penthouse 42B',
+        location: 'Tribeca, New York',
+        collection: 'Sky Penthouses',
+        priceM: 21.2,
+        sqft: 6100,
+        beds: 4,
+        baths: 5,
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrBJuQzhoT9Uup2WykmBNY8GEnpx-hb5_5aMewZfo2RykVTk7rcOqxhI78H2N88Z9VMadZ-miZKMY8zWoAubZAa_2s5XmdcXPOjyFN-qfPZe0aZzAQPSyem19UGcfjnu0KnZkAgV4Qu00jrGJW3CghXNfgj9UcCHeMeOG-XsvmJfaeQx8tCvjtkOhcqGOOG4IxYr7lv83dstRBLsOBGXX5UIiOws5Ti3iZ8BhmC-nwfe8pA',
+        rooms: [
+          { name: 'Full-Floor Great Room', spec: "44' × 26' · 360° Hudson & Midtown Skyline Exposure" },
+          { name: 'Private Rooftop Loggia', spec: "2,200 sq ft Landscaped Terrace · Linear Gas Hearth" },
+          { name: 'Sculptural Library', spec: "Fluted Walnut Millwork · Integrated Lutron Gallery Lighting" }
+        ]
+      },
+      {
+        id: 'big-sur-bluff',
+        title: 'Coastline Ridge Sanctuary',
+        location: 'Big Sur, CA',
+        collection: 'Architectural Land',
+        priceM: 9.6,
+        sqft: 4850,
+        beds: 4,
+        baths: 4,
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrAF079g3kJ6A4zzA2aHL8gv_0h1SNMR-hGPtsqyG5slB8ZdBKTbutuZ4pYkQnctfCQRIo1xlokhTbOc_MADG08YmeZK6Lt94F9IjjuwUbNlirVsxI7Cf4EI-lUQlLn-AeNuOH2yS90AWzCusgGB5o6PEB4d7eT1hfu5mX04FppSC4AYf8O3xbWh_nAUJpKzhEwayWkiKv2SStGDHSZ_eCRYxpSNz7ETp0MBSBh5C_gTyxsX',
+        rooms: [
+          { name: 'Board-Formed Concrete Hearth', spec: "28' × 22' · Pacific Cliffside Horizon · Radiant Stone Floors" },
+          { name: 'Cedar Meditation Deck', spec: "12-Acre Private Bluff Parcel · Native Cypress Canopy" },
+          { name: 'Guest Studio Pavilion', spec: "1,100 sq ft Detached Residence · Off-Grid Solar Microgrid" }
+        ]
+      }
+    ];
+
+    let currency = 'USD';
+    let unit = 'sqft';
+    let savedIds = new Set(['glass-pavilion', 'villa-solis']);
+    let currentTourEstate = ESTATES[0];
+
+    function fmtPrice(m) {
+      if (currency === 'EUR') return '€' + (m * 0.92).toFixed(1) + 'M';
+      return '$' + m.toFixed(1) + 'M';
+    }
+    function fmtArea(sqft) {
+      if (unit === 'sqm') return Math.round(sqft * 0.0929).toLocaleString() + ' m²';
+      return sqft.toLocaleString() + ' sq ft';
+    }
+
+    function toggleCurrency() {
+      currency = currency === 'USD' ? 'EUR' : 'USD';
+      document.getElementById('currency-btn').textContent = currency === 'USD' ? '$ USD' : '€ EUR';
+      renderEstates(activeCollection);
+      renderCompareList();
+    }
+    function toggleUnit() {
+      unit = unit === 'sqft' ? 'sqm' : 'sqft';
+      document.getElementById('unit-btn').textContent = unit === 'sqft' ? 'sq ft' : 'm²';
+      renderEstates(activeCollection);
+      renderCompareList();
+    }
+
+    let activeCollection = 'All';
+    function renderEstates(col, maxPriceM, query) {
+      let list = col === 'All' ? ESTATES : ESTATES.filter(e => e.collection === col);
+      if (maxPriceM && maxPriceM !== 'all') list = list.filter(e => e.priceM <= Number(maxPriceM));
+      if (query) {
+        const q = query.toLowerCase();
+        list = list.filter(e => e.title.toLowerCase().includes(q) || e.location.toLowerCase().includes(q));
+      }
+      const grid = document.getElementById('residence-grid');
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full p-8 rounded-sm bg-light-surface-container border border-light-outline text-center"><p class="font-headline text-headline-md text-light-on-surface">No residences match those criteria.</p><button type="button" onclick="filterCollection('All')" class="mt-3 px-4 py-2 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">Reset Filters</button></div>`;
+        return;
+      }
+      grid.innerHTML = list.map(e => {
+        const isSaved = savedIds.has(e.id);
+        return `
+        <article class="group flex flex-col justify-between rounded-sm bg-light-surface-container-low border border-light-outline overflow-hidden hover:border-light-primary transition-colors">
+          <div>
+            <div class="relative aspect-[4/3] w-full overflow-hidden border-b border-light-outline">
+              <img src="${e.image}" alt="${e.title} in ${e.location}" class="w-full h-full object-cover">
+              <button type="button" onclick="toggleSave('${e.id}')" aria-label="Save ${e.title}" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-dark-surface/75 backdrop-blur-md border border-alabaster-white/25 flex items-center justify-center text-alabaster-white hover:border-brushed-brass">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">${isSaved ? 'bookmark' : 'bookmark_border'}</span>
+              </button>
+              <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-dark-surface/80 backdrop-blur-md text-brushed-brass font-label text-label-sm">${e.collection}</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-1.5">
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="font-headline text-headline-md text-light-on-surface">${e.title}</h3>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant">${e.location}</p>
+              <div class="pt-2 mt-1 border-t border-light-outline flex items-center justify-between font-mono text-mono-md tabular-nums">
+                <span class="text-light-on-surface font-semibold">${fmtPrice(e.priceM)}</span>
+                <span class="text-light-on-surface-variant">${fmtArea(e.sqft)} · ${e.beds}bd/${e.baths}ba</span>
+              </div>
+            </div>
+          </div>
+          <div class="p-gutter-md pt-0">
+            <button type="button" onclick="openTourModal('${e.id}', 0)" class="w-full py-2.5 rounded-sm bg-light-primary text-light-on-primary hover:bg-brushed-brass hover:text-obsidian-charcoal font-label text-label-lg transition-colors">
+              Step Inside 3D Tour
+            </button>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    function filterCollection(col) {
+      activeCollection = col;
+      document.querySelectorAll('.col-chip').forEach(b => {
+        const active = b.getAttribute('data-col') === col;
+        b.className = active
+          ? 'col-chip px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm'
+          : 'col-chip px-4 py-1.5 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline font-label text-label-sm';
+      });
+      renderEstates(col);
+    }
+
+    function applySearchFilter(e) {
+      e.preventDefault();
+      const q = document.getElementById('search-location').value.trim();
+      const type = document.getElementById('search-type').value;
+      const price = document.getElementById('search-price').value;
+      filterCollection(type);
+      renderEstates(type, price, q);
+      document.getElementById('collections').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function toggleSave(id) {
+      if (savedIds.has(id)) savedIds.delete(id); else savedIds.add(id);
+      document.getElementById('saved-count').textContent = savedIds.size;
+      renderEstates(activeCollection);
+      renderCompareList();
+    }
+
+    function renderCompareList() {
+      const list = ESTATES.filter(e => savedIds.has(e.id));
+      const el = document.getElementById('compare-list');
+      if (!list.length) {
+        el.innerHTML = `<p class="font-body text-body-md text-light-on-surface-variant">No saved residences yet. Bookmark any property card to compare.</p>`;
+        return;
+      }
+      el.innerHTML = list.map(e => `
+        <div class="p-4 rounded-sm bg-light-surface-container-low border border-light-outline flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${e.image}" alt="${e.title}" class="w-16 h-12 object-cover rounded-xs shrink-0">
+            <div class="min-w-0">
+              <p class="font-headline text-title-lg text-light-on-surface truncate">${e.title}</p>
+              <p class="font-mono text-mono-md text-light-secondary tabular-nums">${fmtPrice(e.priceM)} · ${fmtArea(e.sqft)}</p>
+            </div>
+          </div>
+          <button type="button" onclick="toggleSave('${e.id}')" class="px-3 py-1.5 rounded-sm border border-light-outline text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm shrink-0">Remove</button>
+        </div>
+      `).join('');
+    }
+
+    function openCompareDrawer() { renderCompareList(); document.getElementById('compare-backdrop').classList.remove('hidden'); }
+    function closeCompareDrawer() { document.getElementById('compare-backdrop').classList.add('hidden'); }
+
+    function openTourModal(estateId, roomIdx) {
+      currentTourEstate = ESTATES.find(e => e.id === estateId) || ESTATES[0];
+      document.getElementById('tour-modal-title').textContent = `${currentTourEstate.title} · ${currentTourEstate.location}`;
+      document.getElementById('tour-modal-img').src = currentTourEstate.image;
+      selectTourRoom(roomIdx || 0);
+      document.getElementById('tour-modal').classList.remove('hidden');
+    }
+    function selectTourRoom(idx) {
+      const r = currentTourEstate.rooms[idx] || currentTourEstate.rooms[0];
+      document.getElementById('tour-room-eyebrow').textContent = `ROOM 0${idx + 1} / 03`;
+      document.getElementById('tour-room-name').textContent = r.name;
+      document.getElementById('tour-room-spec').textContent = r.spec;
+      document.querySelectorAll('.room-btn').forEach((b, i) => {
+        b.className = i === idx
+          ? 'room-btn px-3 py-1.5 rounded-full bg-brushed-brass text-obsidian-charcoal font-label text-label-sm'
+          : 'room-btn px-3 py-1.5 rounded-full bg-dark-surface/80 text-alabaster-white border border-alabaster-white/25 font-label text-label-sm';
+      });
+    }
+    function closeTourModal() { document.getElementById('tour-modal').classList.add('hidden'); }
+
+    function openAdvisoryModal(title) {
+      document.getElementById('advisory-title').textContent = title || 'Private Portfolio Consultation';
+      document.getElementById('advisory-confirm').classList.add('hidden');
+      document.getElementById('advisory-modal').classList.remove('hidden');
+    }
+    function closeAdvisoryModal() { document.getElementById('advisory-modal').classList.add('hidden'); }
+    function submitAdvisory(e) { e.preventDefault(); document.getElementById('advisory-confirm').classList.remove('hidden'); }
+
+    const TOUR_ROUTES = ['../page-1-cinema-lobby/CinemaLobby.html', '../page-6-cinematographic-room/CinematographicRoom.html', '../page-2-veronica-sells/VeronicaSells.html', '../page-3-funnelmint/FunnelMint.html', '../page-4-sizzle-hut/SizzleHut.html', '../page-5-atelier-estates/AtelierEstates.html'];
+    let tourActive = false, tourPlaying = true, tourTimer = null;
+    function navigateWithWipe(url, isTour) {
+      const m = document.querySelector('main');
+      if (m) { m.classList.add('screening-stage'); m.style.transform = 'scale(1.06)'; }
+      document.getElementById('filmic-curtain').style.opacity = '1';
+      setTimeout(() => { window.location.href = isTour ? url + '?tour=1' : url; }, 320);
+    }
+    let zoomCloseTimer = null;
+    function toggleZoomOverview(show) {
+      const m = document.querySelector('main');
+      const modal = document.getElementById('zoom-overview');
+      clearTimeout(zoomCloseTimer);
+      if (show) {
+        if (m) { m.classList.add('screening-stage'); m.style.transform = 'scale(0.86)'; m.style.opacity = '0.25'; m.style.filter = 'blur(4px)'; }
+        modal.classList.remove('hidden');
+        requestAnimationFrame(() => modal.classList.add('is-open'));
+      } else {
+        if (m) { m.style.transform = 'scale(1)'; m.style.opacity = '1'; m.style.filter = 'none'; }
+        modal.classList.remove('is-open');
+        zoomCloseTimer = setTimeout(() => modal.classList.add('hidden'), 540);
+      }
+    }
+    function startLiveTour() {
+      tourActive = true; tourPlaying = true;
+      try { sessionStorage.setItem('portfolio_tour_active', '1'); } catch (e) {}
+      document.getElementById('switcher-pill').classList.add('hidden');
+      document.getElementById('live-tour-hud').classList.remove('hidden');
+      clearTimeout(tourTimer);
+      tourTimer = setTimeout(() => { if (tourActive && tourPlaying) navigateWithWipe(TOUR_ROUTES[0], true); }, 6000);
+    }
+    function toggleTourPlay() {
+      tourPlaying = !tourPlaying;
+      document.getElementById('tour-play-icon').textContent = tourPlaying ? 'pause' : 'play_arrow';
+      clearTimeout(tourTimer);
+      if (tourPlaying) tourTimer = setTimeout(() => { if (tourActive && tourPlaying) navigateWithWipe(TOUR_ROUTES[0], true); }, 5000);
+    }
+    function tourStep(delta) { clearTimeout(tourTimer); navigateWithWipe(TOUR_ROUTES[(5 + delta + TOUR_ROUTES.length) % TOUR_ROUTES.length], true); }
+    function exitLiveTour() {
+      tourActive = false; clearTimeout(tourTimer);
+      try { sessionStorage.removeItem('portfolio_tour_active'); } catch (e) {}
+      document.getElementById('live-tour-hud').classList.add('hidden');
+      document.getElementById('switcher-pill').classList.remove('hidden');
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT')) return;
+      if (e.key === 'Escape') { if (tourActive) exitLiveTour(); toggleZoomOverview(false); }
+      else if (e.key === 'z' || e.key === 'Z') { toggleZoomOverview(document.getElementById('zoom-overview').classList.contains('hidden')); }
+    });
+    (function setupReveal() {
+      if (!('IntersectionObserver' in window)) return;
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('reveal-visible'); obs.unobserve(en.target); } });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('main section').forEach((el, idx) => { if (idx > 0) { el.classList.add('reveal-ready'); obs.observe(el); } });
+    })();
+
+    renderEstates('All');
+    (function() {
+      const p = new URLSearchParams(window.location.search);
+      let isTour = p.get('tour') === '1';
+      try { if (sessionStorage.getItem('portfolio_tour_active') === '1') isTour = true; } catch (e) {}
+      if (isTour) startLiveTour();
+    })();
+  </script>
+
+
+</body></html>

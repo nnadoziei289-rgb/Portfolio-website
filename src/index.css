@@ -1,0 +1,686 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Solid nocturnal initial paint to prevent blank white flashes */
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    margin: 0;
+    background-color: #0e1225;
+    color: #dee1fb;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #6cd3f7;
+    outline-offset: 2px;
+  }
+}
+
+/* ==========================================================================
+   Strict Theme Isolation Namespaces (Zero Cross-Page Font or Color Leakage)
+   ========================================================================== */
+
+[data-theme="lobby"] {
+  --font-display: "Playfair", Georgia, serif;
+  --font-headline: "Playfair", Georgia, serif;
+  --font-title: "Alata", system-ui, sans-serif;
+  --font-body: "Alata", system-ui, sans-serif;
+  --font-label: "Alata", system-ui, sans-serif;
+  --font-mono: "Red Hat Mono", ui-monospace, monospace;
+  background-color: #0e1225;
+  color: #dee1fb;
+  font-family: var(--font-body);
+}
+
+[data-theme="cinema-room"] {
+  --font-display: "Playfair", Georgia, serif;
+  --font-headline: "Playfair", Georgia, serif;
+  --font-title: "Alata", system-ui, sans-serif;
+  --font-body: "Alata", system-ui, sans-serif;
+  --font-label: "Alata", system-ui, sans-serif;
+  --font-mono: "Red Hat Mono", ui-monospace, monospace;
+  background-color: #0e1225;
+  color: #dee1fb;
+  font-family: var(--font-body);
+}
+
+[data-theme="veronica"] {
+  --font-display: "Afacad Flux", system-ui, sans-serif;
+  --font-headline: "Afacad Flux", system-ui, sans-serif;
+  --font-title: "Instrument Sans", system-ui, sans-serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+  --font-label: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, monospace;
+  background-color: #110f2f;
+  color: #e3dfff;
+  font-family: var(--font-body);
+}
+
+[data-theme="funnelmint"] {
+  --font-display: "Wix Madefor Display", system-ui, sans-serif;
+  --font-headline: "Wix Madefor Display", system-ui, sans-serif;
+  --font-title: "Instrument Sans", system-ui, sans-serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+  --font-label: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, monospace;
+  background-color: #0d1513;
+  color: #dce4e1;
+  font-family: var(--font-body);
+}
+
+[data-theme="sizzle"] {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-headline: "Cormorant Garamond", Georgia, serif;
+  --font-title: "PT Sans", system-ui, sans-serif;
+  --font-body: "PT Sans", system-ui, sans-serif;
+  --font-label: "PT Sans", system-ui, sans-serif;
+  --font-mono: "PT Mono", ui-monospace, monospace;
+  background-color: #fff8f5;
+  color: #231a14;
+  font-family: var(--font-body);
+}
+
+[data-theme="atelier"] {
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-headline: "Instrument Serif", Georgia, serif;
+  --font-title: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-label: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, monospace;
+  background-color: #f9f8f6;
+  color: #161616;
+  font-family: var(--font-body);
+}
+
+.t-display {
+  font-family: var(--font-display);
+}
+.t-headline {
+  font-family: var(--font-headline);
+}
+.t-title {
+  font-family: var(--font-title);
+}
+.t-body {
+  font-family: var(--font-body);
+}
+.t-label {
+  font-family: var(--font-label);
+}
+.t-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "zero" 0;
+}
+
+/* Persistent Chrome scoped strictly to Cinema Lobby typography */
+.portfolio-chrome {
+  font-family: "Alata", system-ui, sans-serif;
+}
+.portfolio-chrome-headline {
+  font-family: "Playfair", Georgia, serif;
+}
+.portfolio-chrome-mono {
+  font-family: "Red Hat Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   NexusGrid Glass-Sheen Card Style (STRICTLY Scoped to Page 1 Cinema Lobby)
+   ========================================================================== */
+@layer components {
+  [data-theme="lobby"] .lovable-card {
+    --liquid-accent: 195, 192, 255;
+    position: relative;
+    overflow: hidden;
+    background-color: rgba(54, 74, 184, 0.11);
+    background-image:
+      radial-gradient(
+        95% 75% at 10% 0%,
+        rgba(var(--liquid-accent), 0.16) 0%,
+        transparent 62%
+      ),
+      linear-gradient(
+        138deg,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(130, 148, 250, 0.08) 38%,
+        rgba(44, 60, 158, 0.09) 70%,
+        rgba(255, 255, 255, 0.07) 100%
+      );
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 24px;
+    box-shadow:
+      inset 0 1px 1px 0 rgba(255, 255, 255, 0.62),
+      inset 1px 0 0 0 rgba(255, 255, 255, 0.28),
+      inset -1px 0 0 0 rgba(255, 255, 255, 0.1),
+      inset 0 -1px 1px 0 rgba(var(--liquid-accent), 0.3),
+      inset 0 12px 24px -14px rgba(255, 255, 255, 0.24),
+      0 20px 48px -14px rgba(3, 6, 20, 0.66),
+      0 2px 14px rgba(72, 92, 218, 0.14);
+    backdrop-filter: blur(20px) saturate(2) contrast(1.04) brightness(1.08);
+    -webkit-backdrop-filter: blur(20px) saturate(2) contrast(1.04) brightness(1.08);
+    transition:
+      border-color 400ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 400ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 400ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 680ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Crisp diagonal glass pane reflection & subtle bottom caustic glow */
+  [data-theme="lobby"] .lovable-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+      linear-gradient(
+        126deg,
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(255, 255, 255, 0.08) 24%,
+        rgba(255, 255, 255, 0.01) 42%,
+        transparent 52%,
+        rgba(255, 255, 255, 0.05) 86%,
+        rgba(var(--liquid-accent), 0.14) 100%
+      ),
+      radial-gradient(
+        85% 42% at 50% -8%,
+        rgba(255, 255, 255, 0.24) 0%,
+        transparent 68%
+      );
+    opacity: 0.88;
+    transition: opacity 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Luminous hairline specular rim along the top glass bevel */
+  [data-theme="lobby"] .lovable-card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.92) 34%,
+      rgba(var(--liquid-accent), 0.85) 66%,
+      transparent 100%
+    );
+    opacity: 0.85;
+    transition: opacity 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  [data-theme="lobby"] .lovable-card:not(.liquid-stage) > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  [data-theme="lobby"] .lovable-card.liquid-stage::before {
+    display: none;
+  }
+
+  [data-theme="lobby"] .lovable-card.liquid-stage::after {
+    z-index: 25;
+  }
+
+  [data-theme="lobby"] .lovable-card:hover {
+    background-color: rgba(70, 92, 212, 0.17);
+    border-color: rgba(255, 255, 255, 0.42);
+    box-shadow:
+      inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.8),
+      inset 1px 0 0 0 rgba(255, 255, 255, 0.4),
+      inset -1px 0 0 0 rgba(255, 255, 255, 0.18),
+      inset 0 -1px 1.5px 0 rgba(var(--liquid-accent), 0.48),
+      inset 0 14px 28px -12px rgba(255, 255, 255, 0.32),
+      0 24px 56px -14px rgba(3, 6, 22, 0.72),
+      0 0 32px -6px rgba(var(--liquid-accent), 0.3);
+  }
+
+  [data-theme="lobby"] .lovable-card:hover::before,
+  [data-theme="lobby"] .lovable-card:hover::after {
+    opacity: 1;
+  }
+
+  /* Sculptural Liquid Glass icon lens emblems attached to lobby cards */
+  [data-theme="lobby"] .liquid-icon-badge {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background-color: rgba(18, 28, 78, 0.36);
+    background-image:
+      radial-gradient(
+        90% 80% at 50% 112%,
+        rgba(var(--liquid-accent), 0.48) 0%,
+        rgba(var(--liquid-accent), 0.14) 50%,
+        transparent 78%
+      ),
+      linear-gradient(
+        142deg,
+        rgba(255, 255, 255, 0.34) 0%,
+        rgba(255, 255, 255, 0.09) 40%,
+        rgba(38, 54, 148, 0.14) 72%,
+        rgba(var(--liquid-accent), 0.18) 100%
+      );
+    border: 1px solid rgba(255, 255, 255, 0.36);
+    box-shadow:
+      inset 0 1px 1px 0 rgba(255, 255, 255, 0.82),
+      inset 1px 0 0 0 rgba(255, 255, 255, 0.34),
+      inset -1px 0 0 0 rgba(255, 255, 255, 0.14),
+      inset 0 -1.5px 2px 0 rgba(var(--liquid-accent), 0.52),
+      0 10px 24px -6px rgba(3, 6, 22, 0.58),
+      0 0 18px -4px rgba(var(--liquid-accent), 0.32);
+    backdrop-filter: blur(18px) saturate(2.1) brightness(1.1);
+    -webkit-backdrop-filter: blur(18px) saturate(2.1) brightness(1.1);
+    transition:
+      transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  [data-theme="lobby"] .liquid-icon-badge::before {
+    content: "";
+    position: absolute;
+    inset: 1px 1px 46% 1px;
+    border-radius: inherit;
+    border-bottom-left-radius: 50% 35%;
+    border-bottom-right-radius: 50% 35%;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.42) 0%,
+      rgba(255, 255, 255, 0.06) 100%
+    );
+  }
+
+  [data-theme="lobby"] .liquid-icon-badge::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 18%;
+    right: 18%;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.96) 50%,
+      transparent 100%
+    );
+  }
+
+  [data-theme="lobby"] .liquid-icon-badge > svg {
+    position: relative;
+    z-index: 1;
+    stroke-width: 1.65;
+    filter: drop-shadow(0 0 8px rgba(var(--liquid-accent), 0.55));
+    transition:
+      transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  [data-theme="lobby"] .lovable-card:hover .liquid-icon-badge,
+  [data-theme="lobby"] button:hover > .liquid-icon-badge {
+    transform: translate3d(0, -1px, 0) scale(1.06);
+    background-color: rgba(34, 52, 134, 0.46);
+    border-color: rgba(255, 255, 255, 0.58);
+    box-shadow:
+      inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.94),
+      inset 1px 0 0 0 rgba(255, 255, 255, 0.45),
+      inset -1px 0 0 0 rgba(255, 255, 255, 0.2),
+      inset 0 -1.5px 2.5px 0 rgba(var(--liquid-accent), 0.72),
+      0 14px 28px -6px rgba(3, 6, 22, 0.66),
+      0 0 24px -2px rgba(var(--liquid-accent), 0.48);
+  }
+
+  [data-theme="lobby"] .lovable-card:hover .liquid-icon-badge > svg,
+  [data-theme="lobby"] button:hover > .liquid-icon-badge > svg {
+    filter: drop-shadow(0 0 11px rgba(var(--liquid-accent), 0.8));
+  }
+
+  [data-theme="lobby"] .liquid-accent-indigo {
+    --liquid-accent: 195, 192, 255;
+  }
+
+  [data-theme="lobby"] .liquid-accent-cyan {
+    --liquid-accent: 108, 211, 247;
+  }
+
+  [data-theme="lobby"] .liquid-accent-gold {
+    --liquid-accent: 224, 194, 146;
+  }
+
+  [data-theme="lobby"] .liquid-accent-mint {
+    --liquid-accent: 73, 252, 222;
+  }
+
+  [data-theme="lobby"] .liquid-accent-emerald {
+    --liquid-accent: 92, 217, 149;
+  }
+}
+
+/* Rock-steady static portrait card override — zero motion, zero shift */
+[data-theme="lobby"] .portrait-card-static {
+  transform: none !important;
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), border-color 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  contain: layout style paint;
+}
+
+[data-theme="lobby"] .portrait-card-static img {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  transition: none !important;
+}
+
+/* ==========================================================================
+   Hollywood Screening Theatre 60fps Optical Cross-Dissolve + Gentle Glide
+   ========================================================================== */
+.cinema-scene {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  backface-visibility: hidden;
+  transform: translate3d(10px, 0, 0);
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 700ms;
+  will-change: opacity, transform;
+  pointer-events: none;
+}
+
+.cinema-scene.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+  pointer-events: auto;
+}
+
+.cinema-scene.is-exiting {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(-10px, 0, 0);
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 700ms;
+  pointer-events: none;
+}
+
+.ambilight-layer {
+  transition: opacity 850ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
+}
+
+@keyframes reelProgressSweep {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.reel-progress-bar {
+  transform-origin: left center;
+  will-change: transform;
+  transform: scaleX(0);
+}
+
+.reel-progress-bar.is-running-2800 {
+  animation: reelProgressSweep 2800ms linear forwards;
+}
+
+.reel-progress-bar.is-running-1500 {
+  animation: reelProgressSweep 1500ms linear forwards;
+}
+
+@keyframes tourDwellSweep {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.tour-dwell-bar {
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* ==========================================================================
+   Page 1 Profile Menu: Staggered Upward Entrance Glide (3.5s cadence)
+   ========================================================================== */
+[data-theme="lobby"] .profile-tab {
+  transition:
+    background-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 420ms ease,
+    box-shadow 420ms ease;
+}
+
+@keyframes profilePanelEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes profileCardGlide {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+[data-theme="lobby"] .profile-panel-enter {
+  backface-visibility: hidden;
+  animation: profilePanelEnter 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+[data-theme="lobby"] .profile-panel-enter .glide-card {
+  backface-visibility: hidden;
+  animation: profileCardGlide 640ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+[data-theme="lobby"] .profile-panel-enter .glide-card:nth-child(1) {
+  animation-delay: 60ms;
+}
+[data-theme="lobby"] .profile-panel-enter .glide-card:nth-child(2) {
+  animation-delay: 120ms;
+}
+[data-theme="lobby"] .profile-panel-enter .glide-card:nth-child(3) {
+  animation-delay: 180ms;
+}
+[data-theme="lobby"] .profile-panel-enter .glide-card:nth-child(4) {
+  animation-delay: 240ms;
+}
+
+/* Works Menu popover & Sizzle Hut interactive ingredient drop */
+@keyframes worksPopoverIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.works-popover-enter {
+  animation: worksPopoverIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ingredientDropIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0) scale(0.78);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.ingredient-drop {
+  animation: ingredientDropIn 360ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Atelier Estates lighting mood filters */
+.lighting-daylight {
+  filter: brightness(1.04) contrast(1.02) saturate(1.02);
+}
+.lighting-golden {
+  filter: brightness(0.98) contrast(1.06) sepia(0.22) saturate(1.25);
+}
+.lighting-evening {
+  filter: brightness(0.76) contrast(1.12) saturate(0.92) hue-rotate(-6deg);
+}
+
+/* Parallel 2x2 Screening Wall Hover Isolation (Page 6) */
+.room-card {
+  transition:
+    transform 600ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+@media (hover: hover) {
+  .screening-wall:hover .room-card:not(:hover) {
+    opacity: 0.58;
+    transform: scale(0.985);
+  }
+  .screening-wall .room-card:hover {
+    opacity: 1;
+    transform: scale(1.015);
+  }
+}
+
+/* Stage Entrance, Zoom-Out Overview & Filmic Page Wipe */
+@keyframes lensFocusIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.stage-shell {
+  transition:
+    transform 620ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 540ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity, filter;
+}
+
+.stage-shell.is-zoomed-out {
+  transform: scale(0.86);
+  opacity: 0.25;
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+.stage-shell.is-wiping-out {
+  transform: scale(1.04);
+  opacity: 0.35;
+}
+
+.page-enter {
+  animation: lensFocusIn 640ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes zoomPanelIn {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.zoom-overview-panel {
+  animation: zoomPanelIn 540ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.filmic-curtain {
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
+}
+
+/* Smooth Tab Fade Inside Showcase Websites */
+@keyframes panelFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.panel-fade-up {
+  animation: panelFadeUp 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Active Live Tour Spotlight Cue (non-blocking ring on focused section) */
+.tour-spotlight-target {
+  box-shadow: 0 0 0 2px rgba(108, 211, 247, 0.72), 0 0 36px rgba(108, 211, 247, 0.22);
+  transition: box-shadow 350ms ease;
+}
+
+/* Hide scrollbars inside horizontal pill switcher cleanly */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Reduced Motion Compliance */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

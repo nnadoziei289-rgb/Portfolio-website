@@ -1,0 +1,680 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veronica Sells — Everyday Objects, Thoughtfully Made</title>
+  <style>
+    html, body { background-color: #110F2F; color: #E3DFFF; margin: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+    .screening-stage { transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1), opacity 540ms cubic-bezier(0.22, 1, 0.36, 1), filter 540ms cubic-bezier(0.22, 1, 0.36, 1); will-change: transform, opacity, filter; }
+    .zoom-overview-panel { opacity: 0; transform: scale(1.06); transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), transform 560ms cubic-bezier(0.16, 1, 0.3, 1); will-change: opacity, transform; }
+    .zoom-overview-panel.is-open { opacity: 1; transform: scale(1); }
+    main { animation: lensFocusIn 560ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+    @keyframes lensFocusIn { from { opacity: 0; transform: scale(0.95) translate3d(0, 12px, 0); } to { opacity: 1; transform: scale(1) translate3d(0, 0, 0); } }
+    .reveal-ready { opacity: 0; transform: translate3d(0, 14px, 0); transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1), transform 520ms cubic-bezier(0.16, 1, 0.3, 1); will-change: opacity, transform; }
+    .reveal-visible { opacity: 1; transform: translate3d(0, 0, 0); }
+    .filmic-curtain { transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1); will-change: opacity; }
+  </style>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-violet': '#7063EC',
+        'accent-coral': '#F69076',
+        'success': '#34D399',
+        'warning': '#FBBF24',
+        'dark-primary': '#C6C0FF',
+        'dark-on-primary': '#2600A1',
+        'dark-primary-container': '#4E3EC8',
+        'dark-on-primary-container': '#CBC5FF',
+        'dark-secondary': '#FFB4A2',
+        'dark-on-secondary': '#5C1908',
+        'dark-secondary-container': '#7A2F1C',
+        'dark-on-secondary-container': '#FF9B82',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#110F2F',
+        'dark-on-background': '#E3DFFF',
+        'dark-surface': '#110F2F',
+        'dark-surface-bright': '#373557',
+        'dark-surface-container-lowest': '#0C092A',
+        'dark-surface-container-low': '#1A1837',
+        'dark-surface-container': '#1E1C3C',
+        'dark-surface-container-high': '#282647',
+        'dark-surface-container-highest': '#333152',
+        'dark-on-surface': '#E3DFFF',
+        'dark-on-surface-variant': '#C8C4D6',
+        'dark-outline': '#928FA0',
+        'dark-outline-variant': '#474554',
+        'dark-inverse-surface': '#E3DFFF',
+        'dark-inverse-on-surface': '#2F2D4E',
+        'dark-inverse-primary': '#5748D1',
+      },
+      borderRadius: { 'sm': '8px', 'DEFAULT': '12px', 'md': '16px', 'lg': '20px', 'xl': '24px', 'full': '9999px' },
+      spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '48px', 'section-lg': '72px', 'page-margin': '24px' },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.0px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: { 'state-change': '120ms', 'card-lift': '220ms' },
+      transitionTimingFunction: { 'state-change': 'cubic-bezier(0.2, 0, 0, 1)', 'card-lift': 'cubic-bezier(0.2, 0, 0, 1)' },
+    },
+  },
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body min-h-[1024px] antialiased selection:bg-dark-primary selection:text-dark-on-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div id="filmic-curtain" aria-hidden="true" class="filmic-curtain pointer-events-none fixed inset-0 z-[90] bg-dark-surface-container-lowest opacity-0"></div>
+
+  <!-- Ambient Nocturnal Glow Layer -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-x-0 top-0 h-[560px] overflow-hidden -z-10">
+    <div class="absolute -top-32 left-1/4 w-[620px] h-[420px] rounded-full bg-dark-primary-container/35 blur-3xl"></div>
+    <div class="absolute top-12 right-1/4 w-[420px] h-[320px] rounded-full bg-accent-coral/15 blur-3xl"></div>
+  </div>
+
+  <!-- Sticky Liquid UI Glass Navbar -->
+  <header class="sticky top-0 z-40 w-full bg-dark-surface/80 backdrop-blur-md border-b border-dark-outline-variant/50">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-md">
+      <a href="#top" class="flex items-center gap-gutter-sm shrink-0 rounded-full pr-gutter-xs">
+        <span class="w-9 h-9 rounded-full bg-dark-primary-container border border-dark-primary/40 flex items-center justify-center text-dark-on-primary-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+        </span>
+        <span class="font-headline text-title-lg text-dark-on-surface tracking-tight">Veronica Sells</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xs">
+        <a href="#catalog" onclick="filterByCategory(&#39;All&#39;)" class="px-gutter-md py-gutter-sm rounded-full font-label text-label-lg text-dark-on-surface bg-dark-surface-container-high border border-dark-outline-variant/50">Shop all</a>
+        <a href="#catalog" onclick="filterByCategory(&#39;Kitchen&#39;)" class="px-gutter-md py-gutter-sm rounded-full font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container transition-colors duration-state-change">Kitchen</a>
+        <a href="#catalog" onclick="filterByCategory(&#39;Workspace&#39;)" class="px-gutter-md py-gutter-sm rounded-full font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container transition-colors duration-state-change">Workspace</a>
+        <a href="#catalog" onclick="filterByCategory(&#39;Home&#39;)" class="px-gutter-md py-gutter-sm rounded-full font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container transition-colors duration-state-change">Home</a>
+        <a href="#trust" class="px-gutter-md py-gutter-sm rounded-full font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container transition-colors duration-state-change">Guarantee</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="#catalog-search" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[40px] rounded-full bg-dark-surface-container-low text-dark-on-surface-variant border border-dark-outline-variant/60 hover:border-dark-primary/60 hover:text-dark-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+          <span class="font-label text-label-md">Search</span>
+        </a>
+        <button id="header-cart-btn" type="button" onclick="openCartDrawer()" aria-label="Open shopping bag" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded-full bg-dark-primary text-dark-on-primary hover:bg-dark-inverse-primary hover:text-dark-on-surface active:scale-[0.98] transition-transform duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+          <span class="font-label text-label-lg">Bag</span>
+          <span id="header-cart-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-gutter-xs rounded-full bg-dark-on-primary text-dark-primary font-label text-label-md tabular-nums">2</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl flex flex-col gap-section-lg pb-28">
+
+    <!-- Hero Section -->
+    <section aria-labelledby="hero-heading" class="relative overflow-hidden rounded-xl bg-dark-surface-container border border-dark-outline-variant/60 p-gutter-lg md:p-gutter-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-secondary border border-dark-outline-variant/60 font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">local_shipping</span>
+            Free everyday shipping over $50
+          </span>
+
+          <h1 id="hero-heading" class="font-display text-display-lg-mobile md:text-display-lg text-dark-on-surface text-balance">
+            Everyday objects, thoughtfully made.
+          </h1>
+
+          <p class="font-body text-body-lg text-dark-on-surface-variant text-pretty max-w-prose">
+            Durable ceramics, warm portable lighting, and practical daily carry designed for real homes and everyday routines—priced honestly without the luxury markup.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="#catalog" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded-full bg-dark-primary text-dark-on-primary hover:bg-dark-inverse-primary hover:text-dark-on-surface active:scale-[0.98] transition-transform duration-state-change">
+              <span class="font-label text-label-lg">Shop everyday essentials</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_downward</span>
+            </a>
+
+            <button type="button" onclick="openQuickView(&#39;pour-over&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-bright active:scale-[0.98] transition-transform duration-state-change">
+              <span class="font-label text-label-lg">Featured pour-over set</span>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-lg pt-gutter-sm text-dark-on-surface-variant">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[18px] text-dark-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="font-label text-label-md tabular-nums">4.9 / 5 from 2,400+ shoppers</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">verified</span>
+              <span class="font-label text-label-md">30-day easy returns</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="relative aspect-[16/10] w-full rounded-lg overflow-hidden border border-dark-outline-variant/60 bg-dark-surface-container-lowest shadow-2xl">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCYmnNXbhcHaeLDkqHYJON1_zrqnNKm1TroLH9Y3LCSGISoRhlQCbxJvaXEfcRMTErlJGNhWVZsR7Gg5uv4bK4lfWAeUjtxjCzT3-W2u1llTiP2XkwIYx4hQ0r6vH-AJjOvxOS5GExeW30DY0WaNHjchyWa52faBrjH7qumfWffuI1AmrNMkTJ1s-oTauItRACUCwGagX4mKmXIeMEo3F96I3zZ96nWiGNQ3j1IkpwRhpAN1GJDJpnT" alt="Cozy modern living space with warm portable lamp, ceramic mug, and woven throw" class="w-full h-full object-cover">
+            <div class="absolute bottom-gutter-md left-gutter-md right-gutter-md p-gutter-md rounded-md bg-dark-surface-container-lowest/85 backdrop-blur-md border border-dark-outline-variant/60 flex items-center justify-between gap-gutter-md">
+              <div>
+                <p class="font-label text-label-md text-dark-secondary">New arrival</p>
+                <p class="font-title text-title-md text-dark-on-surface">Evening Glow Starter Bundle</p>
+              </div>
+              <span class="font-title text-title-md text-dark-on-surface tabular-nums">$118.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog Controls & Product Grid -->
+    <section id="catalog" aria-labelledby="catalog-heading" class="flex flex-col gap-gutter-lg">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+        <div>
+          <h2 id="catalog-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface">Shop everyday essentials</h2>
+          <p class="font-body text-body-md text-dark-on-surface-variant">Filter by room or search directly—every item ships within 24 hours.</p>
+        </div>
+        <p id="catalog-count" class="font-label text-label-md text-dark-on-surface-variant tabular-nums">Showing 6 of 6 items</p>
+      </div>
+
+      <!-- Filter Bar: Chips + Search + Sort -->
+      <div class="p-gutter-md rounded-lg bg-dark-surface-container-low border border-dark-outline-variant/60 flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+        <div role="group" aria-label="Filter by category" class="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" data-category="All" onclick="filterByCategory(&#39;All&#39;)" aria-pressed="true" class="category-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[36px] rounded-full bg-dark-primary text-dark-on-primary transition-transform duration-state-change font-label text-label-md">All</button>
+          <button type="button" data-category="Kitchen" onclick="filterByCategory(&#39;Kitchen&#39;)" aria-pressed="false" class="category-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[36px] rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:border-dark-primary hover:text-dark-on-surface transition-transform duration-state-change font-label text-label-md">Kitchen</button>
+          <button type="button" data-category="Workspace" onclick="filterByCategory(&#39;Workspace&#39;)" aria-pressed="false" class="category-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[36px] rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:border-dark-primary hover:text-dark-on-surface transition-transform duration-state-change font-label text-label-md">Workspace</button>
+          <button type="button" data-category="Home" onclick="filterByCategory(&#39;Home&#39;)" aria-pressed="false" class="category-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[36px] rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:border-dark-primary hover:text-dark-on-surface transition-transform duration-state-change font-label text-label-md">Home</button>
+          <button type="button" data-category="Carry" onclick="filterByCategory(&#39;Carry&#39;)" aria-pressed="false" class="category-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[36px] rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:border-dark-primary hover:text-dark-on-surface transition-transform duration-state-change font-label text-label-md">Everyday Carry</button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
+          <div class="relative flex items-center min-w-[220px]">
+            <span aria-hidden="true" class="absolute left-gutter-md text-dark-on-surface-variant pointer-events-none flex items-center">
+              <span class="material-symbols-outlined text-[18px]">search</span>
+            </span>
+            <input id="catalog-search" type="search" oninput="applyFilters()" placeholder="Search products..." aria-label="Search products" class="w-full pl-10 pr-gutter-md py-gutter-xs min-h-[40px] rounded-full bg-dark-surface-container text-dark-on-surface placeholder:text-dark-on-surface-variant/70 border border-dark-outline-variant focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none font-body text-body-md">
+          </div>
+
+          <select id="catalog-sort" onchange="applyFilters()" aria-label="Sort products" class="px-gutter-md py-gutter-xs min-h-[40px] rounded-full bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none font-label text-label-md">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch"></div>
+
+      <!-- Empty Search State -->
+      <div id="catalog-empty" class="hidden p-gutter-xl rounded-lg bg-dark-surface-container border border-dark-outline-variant/60 text-center flex flex-col items-center gap-gutter-md">
+        <span class="material-symbols-outlined text-[36px] text-dark-on-surface-variant" aria-hidden="true">search_off</span>
+        <h3 class="font-title text-title-lg text-dark-on-surface">No matching products found</h3>
+        <p class="font-body text-body-md text-dark-on-surface-variant">Try clearing your search or switching back to all essentials.</p>
+        <button type="button" onclick="resetFilters()" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm min-h-[40px] rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg">Show all products</button>
+      </div>
+    </section>
+
+    <!-- Trust Signals Section -->
+    <section id="trust" aria-labelledby="trust-heading" class="flex flex-col gap-gutter-lg">
+      <h2 id="trust-heading" class="font-headline text-headline-md text-dark-on-surface">Why everyday shoppers trust Veronica Sells</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <article class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-dark-surface-container border border-dark-outline-variant/60">
+          <header class="flex items-center gap-gutter-md">
+            <div class="w-11 h-11 rounded-md bg-dark-primary-container/40 border border-dark-outline-variant flex items-center justify-center text-dark-primary shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">local_shipping</span>
+            </div>
+            <div>
+              <h3 class="font-title text-title-md text-dark-on-surface">Free shipping over $50</h3>
+              <p class="font-body text-body-md text-dark-on-surface-variant">2–4 business days</p>
+            </div>
+          </header>
+          <p class="font-body text-body-md text-dark-on-surface-variant">Every order ships carbon-neutral from our regional hubs with real-time tracking.</p>
+        </article>
+
+        <article class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-dark-surface-container border border-dark-outline-variant/60">
+          <header class="flex items-center gap-gutter-md">
+            <div class="w-11 h-11 rounded-md bg-dark-secondary-container/40 border border-dark-outline-variant flex items-center justify-center text-dark-secondary shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">assignment_return</span>
+            </div>
+            <div>
+              <h3 class="font-title text-title-md text-dark-on-surface">30-day easy returns</h3>
+              <p class="font-body text-body-md text-dark-on-surface-variant">Prepaid return label</p>
+            </div>
+          </header>
+          <p class="font-body text-body-md text-dark-on-surface-variant">Live with it at home. If it doesn’t fit your routine, send it back for a full refund.</p>
+        </article>
+
+        <article class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-dark-surface-container border border-dark-outline-variant/60">
+          <header class="flex items-center gap-gutter-md">
+            <div class="w-11 h-11 rounded-md bg-dark-primary-container/40 border border-dark-outline-variant flex items-center justify-center text-dark-primary shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">shield</span>
+            </div>
+            <div>
+              <h3 class="font-title text-title-md text-dark-on-surface">2-year everyday warranty</h3>
+              <p class="font-body text-body-md text-dark-on-surface-variant">Built for daily use</p>
+            </div>
+          </header>
+          <p class="font-body text-body-md text-dark-on-surface-variant">We stand behind every glaze, stitch, and switch with hassle-free replacement.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-dark-outline-variant/50 pt-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-headline text-title-md text-dark-on-surface">Veronica Sells</span>
+        <p class="font-body text-body-md text-dark-on-surface-variant">742 Alder Street, Portland, OR • support@veronicasells.com</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <a href="#catalog" class="font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface">Catalog</a>
+        <button type="button" onclick="openCartDrawer()" class="font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface">Shopping Bag</button>
+        <button type="button" onclick="openCheckoutModal()" class="font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface">Checkout</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Product Quick-View Modal -->
+  <div id="quick-view-modal" role="dialog" aria-modal="true" aria-labelledby="qv-title" class="hidden fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-dark-surface-container-lowest/80 backdrop-blur-sm">
+    <div class="w-full max-w-2xl rounded-xl bg-dark-surface-container border border-dark-outline-variant shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-dark-outline-variant/50">
+        <span id="qv-category" class="font-label text-label-md text-dark-secondary">Kitchen</span>
+        <button type="button" onclick="closeQuickView()" aria-label="Close quick view" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container-high text-dark-on-surface hover:bg-dark-surface-bright">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="p-gutter-lg grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-center">
+        <div class="aspect-[4/3] w-full rounded-DEFAULT overflow-hidden bg-dark-surface-container-lowest border border-dark-outline-variant/50">
+          <img id="qv-image" src alt class="w-full h-full object-cover">
+        </div>
+        <div class="flex flex-col gap-gutter-md">
+          <div>
+            <h3 id="qv-title" class="font-headline text-headline-sm text-dark-on-surface"></h3>
+            <p id="qv-price" class="font-title text-title-lg text-dark-primary tabular-nums mt-gutter-xs"></p>
+          </div>
+          <p id="qv-desc" class="font-body text-body-md text-dark-on-surface-variant"></p>
+          <button id="qv-add-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm min-h-[44px] rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg">
+            Add to bag
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Cart Drawer -->
+  <div id="cart-drawer-backdrop" class="hidden fixed inset-0 z-50 bg-dark-surface-container-lowest/75 backdrop-blur-sm flex justify-end">
+    <aside aria-label="Shopping bag" class="w-full max-w-md h-full bg-dark-surface-container/95 backdrop-blur-md border-l border-dark-outline-variant/70 shadow-2xl flex flex-col justify-between">
+      <header class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-dark-outline-variant/50">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">shopping_bag</span>
+          <h2 id="drawer-title" class="font-title text-title-lg text-dark-on-surface">Your bag (2)</h2>
+        </div>
+        <button type="button" onclick="closeCartDrawer()" aria-label="Close bag" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container-high text-dark-on-surface hover:bg-dark-surface-bright">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div class="px-gutter-lg py-gutter-sm bg-dark-surface-container-low border-b border-dark-outline-variant/40 flex items-center gap-gutter-xs text-success">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+        <span id="drawer-shipping-text" class="font-label text-label-md">You unlocked free everyday shipping!</span>
+      </div>
+
+      <div id="cart-items-list" class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md"></div>
+
+      <footer class="px-gutter-lg py-gutter-lg border-t border-dark-outline-variant/50 bg-dark-surface-container-low flex flex-col gap-gutter-md pb-24">
+        <div class="flex items-center justify-between">
+          <span class="font-body text-body-md text-dark-on-surface-variant">Subtotal</span>
+          <span id="cart-subtotal" class="font-title text-title-lg text-dark-on-surface tabular-nums">$116.00</span>
+        </div>
+        <button type="button" onclick="openCheckoutModal()" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded-full bg-dark-primary text-dark-on-primary hover:bg-dark-inverse-primary hover:text-dark-on-surface font-label text-label-lg transition-transform duration-state-change active:scale-[0.98]">
+          <span>Continue to checkout</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </button>
+      </footer>
+    </aside>
+  </div>
+
+  <!-- Express Checkout Modal -->
+  <div id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title" class="hidden fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-dark-surface-container-lowest/85 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-xl bg-dark-surface-container border border-dark-outline-variant shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-dark-outline-variant/50">
+        <h3 id="checkout-title" class="font-headline text-headline-sm text-dark-on-surface">Express Checkout</h3>
+        <button type="button" onclick="closeCheckoutModal()" aria-label="Close checkout" class="w-9 h-9 rounded-full bg-dark-surface-container-high text-dark-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="checkout-form" onsubmit="submitCheckout(event)" class="p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="p-gutter-md rounded-DEFAULT bg-dark-surface-container-low border border-dark-outline-variant/50 flex items-center justify-between">
+          <span class="font-body text-body-md text-dark-on-surface-variant">Order Total (Free Shipping)</span>
+          <span id="checkout-total" class="font-title text-title-lg text-dark-primary tabular-nums">$116.00</span>
+        </div>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-dark-on-surface">Full Name</span>
+          <input type="text" required value="Alex Rivera" class="rounded-DEFAULT bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface px-gutter-md py-gutter-sm">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-dark-on-surface">Shipping Address</span>
+          <input type="text" required value="742 Alder Street, Portland, OR 97205" class="rounded-DEFAULT bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface px-gutter-md py-gutter-sm">
+        </label>
+        <button type="submit" class="w-full py-gutter-sm min-h-[44px] rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg">Place Order</button>
+      </form>
+      <div id="checkout-success" class="hidden p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+        <span class="material-symbols-outlined text-[40px] text-success" aria-hidden="true">check_circle</span>
+        <h4 class="font-headline text-headline-sm text-dark-on-surface">Order Confirmed</h4>
+        <p class="font-body text-body-md text-dark-on-surface-variant">Order #VS-4821 is queued for 24-hour dispatch.</p>
+        <button type="button" onclick="closeCheckoutModal()" class="px-gutter-lg py-gutter-sm rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label text-label-md">Back to storefront</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Zoom-Out Cinematographic Screening Room Overview -->
+  <div id="zoom-overview" role="dialog" aria-modal="true" aria-label="Screening Room Overview" class="zoom-overview-panel hidden fixed inset-0 z-[85] bg-[#090D1F]/90 backdrop-blur-xl flex items-center justify-center p-6">
+    <div class="w-full max-w-5xl flex flex-col gap-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="font-mono text-[13px] text-[#6CD3F7]">CINEMATOGRAPHIC OVERVIEW</span>
+          <h2 class="font-headline text-[30px] text-[#DEE1FB]">Choose a Screening Room to Focus</h2>
+        </div>
+        <button type="button" onclick="toggleZoomOverview(false)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#25293C] text-[#DEE1FB] border border-[#464555] font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">zoom_in</span>
+          <span>Resume Site</span>
+        </button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+        <button type="button" onclick="navigateWithWipe(&#39;../page-1-cinema-lobby/CinemaLobby.html&#39;)" class="text-left p-5 rounded-xl bg-[#161A2C] border border-[#464555] hover:border-[#C3C0FF] transition-transform hover:scale-[1.02] flex flex-col justify-between gap-4">
+          <div><span class="font-mono text-[12px] text-[#C3C0FF]">LOBBY</span><h3 class="font-headline text-[22px] text-[#DEE1FB] mt-1">NNADOZIE IKENNA</h3><p class="font-body text-[13px] text-[#C7C4D8] mt-1">Profile &amp; Reel</p></div>
+          <span class="font-label text-[13px] text-[#C3C0FF]">Zoom In →</span>
+        </button>
+        <button type="button" onclick="navigateWithWipe(&#39;../page-6-cinematographic-room/CinematographicRoom.html&#39;)" class="text-left p-5 rounded-xl bg-[#161A2C] border border-[#464555] hover:border-[#6CD3F7] transition-transform hover:scale-[1.02] flex flex-col justify-between gap-4">
+          <div><span class="font-mono text-[12px] text-[#6CD3F7]">4-SITE WALL</span><h3 class="font-headline text-[22px] text-[#DEE1FB] mt-1">Cinema Room</h3><p class="font-body text-[13px] text-[#C7C4D8] mt-1">Parallel Screening</p></div>
+          <span class="font-label text-[13px] text-[#6CD3F7]">Zoom In →</span>
+        </button>
+        <button type="button" onclick="toggleZoomOverview(false)" class="text-left p-5 rounded-xl bg-[#1F2336] border-2 border-[#C3C0FF] flex flex-col justify-between gap-4">
+          <div><span class="font-mono text-[12px] text-[#C3C0FF]">01 · ACTIVE</span><h3 class="font-headline text-[22px] text-[#DEE1FB] mt-1">Veronica Sells</h3><p class="font-body text-[13px] text-[#C7C4D8] mt-1">E-Commerce Storefront</p></div>
+          <span class="font-label text-[13px] text-[#C3C0FF]">Focused</span>
+        </button>
+        <button type="button" onclick="navigateWithWipe(&#39;../page-3-funnelmint/FunnelMint.html&#39;)" class="text-left p-5 rounded-xl bg-[#161A2C] border border-[#464555] hover:border-[#6CD3F7] transition-transform hover:scale-[1.02] flex flex-col justify-between gap-4">
+          <div><span class="font-mono text-[12px] text-[#6CD3F7]">02 · SAAS</span><h3 class="font-headline text-[22px] text-[#DEE1FB] mt-1">FunnelMint</h3><p class="font-body text-[13px] text-[#C7C4D8] mt-1">SaaS Marketing</p></div>
+          <span class="font-label text-[13px] text-[#6CD3F7]">Zoom In →</span>
+        </button>
+        <button type="button" onclick="navigateWithWipe(&#39;../page-4-sizzle-hut/SizzleHut.html&#39;)" class="text-left p-5 rounded-xl bg-[#161A2C] border border-[#464555] hover:border-[#EFC377] transition-transform hover:scale-[1.02] flex flex-col justify-between gap-4">
+          <div><span class="font-mono text-[12px] text-[#EFC377]">03 · DINING</span><h3 class="font-headline text-[22px] text-[#DEE1FB] mt-1">Sizzle Hut</h3><p class="font-body text-[13px] text-[#C7C4D8] mt-1">Local Restaurant</p></div>
+          <span class="font-label text-[13px] text-[#EFC377]">Zoom In →</span>
+        </button>
+        <button type="button" onclick="navigateWithWipe(&#39;../page-5-atelier-estates/AtelierEstates.html&#39;)" class="text-left p-5 rounded-xl bg-[#161A2C] border border-[#464555] hover:border-[#5CD995] transition-transform hover:scale-[1.02] flex flex-col justify-between gap-4">
+          <div><span class="font-mono text-[12px] text-[#5CD995]">04 · ESTATES</span><h3 class="font-headline text-[22px] text-[#DEE1FB] mt-1">Atelier Estates</h3><p class="font-body text-[13px] text-[#C7C4D8] mt-1">Luxury Real Estate</p></div>
+          <span class="font-label text-[13px] text-[#5CD995]">Zoom In →</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Persistent Floating Portfolio Switcher + Guided Live Tour HUD -->
+  <nav id="portfolio-switcher" aria-label="Portfolio Switcher" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[70] max-w-[95vw]">
+    <div id="switcher-pill" class="flex items-center gap-1 p-1.5 rounded-full bg-[#090D1F]/85 backdrop-blur-xl border border-[#464555]/70 shadow-2xl overflow-x-auto">
+      <button type="button" onclick="navigateWithWipe(&#39;../page-1-cinema-lobby/CinemaLobby.html&#39;)" class="px-3.5 py-1.5 rounded-full text-[#C7C4D8] hover:text-[#DEE1FB] hover:bg-[#25293C] font-label text-label-md whitespace-nowrap">Profile</button>
+      <button type="button" onclick="navigateWithWipe(&#39;../page-6-cinematographic-room/CinematographicRoom.html&#39;)" class="px-3.5 py-1.5 rounded-full text-[#6CD3F7] hover:text-[#DEE1FB] hover:bg-[#25293C] font-label text-label-md whitespace-nowrap">Cinema Room</button>
+      <a href="../page-2-veronica-sells/VeronicaSells.html" aria-current="page" class="px-3.5 py-1.5 rounded-full bg-[#C3C0FF] text-[#1D00A5] font-label text-label-md whitespace-nowrap">1 · Veronica Sells</a>
+      <button type="button" onclick="navigateWithWipe(&#39;../page-3-funnelmint/FunnelMint.html&#39;)" class="px-3.5 py-1.5 rounded-full text-[#C7C4D8] hover:text-[#DEE1FB] hover:bg-[#25293C] font-label text-label-md whitespace-nowrap">2 · FunnelMint</button>
+      <button type="button" onclick="navigateWithWipe(&#39;../page-4-sizzle-hut/SizzleHut.html&#39;)" class="px-3.5 py-1.5 rounded-full text-[#C7C4D8] hover:text-[#DEE1FB] hover:bg-[#25293C] font-label text-label-md whitespace-nowrap">3 · Sizzle Hut</button>
+      <button type="button" onclick="navigateWithWipe(&#39;../page-5-atelier-estates/AtelierEstates.html&#39;)" class="px-3.5 py-1.5 rounded-full text-[#C7C4D8] hover:text-[#DEE1FB] hover:bg-[#25293C] font-label text-label-md whitespace-nowrap">4 · Atelier Estates</button>
+      <span class="w-px h-5 bg-[#464555]/60 mx-1 shrink-0" aria-hidden="true"></span>
+      <button type="button" onclick="toggleZoomOverview(true)" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#25293C] text-[#DEE1FB] font-label text-label-md whitespace-nowrap hover:bg-[#31354A]">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">zoom_out_map</span>
+        <span>Zoom Out</span>
+      </button>
+      <button type="button" onclick="startLiveTour()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#6CD3F7] text-[#003543] font-label text-label-md whitespace-nowrap hover:opacity-90">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">slideshow</span>
+        <span>Live Tour</span>
+      </button>
+    </div>
+
+    <div id="live-tour-hud" class="hidden flex items-center gap-3 px-4 py-2 rounded-full bg-[#090D1F]/90 backdrop-blur-xl border border-[#6CD3F7]/60 shadow-2xl">
+      <span class="px-2.5 py-0.5 rounded-full bg-[#6CD3F7]/20 text-[#6CD3F7] font-mono text-[12px] tabular-nums">3 / 6</span>
+      <span class="font-label text-label-md text-[#DEE1FB] whitespace-nowrap hidden sm:inline">Veronica Sells · E-Commerce Storefront</span>
+      <div class="flex items-center gap-1">
+        <button type="button" onclick="tourStep(-1)" aria-label="Previous stop" class="w-8 h-8 rounded-full bg-[#25293C] text-[#DEE1FB] flex items-center justify-center"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span></button>
+        <button type="button" onclick="toggleTourPlay()" aria-label="Pause tour" class="w-8 h-8 rounded-full bg-[#C3C0FF] text-[#1D00A5] flex items-center justify-center"><span id="tour-play-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">pause</span></button>
+        <button type="button" onclick="tourStep(1)" aria-label="Next stop" class="w-8 h-8 rounded-full bg-[#25293C] text-[#DEE1FB] flex items-center justify-center"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></button>
+        <button type="button" onclick="exitLiveTour()" class="ml-1 px-3 py-1 rounded-full bg-[#1B1F31] text-[#C7C4D8] hover:text-[#DEE1FB] border border-[#464555] font-label text-label-md">Exit</button>
+      </div>
+    </div>
+  </nav>
+
+  <script data-stitch-original-script="2622da79b9148d66===../../images/vs_prod_1.jpg|||fb391c9edd7fd6a0===../../images/vs_prod_2.jpg|||d02d34d372da52ce===../../images/vs_prod_3.jpg|||4def09607efbe2cd===../../images/vs_prod_4.jpg|||9192979a285caa33===../../images/vs_prod_5.jpg|||d97d03879712f998===../../images/vs_prod_6.jpg|||2622da79b9148d66===../../images/vs_prod_1.jpg|||fb391c9edd7fd6a0===../../images/vs_prod_2.jpg">
+    const PRODUCTS = [
+      { id: 'pour-over', title: 'Stoneware Pour-Over Set', subtitle: 'Matte slate ceramic • 600ml', category: 'Kitchen', price: 48.00, rating: 4.9, reviews: 128, badge: 'Bestseller', image: 'https://lh3.googleusercontent.com/aida/ALJJyrB3WYov4s3-24owmAAaubIEV7MKDAGHIYtAS-tDq7Nd5EkOJiCRAXkNFU3qrciWCfgNt5-tHqqCifxbrqYCVh_GJKCIsxI7lK9UtxKlrbWAA5-Ywa8JVAkKGkYaRmTg8f-346tHlPB8acMwt-xP46LZ6PfbpMA2r_pRAy9s8F_Kk8ckFzY9MfuzlOhimVGS18IRHY9dQdLxmu2jme-5JlQTB2EADGPjUOvt_zUjVqo3ZRnp', description: 'Hand-finished stoneware dripper and carafe engineered for even thermal retention and clean morning brews.' },
+      { id: 'desk-lamp', title: 'Halo Cordless Desk Lamp', subtitle: 'Anodized aluminum • 3-step dim', category: 'Workspace', price: 68.00, rating: 4.8, reviews: 94, badge: 'Top Rated', image: 'https://lh3.googleusercontent.com/aida/ALJJyrBqFl6Ya05P3qPaMAtIB4Hv0qzeJYvUlZjH-WfAs0Rz0MbYFbCTdHI2J2lSQYOv_pClnDb2KpV8q8qgd6iNA7p-JL2AFP4ezkITS5jjuzEmU0V05wJcv-23FTnOpmU53asF-KxTF6iJs8S-DwcXo1l1Zj74xEghsxG0wEgpCiQjo7nUkelqOIXm-ZgmX2O_d-N-A6ZpmR5lqNhrPmR5g02S-f-wfhiXh6GOnxHPUDYVHlk', description: 'Rechargeable warm-glow lamp with 36 hours of battery life and touch dimming for desks or bedside tables.' },
+      { id: 'linen-throw', title: 'Belgian Waffle Linen Throw', subtitle: '100% washed flax • 50" x 70"', category: 'Home', price: 78.00, rating: 4.9, reviews: 63, badge: 'Cozy Pick', image: 'https://lh3.googleusercontent.com/aida/ALJJyrA9SeZXNWeHlvQo7QXBV8hFCxrnGU7cnEuQxnUzWjSNL6bjg4MC8uX-Aikp0frITBU69jwjn1TpF7qS8rhhtCvUBrRtBi8Y1YlYzTkx5wn545hOVRNW2XKydpVaAcNi3-Vn4MiPWFlgi4siF0gvw8kBc37qFrU0OmcLoRooobZXUDRyrWl3Tm0FwNz7EhLn4SdARDEJ3psd0MJBnU2WnKEQdtXbr3czyz67TZIW4M6gXi8g', description: 'Breathable, pre-washed European flax throw with deep honeycomb texture that softens with every wash.' },
+      { id: 'canvas-tote', title: 'Waxed Canvas Everyday Tote', subtitle: '18oz charcoal canvas • 16" laptop', category: 'Carry', price: 54.00, rating: 4.9, reviews: 210, badge: 'Daily Essential', image: 'https://lh3.googleusercontent.com/aida/ALJJyrCTy8mAlsd_wDsxEo67fdPqK9SLv0zvSO82sJWnDQd3F78rtJOOo9MmqGBYh1qcM8kCIALZOt5rU9G1ZLWMP7EL220BHGP_jO9wHxK0_4tLl49zvYFqvYEH1Qfx3Gf_kbidhFtQ7b5oQeVgYEaKWfxhx21QJm8s4lhFnpqo8nq5jq1oG-W0v4iW8kPbMJNWV4aq7XpghDoiAhhAPufctDh1XC_hUtJ1aDbBkn-NsRUJX5KF', description: 'Water-resistant waxed cotton tote with full-grain leather handles, interior bottle sleeve, and zip pocket.' },
+      { id: 'brass-tamper', title: 'Brushed Brass Espresso Tamper', subtitle: 'Walnut handle • 58.5mm base', category: 'Kitchen', price: 39.00, rating: 4.8, reviews: 84, badge: '', image: 'https://lh3.googleusercontent.com/aida/ALJJyrBviKb8FEwDc0k0Txv3Spoa5d84s-qw2PNjIgF-3byCAkELShxoDaZzaQPEKBrXUITd0RPhqPN0eNlS0zg8jhxyga4lXS1b6p2nZPP5oVv25UJ8k-Zz7Ia6pLrtx764WqX98HRaMzZZ5KEy97_0unK6Zjqa-M6xdU0b7aSNYkWU_NrbKII95o0nrlyK0jBxpKx0ZL--z_5uVol331yzjmzFM6Kh6slA8ycFBIjCbjLv-vkh', description: 'Precision-machined solid brass espresso tamper balanced for consistent extraction.' },
+      { id: 'walnut-riser', title: 'Walnut Monitor Riser Shelf', subtitle: 'Solid American walnut • 44" wide', category: 'Workspace', price: 112.00, rating: 4.9, reviews: 112, badge: 'New', image: 'https://lh3.googleusercontent.com/aida/ALJJyrDejHpiaa6xGSzdwJCY9yLcb-b2qnr8SlIGGM5zQFk-07F4cLtnARVv9F8EUAZvHs_JlNhv_4VgLOv1e8ZNEP8kFi2Yc38hJv8KK9a3iSNu45SoydHOntQ2kUJVvSVlV9EIXlVIIgXBqXdFBrGePk0nU5Ydybhub_CTKqFj5SGIcHL4h2W2QYvkqCbuTZoIoqUNB0nJ0VdVzlxyIovN7r184UZdd8z_U1vYGiYg7SXvwMVd', description: 'Sculpted desktop shelf with concealed cable channel and felt-lined storage tray.' }
+    ];
+
+    let activeCategory = 'All';
+    let cart = [
+      { id: 'pour-over', title: 'Stoneware Pour-Over Set', price: 48.00, qty: 1, image: 'https://lh3.googleusercontent.com/aida/ALJJyrB3WYov4s3-24owmAAaubIEV7MKDAGHIYtAS-tDq7Nd5EkOJiCRAXkNFU3qrciWCfgNt5-tHqqCifxbrqYCVh_GJKCIsxI7lK9UtxKlrbWAA5-Ywa8JVAkKGkYaRmTg8f-346tHlPB8acMwt-xP46LZ6PfbpMA2r_pRAy9s8F_Kk8ckFzY9MfuzlOhimVGS18IRHY9dQdLxmu2jme-5JlQTB2EADGPjUOvt_zUjVqo3ZRnp' },
+      { id: 'desk-lamp', title: 'Halo Cordless Desk Lamp', price: 68.00, qty: 1, image: 'https://lh3.googleusercontent.com/aida/ALJJyrBqFl6Ya05P3qPaMAtIB4Hv0qzeJYvUlZjH-WfAs0Rz0MbYFbCTdHI2J2lSQYOv_pClnDb2KpV8q8qgd6iNA7p-JL2AFP4ezkITS5jjuzEmU0V05wJcv-23FTnOpmU53asF-KxTF6iJs8S-DwcXo1l1Zj74xEghsxG0wEgpCiQjo7nUkelqOIXm-ZgmX2O_d-N-A6ZpmR5lqNhrPmR5g02S-f-wfhiXh6GOnxHPUDYVHlk' }
+    ];
+
+    function renderProducts(list) {
+      const grid = document.getElementById('product-grid');
+      const empty = document.getElementById('catalog-empty');
+      document.getElementById('catalog-count').textContent = `Showing ${list.length} of ${PRODUCTS.length} items`;
+      if (list.length === 0) { grid.innerHTML = ''; empty.classList.remove('hidden'); return; }
+      empty.classList.add('hidden');
+      grid.innerHTML = list.map(p => `
+        <article class="h-full group flex flex-col justify-between gap-gutter-md p-gutter-md rounded-lg bg-dark-surface-container border border-dark-outline-variant/60 hover:border-dark-primary/50 hover:-translate-y-1 transition-transform duration-card-lift ease-card-lift">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="relative aspect-[4/3] w-full rounded-DEFAULT overflow-hidden bg-dark-surface-container-lowest border border-dark-outline-variant/40">
+              <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover">
+              ${p.badge ? `<span class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-lowest/85 backdrop-blur-md text-dark-secondary border border-dark-outline-variant/50 font-label text-label-md">${p.badge}</span>` : ''}
+            </div>
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 class="font-title text-title-md text-dark-on-surface">${p.title}</h3>
+                <p class="font-body text-body-md text-dark-on-surface-variant">${p.subtitle}</p>
+              </div>
+              <span class="font-title text-title-md text-dark-on-surface tabular-nums shrink-0">$${p.price.toFixed(2)}</span>
+            </header>
+            <div class="flex items-center gap-gutter-xs text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-[16px] text-dark-secondary" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+              <span class="font-label text-label-md tabular-nums">${p.rating} (${p.reviews})</span>
+            </div>
+          </div>
+          <footer class="flex items-center gap-gutter-sm pt-gutter-xs">
+            <button type="button" onclick="addToCart('${p.id}')" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[40px] rounded-full bg-dark-primary text-dark-on-primary hover:bg-dark-inverse-primary hover:text-dark-on-surface active:scale-[0.98] transition-transform duration-state-change font-label text-label-lg">Add to bag</button>
+            <button type="button" onclick="openQuickView('${p.id}')" aria-label="Quick view ${p.title}" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-bright">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+            </button>
+          </footer>
+        </article>
+      `).join('');
+    }
+
+    function filterByCategory(category) {
+      activeCategory = category;
+      document.querySelectorAll('.category-chip').forEach(btn => {
+        const isSelected = btn.getAttribute('data-category') === category;
+        btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        btn.className = isSelected
+          ? 'category-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[36px] rounded-full bg-dark-primary text-dark-on-primary transition-transform duration-state-change font-label text-label-md'
+          : 'category-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[36px] rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:border-dark-primary hover:text-dark-on-surface transition-transform duration-state-change font-label text-label-md';
+      });
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const query = document.getElementById('catalog-search').value.trim().toLowerCase();
+      const sort = document.getElementById('catalog-sort').value;
+      let filtered = PRODUCTS.filter(p => (activeCategory === 'All' || p.category === activeCategory) && (!query || p.title.toLowerCase().includes(query) || p.subtitle.toLowerCase().includes(query)));
+      if (sort === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+      else if (sort === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+      else if (sort === 'rating') filtered.sort((a, b) => b.rating - a.rating);
+      renderProducts(filtered);
+    }
+
+    function resetFilters() {
+      document.getElementById('catalog-search').value = '';
+      document.getElementById('catalog-sort').value = 'featured';
+      filterByCategory('All');
+    }
+
+    function addToCart(productId) {
+      const prod = PRODUCTS.find(p => p.id === productId);
+      if (!prod) return;
+      const existing = cart.find(item => item.id === productId);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: prod.id, title: prod.title, price: prod.price, qty: 1, image: prod.image });
+      updateCartUI();
+      openCartDrawer();
+    }
+
+    function updateQty(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== productId);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      document.getElementById('header-cart-count').textContent = totalItems;
+      document.getElementById('drawer-title').textContent = `Your bag (${totalItems})`;
+      document.getElementById('cart-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+      document.getElementById('checkout-total').textContent = `$${subtotal.toFixed(2)}`;
+      document.getElementById('drawer-shipping-text').textContent = subtotal >= 50 ? 'You unlocked free everyday shipping!' : `Add $${(50 - subtotal).toFixed(2)} more for free everyday shipping`;
+      const listEl = document.getElementById('cart-items-list');
+      if (cart.length === 0) {
+        listEl.innerHTML = `<div class="py-gutter-xl text-center flex flex-col items-center gap-gutter-sm"><span class="material-symbols-outlined text-[32px] text-dark-on-surface-variant">shopping_bag</span><p class="font-body text-body-md text-dark-on-surface-variant">Your bag is currently empty.</p></div>`;
+        return;
+      }
+      listEl.innerHTML = cart.map(item => `
+        <div class="flex items-center gap-gutter-md p-gutter-sm rounded-DEFAULT bg-dark-surface-container-high border border-dark-outline-variant/50">
+          <img src="${item.image}" alt="${item.title}" class="w-16 h-16 rounded-sm object-cover shrink-0">
+          <div class="flex-1 min-w-0">
+            <p class="font-title text-title-md text-dark-on-surface">${item.title}</p>
+            <p class="font-body text-body-md text-dark-on-surface-variant tabular-nums">$${item.price.toFixed(2)}</p>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" onclick="updateQty('${item.id}', -1)" class="w-8 h-8 rounded-full bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant flex items-center justify-center">−</button>
+            <span class="w-6 text-center font-label text-label-md tabular-nums">${item.qty}</span>
+            <button type="button" onclick="updateQty('${item.id}', 1)" class="w-8 h-8 rounded-full bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant flex items-center justify-center">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openQuickView(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('qv-category').textContent = p.category;
+      document.getElementById('qv-title').textContent = p.title;
+      document.getElementById('qv-price').textContent = `$${p.price.toFixed(2)}`;
+      document.getElementById('qv-desc').textContent = p.description;
+      document.getElementById('qv-image').src = p.image;
+      document.getElementById('qv-image').alt = p.title;
+      document.getElementById('qv-add-btn').onclick = () => { closeQuickView(); addToCart(p.id); };
+      document.getElementById('quick-view-modal').classList.remove('hidden');
+    }
+    function closeQuickView() { document.getElementById('quick-view-modal').classList.add('hidden'); }
+    function openCartDrawer() { document.getElementById('cart-drawer-backdrop').classList.remove('hidden'); }
+    function closeCartDrawer() { document.getElementById('cart-drawer-backdrop').classList.add('hidden'); }
+    function openCheckoutModal() { closeCartDrawer(); document.getElementById('checkout-form').classList.remove('hidden'); document.getElementById('checkout-success').classList.add('hidden'); document.getElementById('checkout-modal').classList.remove('hidden'); }
+    function closeCheckoutModal() { document.getElementById('checkout-modal').classList.add('hidden'); }
+    function submitCheckout(e) { e.preventDefault(); document.getElementById('checkout-form').classList.add('hidden'); document.getElementById('checkout-success').classList.remove('hidden'); }
+
+    // Portfolio Switcher & Guided Live Tour
+    const TOUR_ROUTES = ['../page-1-cinema-lobby/CinemaLobby.html', '../page-6-cinematographic-room/CinematographicRoom.html', '../page-2-veronica-sells/VeronicaSells.html', '../page-3-funnelmint/FunnelMint.html', '../page-4-sizzle-hut/SizzleHut.html', '../page-5-atelier-estates/AtelierEstates.html'];
+    let tourActive = false, tourPlaying = true, tourTimer = null;
+    function navigateWithWipe(url, isTour) {
+      const m = document.querySelector('main');
+      if (m) { m.classList.add('screening-stage'); m.style.transform = 'scale(1.06)'; }
+      document.getElementById('filmic-curtain').style.opacity = '1';
+      setTimeout(() => { window.location.href = isTour ? url + '?tour=1' : url; }, 320);
+    }
+    let zoomCloseTimer = null;
+    function toggleZoomOverview(show) {
+      const m = document.querySelector('main');
+      const modal = document.getElementById('zoom-overview');
+      clearTimeout(zoomCloseTimer);
+      if (show) {
+        if (m) { m.classList.add('screening-stage'); m.style.transform = 'scale(0.86)'; m.style.opacity = '0.25'; m.style.filter = 'blur(4px)'; }
+        modal.classList.remove('hidden');
+        requestAnimationFrame(() => modal.classList.add('is-open'));
+      } else {
+        if (m) { m.style.transform = 'scale(1)'; m.style.opacity = '1'; m.style.filter = 'none'; }
+        modal.classList.remove('is-open');
+        zoomCloseTimer = setTimeout(() => modal.classList.add('hidden'), 540);
+      }
+    }
+    function startLiveTour() {
+      tourActive = true; tourPlaying = true;
+      try { sessionStorage.setItem('portfolio_tour_active', '1'); } catch (e) {}
+      document.getElementById('switcher-pill').classList.add('hidden');
+      document.getElementById('live-tour-hud').classList.remove('hidden');
+      clearTimeout(tourTimer);
+      tourTimer = setTimeout(() => { if (tourActive && tourPlaying) navigateWithWipe(TOUR_ROUTES[3], true); }, 5500);
+    }
+    function toggleTourPlay() {
+      tourPlaying = !tourPlaying;
+      document.getElementById('tour-play-icon').textContent = tourPlaying ? 'pause' : 'play_arrow';
+      clearTimeout(tourTimer);
+      if (tourPlaying) tourTimer = setTimeout(() => { if (tourActive && tourPlaying) navigateWithWipe(TOUR_ROUTES[3], true); }, 4500);
+    }
+    function tourStep(delta) { clearTimeout(tourTimer); navigateWithWipe(TOUR_ROUTES[(2 + delta + TOUR_ROUTES.length) % TOUR_ROUTES.length], true); }
+    function exitLiveTour() {
+      tourActive = false; clearTimeout(tourTimer);
+      try { sessionStorage.removeItem('portfolio_tour_active'); } catch (e) {}
+      document.getElementById('live-tour-hud').classList.add('hidden');
+      document.getElementById('switcher-pill').classList.remove('hidden');
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT')) return;
+      if (e.key === 'Escape') { if (tourActive) exitLiveTour(); toggleZoomOverview(false); }
+      else if (e.key === 'z' || e.key === 'Z') { toggleZoomOverview(document.getElementById('zoom-overview').classList.contains('hidden')); }
+    });
+    (function setupReveal() {
+      if (!('IntersectionObserver' in window)) return;
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('reveal-visible'); obs.unobserve(en.target); } });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('main section').forEach((el, idx) => { if (idx > 0) { el.classList.add('reveal-ready'); obs.observe(el); } });
+    })();
+
+    renderProducts(PRODUCTS);
+    updateCartUI();
+    (function() {
+      const p = new URLSearchParams(window.location.search);
+      let isTour = p.get('tour') === '1';
+      try { if (sessionStorage.getItem('portfolio_tour_active') === '1') isTour = true; } catch (e) {}
+      if (isTour) startLiveTour();
+    })();
+  </script>
+
+
+</body></html>

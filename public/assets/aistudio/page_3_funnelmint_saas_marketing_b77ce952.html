@@ -1,0 +1,531 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FunnelMint — Revenue &amp; Conversion Intelligence</title>
+  <style>
+    html, body { background-color: #0D1513; color: #DCE4E1; margin: 0; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+    .screening-stage { transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1), opacity 540ms cubic-bezier(0.22, 1, 0.36, 1), filter 540ms cubic-bezier(0.22, 1, 0.36, 1); will-change: transform, opacity, filter; }
+    .zoom-overview-panel { opacity: 0; transform: scale(1.06); transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), transform 560ms cubic-bezier(0.16, 1, 0.3, 1); will-change: opacity, transform; }
+    .zoom-overview-panel.is-open { opacity: 1; transform: scale(1); }
+    main { animation: lensFocusIn 560ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+    @keyframes lensFocusIn { from { opacity: 0; transform: scale(0.95) translate3d(0, 12px, 0); } to { opacity: 1; transform: scale(1) translate3d(0, 0, 0); } }
+    .reveal-ready { opacity: 0; transform: translate3d(0, 14px, 0); transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1), transform 520ms cubic-bezier(0.16, 1, 0.3, 1); will-change: opacity, transform; }
+    .reveal-visible { opacity: 1; transform: translate3d(0, 0, 0); }
+    .filmic-curtain { transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1); will-change: opacity; }
+  </style>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#2EE59D',
+        'on-success': '#003824',
+        'warning': '#FFB94F',
+        'dark-primary': '#49FCDE',
+        'dark-on-primary': '#00382F',
+        'dark-primary-container': '#00DFC2',
+        'dark-on-primary-container': '#005E50',
+        'dark-secondary': '#98D2C4',
+        'dark-on-secondary': '#00382F',
+        'dark-secondary-container': '#115045',
+        'dark-on-secondary-container': '#87C0B2',
+        'dark-background': '#0D1513',
+        'dark-on-background': '#DCE4E1',
+        'dark-surface': '#0D1513',
+        'dark-surface-container-lowest': '#08100E',
+        'dark-surface-container-low': '#151D1B',
+        'dark-surface-container': '#19211F',
+        'dark-surface-container-high': '#242C29',
+        'dark-surface-container-highest': '#2E3634',
+        'dark-on-surface': '#DCE4E1',
+        'dark-on-surface-variant': '#BACAC5',
+        'dark-outline': '#84948F',
+        'dark-outline-variant': '#3B4A46',
+      },
+      borderRadius: { 'sm': '6px', 'DEFAULT': '8px', 'md': '12px', 'lg': '16px', 'xl': '24px', 'full': '9999px' },
+      spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'section-sm': '48px', 'section': '80px', 'page-margin': '24px' },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: { 'state-change': '150ms' },
+      transitionTimingFunction: { 'state-change': 'cubic-bezier(0.2, 0, 0, 1)' },
+    },
+  },
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-primary selection:text-dark-on-primary">
+
+  <div id="filmic-curtain" aria-hidden="true" class="filmic-curtain pointer-events-none fixed inset-0 z-[90] bg-dark-surface-container-lowest opacity-0"></div>
+
+  <div id="top" class="min-h-[1024px] flex flex-col pb-24" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Sticky Navigation -->
+    <header class="sticky top-0 z-40 w-full bg-dark-surface/85 backdrop-blur-md border-b border-dark-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <a href="#top" class="inline-flex items-center gap-gutter-sm rounded">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="24" height="24" rx="6" fill="#151D1B" stroke="#49FCDE" stroke-width="1.5"></rect>
+            <path d="M7 9H21L16 15V20L12 18.5V15L7 9Z" fill="#49FCDE"></path>
+          </svg>
+          <span class="font-headline text-title-lg text-dark-on-surface tracking-tight">FunnelMint</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="#architecture" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-primary transition-colors duration-state-change">Architecture</a>
+          <a href="#security" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-primary transition-colors duration-state-change">Security</a>
+          <a href="#use-cases" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-primary transition-colors duration-state-change">Use Cases</a>
+          <a href="#compare" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-primary transition-colors duration-state-change">Compare Tiers</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="openTrialModal(&#39;signin&#39;)" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock</span>
+            <span>Sign In</span>
+          </button>
+          <button type="button" onclick="openTrialModal(&#39;trial&#39;, &#39;Scale&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md sm:px-gutter-lg py-2 sm:py-2.5 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg hover:scale-[1.02] active:scale-[0.98] transition-transform duration-state-change">
+            <span>Start Trial</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section class="relative overflow-hidden py-section-sm lg:py-section border-b border-dark-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+              <div class="inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-full bg-dark-surface-container-low border border-dark-outline-variant w-fit">
+                <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">v4.2 Edge Engine · &lt;14ms p99 Ingest</span>
+              </div>
+
+              <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-dark-on-surface text-balance">
+                Revenue intelligence built for <span class="text-dark-primary">sub-second</span> scale.
+              </h1>
+
+              <p class="font-body text-body-lg text-dark-on-surface-variant max-w-prose text-pretty">
+                FunnelMint captures every product event, attribution hop, and billing signal across 38 edge PoPs—without adding blocking scripts or warehouse lag.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+                <button type="button" onclick="openTrialModal(&#39;trial&#39;, &#39;Scale&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg hover:scale-[1.02] active:scale-[0.98] transition-transform duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+                  <span>Start Free Trial</span>
+                </button>
+                <button type="button" onclick="openTrialModal(&#39;demo&#39;, &#39;Enterprise&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label text-label-lg hover:bg-dark-surface-container-highest transition-colors duration-state-change">
+                  <span>Book Architecture Demo</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 relative">
+              <div class="relative rounded-xl overflow-hidden border border-dark-outline-variant bg-dark-surface-container-lowest">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAEpDPzepgMk_4UGWngl0LVQrj5HrZYgN200zXLPSJCJojwjCOHvzMGDikeo5oXJKFkIyhRvwO3NKRBHV5cN6YYJbiVyDIjqToyP8yeeHT73f6GldujrzIWBKHZ4tKawwWe-e0sQBJTnciNVHkVNYkmAFUX1eDk9Tjn8mNN--WsShEjx4-DqkCGBbJ2gWFNuWPnfmYhPRlZhTfGiIQBslBFsYkiROeNapPJb6z8qiwuhKIjdM5Y5w" alt="FunnelMint 3D dark-glass telemetry layers and event stream prism" class="w-full aspect-[4/3] object-cover block">
+                <div class="m-gutter-md p-gutter-md rounded-lg bg-dark-surface-container/90 backdrop-blur-md border border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-success text-[22px]" aria-hidden="true">verified</span>
+                    <div>
+                      <p class="font-label text-label-lg text-dark-on-surface">Live Edge Stream</p>
+                      <p class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">US-East · EU-Central · AP-South</p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <p class="font-mono text-mono-md text-dark-primary tabular-nums">12.4ms</p>
+                    <p class="font-label text-label-sm text-dark-on-surface-variant">p99 Latency</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social Proof Metrics Strip -->
+          <div class="mt-section-sm pt-gutter-xl border-t border-dark-outline-variant grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs md:border-r md:border-dark-outline-variant md:pr-gutter-lg">
+              <span class="font-headline text-display-md-mobile md:text-display-md text-dark-on-surface tabular-nums">14.2B+</span>
+              <span class="font-label text-label-lg text-dark-primary">Monthly Events Processed</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs md:border-r md:border-dark-outline-variant md:pr-gutter-lg">
+              <span class="font-headline text-display-md-mobile md:text-display-md text-dark-on-surface tabular-nums">99.99%</span>
+              <span class="font-label text-label-lg text-dark-primary">Verified Uptime SLA</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-headline text-display-md-mobile md:text-display-md text-dark-on-surface tabular-nums">420+</span>
+              <span class="font-label text-label-lg text-dark-primary">Enterprise Engineering Teams</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scalability & Architecture Section -->
+      <section id="architecture" class="py-section-sm lg:py-section border-b border-dark-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-page-margin">
+          <div class="max-w-2xl mb-gutter-xl">
+            <h2 class="font-headline text-display-md-mobile md:text-display-md text-dark-on-surface text-balance mb-gutter-sm">Engineered for high-throughput attribution.</h2>
+            <p class="font-body text-body-lg text-dark-on-surface-variant text-pretty">Inspect how FunnelMint ingests, deduplicates, and syncs millions of concurrent funnel events without dropping a single conversion.</p>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <div class="lg:col-span-7 rounded-xl overflow-hidden border border-dark-outline-variant bg-dark-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC5oTUydcu9Efe-VdhBBbgprMWraeXAvzYJpWRG-NoE1fyhEPs_5-LCF9JBVasO2K5iR4YyF00iO1pH1Le-ey4uza5oOzEP8wFavhMF3LxgWWxwmbUJMsBO9DfnQnXTzKTuwlpn9qlPcIqG8v6hOJaROspmPQGfXM_gvlbEud7dTU0JJyHWVZ7GfSewkw1XN5-arRaAhSWauopP_UhdFM4491pHw5W5ESzIs9owKmn5rG1oZ60N1rYq" alt="FunnelMint distributed edge pipeline architecture diagram" class="w-full aspect-[16/9] object-cover block">
+            </div>
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+              <div class="p-gutter-lg rounded-lg bg-dark-surface-container border border-dark-outline-variant">
+                <p class="font-mono text-mono-sm text-dark-primary mb-1">01 · ZERO-COPY INGEST</p>
+                <h3 class="font-headline text-title-lg text-dark-on-surface mb-1">Deterministic Event Deduplication</h3>
+                <p class="font-body text-body-md text-dark-on-surface-variant">Idempotency keys resolve at the edge in under 4ms, guaranteeing exact revenue attribution across client and webhook streams.</p>
+              </div>
+              <div class="p-gutter-lg rounded-lg bg-dark-surface-container border border-dark-outline-variant">
+                <p class="font-mono text-mono-sm text-dark-primary mb-1">02 · STREAMING WAREHOUSE SYNC</p>
+                <h3 class="font-headline text-title-lg text-dark-on-surface mb-1">Sub-Minute Snowflake &amp; BigQuery</h3>
+                <p class="font-body text-body-md text-dark-on-surface-variant">Micro-batched Parquet partitions stream directly to your warehouse with automatic schema evolution.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Security & Governance Section -->
+      <section id="security" class="py-section-sm lg:py-section border-b border-dark-outline-variant bg-dark-surface-container-lowest/40">
+        <div class="max-w-[1200px] mx-auto px-page-margin">
+          <h2 class="font-headline text-display-md-mobile md:text-display-md text-dark-on-surface mb-gutter-xl">Enterprise security built into every hop.</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+            <article class="p-gutter-lg rounded-lg bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-[24px] text-dark-primary" aria-hidden="true">verified_user</span>
+              <h3 class="font-headline text-title-lg text-dark-on-surface">SOC 2 Type II &amp; ISO 27001</h3>
+              <p class="font-body text-body-sm text-dark-on-surface-variant">Continuous third-party audits and automated compliance posture checks.</p>
+            </article>
+            <article class="p-gutter-lg rounded-lg bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-[24px] text-dark-primary" aria-hidden="true">enhanced_encryption</span>
+              <h3 class="font-headline text-title-lg text-dark-on-surface">TLS 1.3 &amp; AES-256</h3>
+              <p class="font-body text-body-sm text-dark-on-surface-variant">Customer-managed KMS keys with strict regional data residency.</p>
+            </article>
+            <article class="p-gutter-lg rounded-lg bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-[24px] text-dark-primary" aria-hidden="true">key</span>
+              <h3 class="font-headline text-title-lg text-dark-on-surface">SAML 2.0 SSO &amp; RBAC</h3>
+              <p class="font-body text-body-sm text-dark-on-surface-variant">Okta, Azure AD, and granular row-level revenue permissions.</p>
+            </article>
+            <article class="p-gutter-lg rounded-lg bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-[24px] text-dark-primary" aria-hidden="true">policy</span>
+              <h3 class="font-headline text-title-lg text-dark-on-surface">Edge PII Redaction</h3>
+              <p class="font-body text-body-sm text-dark-on-surface-variant">Automatic hashing and stripping of sensitive fields before storage.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Use Cases Tabs -->
+      <section id="use-cases" class="py-section-sm lg:py-section border-b border-dark-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-page-margin">
+          <h2 class="font-headline text-display-md-mobile md:text-display-md text-dark-on-surface mb-gutter-lg">Built for every revenue team.</h2>
+          <div role="tablist" aria-label="Use cases" class="inline-flex flex-wrap items-center gap-gutter-xs p-1.5 rounded-full bg-dark-surface-container border border-dark-outline-variant mb-gutter-lg">
+            <button role="tab" type="button" onclick="selectUseCase(&#39;growth&#39;)" id="tab-growth" aria-selected="true" class="usecase-tab px-gutter-md py-2 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg">Growth</button>
+            <button role="tab" type="button" onclick="selectUseCase(&#39;revops&#39;)" id="tab-revops" aria-selected="false" class="usecase-tab px-gutter-md py-2 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-lg">RevOps</button>
+            <button role="tab" type="button" onclick="selectUseCase(&#39;engineering&#39;)" id="tab-engineering" aria-selected="false" class="usecase-tab px-gutter-md py-2 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-lg">Engineering</button>
+          </div>
+
+          <div id="panel-growth" class="usecase-panel p-gutter-xl rounded-xl bg-dark-surface-container border border-dark-outline-variant">
+            <h3 class="font-headline text-headline-md text-dark-on-surface mb-gutter-sm">Pinpoint activation drop-offs in real time</h3>
+            <p class="font-body text-body-lg text-dark-on-surface-variant max-w-prose">Correlate onboarding friction directly with 90-day net dollar retention—no SQL bottleneck required.</p>
+          </div>
+          <div id="panel-revops" class="usecase-panel hidden p-gutter-xl rounded-xl bg-dark-surface-container border border-dark-outline-variant">
+            <h3 class="font-headline text-headline-md text-dark-on-surface mb-gutter-sm">Unify product usage with expansion revenue</h3>
+            <p class="font-body text-body-lg text-dark-on-surface-variant max-w-prose">Trigger automated PQL alerts in Salesforce and Slack the moment an account crosses seat or API thresholds.</p>
+          </div>
+          <div id="panel-engineering" class="usecase-panel hidden p-gutter-xl rounded-xl bg-dark-surface-container border border-dark-outline-variant">
+            <h3 class="font-headline text-headline-md text-dark-on-surface mb-gutter-sm">Typed schemas with zero pipeline maintenance</h3>
+            <p class="font-body text-body-lg text-dark-on-surface-variant max-w-prose">Generate TypeScript SDKs directly from your event contract and catch breaking payload changes in CI.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Plan & Feature Comparison -->
+      <section id="compare" class="py-section-sm lg:py-section">
+        <div class="max-w-[1200px] mx-auto px-page-margin">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+            <div>
+              <h2 class="font-headline text-display-md-mobile md:text-display-md text-dark-on-surface">Transparent scale pricing.</h2>
+              <p class="font-body text-body-lg text-dark-on-surface-variant">Predictable volume tiers with full enterprise security.</p>
+            </div>
+            <div class="inline-flex items-center gap-gutter-xs p-1 rounded-full bg-dark-surface-container border border-dark-outline-variant">
+              <button type="button" id="bill-monthly" onclick="setBilling(&#39;monthly&#39;)" class="px-gutter-md py-1.5 rounded-full text-dark-on-surface-variant font-label text-label-md">Monthly</button>
+              <button type="button" id="bill-annual" onclick="setBilling(&#39;annual&#39;)" class="px-gutter-md py-1.5 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-md">Annual (Save 20%)</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="p-gutter-xl rounded-xl bg-dark-surface-container border border-dark-outline-variant flex flex-col justify-between gap-gutter-lg">
+              <div>
+                <h3 class="font-headline text-title-lg text-dark-on-surface">Starter</h3>
+                <p id="price-starter" class="font-headline text-display-md text-dark-on-surface tabular-nums my-gutter-sm">$190<span class="text-body-md text-dark-on-surface-variant">/mo</span></p>
+                <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-dark-on-surface-variant">
+                  <li>• Up to 5M monthly events</li>
+                  <li>• 30-day live funnel replay</li>
+                  <li>• Typed TypeScript &amp; React SDKs</li>
+                </ul>
+              </div>
+              <button type="button" onclick="openTrialModal(&#39;trial&#39;, &#39;Starter&#39;)" class="w-full py-2.5 px-gutter-md rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label text-label-lg hover:border-dark-primary">Start Starter Trial</button>
+            </article>
+
+            <article class="p-gutter-xl rounded-xl bg-dark-surface-container-high border-2 border-dark-primary flex flex-col justify-between gap-gutter-lg">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm mb-gutter-xs">Most Popular</span>
+                <h3 class="font-headline text-title-lg text-dark-primary">Scale</h3>
+                <p id="price-scale" class="font-headline text-display-md text-dark-on-surface tabular-nums my-gutter-sm">$590<span class="text-body-md text-dark-on-surface-variant">/mo</span></p>
+                <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-dark-on-surface-variant">
+                  <li>• Up to 50M monthly events</li>
+                  <li>• Sub-minute Snowflake &amp; BigQuery sync</li>
+                  <li>• Multi-touch attribution &amp; PQL alerts</li>
+                </ul>
+              </div>
+              <button type="button" onclick="openTrialModal(&#39;trial&#39;, &#39;Scale&#39;)" class="w-full py-2.5 px-gutter-md rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-90">Start Scale Trial</button>
+            </article>
+
+            <article class="p-gutter-xl rounded-xl bg-dark-surface-container border border-dark-outline-variant flex flex-col justify-between gap-gutter-lg">
+              <div>
+                <h3 class="font-headline text-title-lg text-dark-on-surface">Enterprise</h3>
+                <p class="font-headline text-display-md text-dark-on-surface my-gutter-sm">Custom</p>
+                <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-dark-on-surface-variant">
+                  <li>• Unlimited edge ingest &amp; 99.99% SLA</li>
+                  <li>• SAML 2.0 SSO, RBAC &amp; BYO KMS</li>
+                  <li>• Dedicated solutions architect</li>
+                </ul>
+              </div>
+              <button type="button" onclick="openTrialModal(&#39;demo&#39;, &#39;Enterprise&#39;)" class="w-full py-2.5 px-gutter-md rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label text-label-lg hover:border-dark-primary">Book Architecture Demo</button>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Trial / Demo Signup Modal -->
+  <div id="trial-modal" role="dialog" aria-modal="true" aria-labelledby="trial-modal-title" class="hidden fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-dark-surface-container-lowest/85 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-xl bg-dark-surface-container border border-dark-outline-variant shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-dark-outline-variant">
+        <h2 id="trial-modal-title" class="font-headline text-title-lg text-dark-on-surface">Start your 14-day FunnelMint trial</h2>
+        <button type="button" onclick="closeTrialModal()" aria-label="Close modal" class="w-8 h-8 rounded-full bg-dark-surface-container-high text-dark-on-surface flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">close</span></button>
+      </div>
+      <form id="trial-form" onsubmit="submitTrial(event)" class="p-gutter-lg flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-dark-on-surface-variant">Work Email</span>
+          <input type="email" required placeholder="alex@company.com" class="rounded-DEFAULT bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface px-gutter-md py-2">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-dark-on-surface-variant">Selected Plan</span>
+          <input id="trial-tier-input" type="text" value="Scale" readonly class="rounded-DEFAULT bg-dark-surface-container-low border border-dark-outline-variant text-dark-primary px-gutter-md py-2">
+        </label>
+        <button id="trial-submit-btn" type="submit" class="w-full py-2.5 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg">Create Workspace</button>
+      </form>
+      <div id="trial-success" class="hidden p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+        <span class="material-symbols-outlined text-[40px] text-success">check_circle</span>
+        <p class="font-headline text-title-lg text-dark-on-surface">Workspace Provisioned</p>
+        <p class="font-body text-body-md text-dark-on-surface-variant">Your edge ingest key is ready in your inbox.</p>
+        <button type="button" onclick="closeTrialModal()" class="px-gutter-lg py-2 rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label text-label-md">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Zoom-Out Cinematographic Screening Room Overview -->
+  <div id="zoom-overview" role="dialog" aria-modal="true" aria-label="Screening Room Overview" class="zoom-overview-panel hidden fixed inset-0 z-[85] bg-[#090D1F]/90 backdrop-blur-xl flex items-center justify-center p-6">
+    <div class="w-full max-w-5xl flex flex-col gap-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="font-mono text-[13px] text-[#6CD3F7]">CINEMATOGRAPHIC OVERVIEW</span>
+          <h2 class="font-headline text-[30px] text-[#DEE1FB]">Choose a Screening Room to Focus</h2>
+        </div>
+        <button type="button" onclick="toggleZoomOverview(false)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#25293C] text-[#DEE1FB] border border-[#464555] font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">zoom_in</span>
+          <span>Resume Site</span>
+        </button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+        <button type="button" onclick="navigateWithWipe(&#39;../page-1-cinema-lobby/CinemaLobby.html&#39;)" class="text-left p-5 rounded-xl bg-[#161A2C] border border-[#464555] hover:border-[#C3C0FF] transition-transform hover:scale-[1.02] flex flex-col justify-between gap-4">
+          <div><span class="font-mono text-[12px] text-[#C3C0FF]">LOBBY</span><h3 class="font-headline text-[22px] text-[#DEE1FB] mt-1">NNADOZIE IKENNA</h3><p class="font-body text-[13px] text-[#C7C4D8] mt-1">Profile &amp; Reel</p></div>
+          <span class="font-label text-[13px] text-[#C3C0FF]">Zoom In →</span>
+        </button>
+        <button type="button" onclick="navigateWithWipe(&#39;../page-6-cinematographic-room/CinematographicRoom.html&#39;)" class="text-left p-5 rounded-xl bg-[#161A2C] border border-[#464555] hover:border-[#6CD3F7] transition-transform hover:scale-[1.02] flex flex-col justify-between gap-4">
+          <div><span class="font-mono text-[12px] text-[#6CD3F7]">4-SITE WALL</span><h3 class="font-headline text-[22px] text-[#DEE1FB] mt-1">Cinema Room</h3><p class="font-body text-[13px] text-[#C7C4D8] mt-1">Parallel Screening</p></div>
+          <span class="font-label text-[13px] text-[#6CD3F7]">Zoom In →</span>
+        </button>
+        <button type="button" onclick="navigateWithWipe(&#39;../page-2-veronica-sells/VeronicaSells.html&#39;)" class="text-left p-5 rounded-xl bg-[#161A2C] border border-[#464555] hover:border-[#C3C0FF] transition-transform hover:scale-[1.02] flex flex-col justify-between gap-4">
+          <div><span class="font-mono text-[12px] text-[#C3C0FF]">01 · E-COMMERCE</span><h3 class="font-headline text-[22px] text-[#DEE1FB] mt-1">Veronica Sells</h3><p class="font-body text-[13px] text-[#C7C4D8] mt-1">E-Commerce Storefront</p></div>
+          <span class="font-label text-[13px] text-[#C3C0FF]">Zoom In →</span>
+        </button>
+        <button type="button" onclick="toggleZoomOverview(false)" class="text-left p-5 rounded-xl bg-[#1F2336] border-2 border-[#6CD3F7] flex flex-col justify-between gap-4">
+          <div><span class="font-mono text-[12px] text-[#6CD3F7]">02 · ACTIVE</span><h3 class="font-headline text-[22px] text-[#DEE1FB] mt-1">FunnelMint</h3><p class="font-body text-[13px] text-[#C7C4D8] mt-1">SaaS Marketing</p></div>
+          <span class="font-label text-[13px] text-[#6CD3F7]">Focused</span>
+        </button>
+        <button type="button" onclick="navigateWithWipe(&#39;../page-4-sizzle-hut/SizzleHut.html&#39;)" class="text-left p-5 rounded-xl bg-[#161A2C] border border-[#464555] hover:border-[#EFC377] transition-transform hover:scale-[1.02] flex flex-col justify-between gap-4">
+          <div><span class="font-mono text-[12px] text-[#EFC377]">03 · DINING</span><h3 class="font-headline text-[22px] text-[#DEE1FB] mt-1">Sizzle Hut</h3><p class="font-body text-[13px] text-[#C7C4D8] mt-1">Local Restaurant</p></div>
+          <span class="font-label text-[13px] text-[#EFC377]">Zoom In →</span>
+        </button>
+        <button type="button" onclick="navigateWithWipe(&#39;../page-5-atelier-estates/AtelierEstates.html&#39;)" class="text-left p-5 rounded-xl bg-[#161A2C] border border-[#464555] hover:border-[#5CD995] transition-transform hover:scale-[1.02] flex flex-col justify-between gap-4">
+          <div><span class="font-mono text-[12px] text-[#5CD995]">04 · ESTATES</span><h3 class="font-headline text-[22px] text-[#DEE1FB] mt-1">Atelier Estates</h3><p class="font-body text-[13px] text-[#C7C4D8] mt-1">Luxury Real Estate</p></div>
+          <span class="font-label text-[13px] text-[#5CD995]">Zoom In →</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Persistent Floating Portfolio Switcher + Guided Live Tour HUD -->
+  <nav id="portfolio-switcher" aria-label="Portfolio Switcher" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[70] max-w-[95vw]">
+    <div id="switcher-pill" class="flex items-center gap-1 p-1.5 rounded-full bg-[#090D1F]/85 backdrop-blur-xl border border-[#464555]/70 shadow-2xl overflow-x-auto">
+      <button type="button" onclick="navigateWithWipe(&#39;../page-1-cinema-lobby/CinemaLobby.html&#39;)" class="px-3.5 py-1.5 rounded-full text-[#C7C4D8] hover:text-[#DEE1FB] hover:bg-[#25293C] font-label text-label-md whitespace-nowrap">Profile</button>
+      <button type="button" onclick="navigateWithWipe(&#39;../page-6-cinematographic-room/CinematographicRoom.html&#39;)" class="px-3.5 py-1.5 rounded-full text-[#6CD3F7] hover:text-[#DEE1FB] hover:bg-[#25293C] font-label text-label-md whitespace-nowrap">Cinema Room</button>
+      <button type="button" onclick="navigateWithWipe(&#39;../page-2-veronica-sells/VeronicaSells.html&#39;)" class="px-3.5 py-1.5 rounded-full text-[#C7C4D8] hover:text-[#DEE1FB] hover:bg-[#25293C] font-label text-label-md whitespace-nowrap">1 · Veronica Sells</button>
+      <a href="../page-3-funnelmint/FunnelMint.html" aria-current="page" class="px-3.5 py-1.5 rounded-full bg-[#C3C0FF] text-[#1D00A5] font-label text-label-md whitespace-nowrap">2 · FunnelMint</a>
+      <button type="button" onclick="navigateWithWipe(&#39;../page-4-sizzle-hut/SizzleHut.html&#39;)" class="px-3.5 py-1.5 rounded-full text-[#C7C4D8] hover:text-[#DEE1FB] hover:bg-[#25293C] font-label text-label-md whitespace-nowrap">3 · Sizzle Hut</button>
+      <button type="button" onclick="navigateWithWipe(&#39;../page-5-atelier-estates/AtelierEstates.html&#39;)" class="px-3.5 py-1.5 rounded-full text-[#C7C4D8] hover:text-[#DEE1FB] hover:bg-[#25293C] font-label text-label-md whitespace-nowrap">4 · Atelier Estates</button>
+      <span class="w-px h-5 bg-[#464555]/60 mx-1 shrink-0" aria-hidden="true"></span>
+      <button type="button" onclick="toggleZoomOverview(true)" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#25293C] text-[#DEE1FB] font-label text-label-md whitespace-nowrap hover:bg-[#31354A]">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">zoom_out_map</span>
+        <span>Zoom Out</span>
+      </button>
+      <button type="button" onclick="startLiveTour()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#6CD3F7] text-[#003543] font-label text-label-md whitespace-nowrap hover:opacity-90">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">slideshow</span>
+        <span>Live Tour</span>
+      </button>
+    </div>
+
+    <div id="live-tour-hud" class="hidden flex items-center gap-3 px-4 py-2 rounded-full bg-[#090D1F]/90 backdrop-blur-xl border border-[#6CD3F7]/60 shadow-2xl">
+      <span class="px-2.5 py-0.5 rounded-full bg-[#6CD3F7]/20 text-[#6CD3F7] font-mono text-[12px] tabular-nums">4 / 6</span>
+      <span class="font-label text-label-md text-[#DEE1FB] whitespace-nowrap hidden sm:inline">FunnelMint · SaaS Architecture</span>
+      <div class="flex items-center gap-1">
+        <button type="button" onclick="tourStep(-1)" aria-label="Previous stop" class="w-8 h-8 rounded-full bg-[#25293C] text-[#DEE1FB] flex items-center justify-center"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span></button>
+        <button type="button" onclick="toggleTourPlay()" aria-label="Pause tour" class="w-8 h-8 rounded-full bg-[#C3C0FF] text-[#1D00A5] flex items-center justify-center"><span id="tour-play-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">pause</span></button>
+        <button type="button" onclick="tourStep(1)" aria-label="Next stop" class="w-8 h-8 rounded-full bg-[#25293C] text-[#DEE1FB] flex items-center justify-center"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></button>
+        <button type="button" onclick="exitLiveTour()" class="ml-1 px-3 py-1 rounded-full bg-[#1B1F31] text-[#C7C4D8] hover:text-[#DEE1FB] border border-[#464555] font-label text-label-md">Exit</button>
+      </div>
+    </div>
+  </nav>
+
+  <script>
+    function selectUseCase(id) {
+      ['growth', 'revops', 'engineering'].forEach(key => {
+        const tab = document.getElementById('tab-' + key);
+        const panel = document.getElementById('panel-' + key);
+        const active = key === id;
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.className = active
+          ? 'usecase-tab px-gutter-md py-2 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg'
+          : 'usecase-tab px-gutter-md py-2 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-lg';
+        panel.classList.toggle('hidden', !active);
+      });
+    }
+
+    function setBilling(mode) {
+      const annual = mode === 'annual';
+      document.getElementById('bill-annual').className = annual ? 'px-gutter-md py-1.5 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-md' : 'px-gutter-md py-1.5 rounded-full text-dark-on-surface-variant font-label text-label-md';
+      document.getElementById('bill-monthly').className = !annual ? 'px-gutter-md py-1.5 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-md' : 'px-gutter-md py-1.5 rounded-full text-dark-on-surface-variant font-label text-label-md';
+      document.getElementById('price-starter').innerHTML = (annual ? '$190' : '$240') + '<span class="text-body-md text-dark-on-surface-variant">/mo</span>';
+      document.getElementById('price-scale').innerHTML = (annual ? '$590' : '$740') + '<span class="text-body-md text-dark-on-surface-variant">/mo</span>';
+    }
+
+    function openTrialModal(mode, tier) {
+      document.getElementById('trial-form').classList.remove('hidden');
+      document.getElementById('trial-success').classList.add('hidden');
+      document.getElementById('trial-tier-input').value = tier || 'Scale';
+      document.getElementById('trial-modal-title').textContent = mode === 'demo' ? 'Book an Architecture Demo' : (mode === 'signin' ? 'Sign in to FunnelMint' : 'Start your 14-day FunnelMint trial');
+      document.getElementById('trial-modal').classList.remove('hidden');
+    }
+    function closeTrialModal() { document.getElementById('trial-modal').classList.add('hidden'); }
+    function submitTrial(e) { e.preventDefault(); document.getElementById('trial-form').classList.add('hidden'); document.getElementById('trial-success').classList.remove('hidden'); }
+
+    const TOUR_ROUTES = ['../page-1-cinema-lobby/CinemaLobby.html', '../page-6-cinematographic-room/CinematographicRoom.html', '../page-2-veronica-sells/VeronicaSells.html', '../page-3-funnelmint/FunnelMint.html', '../page-4-sizzle-hut/SizzleHut.html', '../page-5-atelier-estates/AtelierEstates.html'];
+    let tourActive = false, tourPlaying = true, tourTimer = null;
+    function navigateWithWipe(url, isTour) {
+      const m = document.querySelector('main');
+      if (m) { m.classList.add('screening-stage'); m.style.transform = 'scale(1.06)'; }
+      document.getElementById('filmic-curtain').style.opacity = '1';
+      setTimeout(() => { window.location.href = isTour ? url + '?tour=1' : url; }, 320);
+    }
+    let zoomCloseTimer = null;
+    function toggleZoomOverview(show) {
+      const m = document.querySelector('main');
+      const modal = document.getElementById('zoom-overview');
+      clearTimeout(zoomCloseTimer);
+      if (show) {
+        if (m) { m.classList.add('screening-stage'); m.style.transform = 'scale(0.86)'; m.style.opacity = '0.25'; m.style.filter = 'blur(4px)'; }
+        modal.classList.remove('hidden');
+        requestAnimationFrame(() => modal.classList.add('is-open'));
+      } else {
+        if (m) { m.style.transform = 'scale(1)'; m.style.opacity = '1'; m.style.filter = 'none'; }
+        modal.classList.remove('is-open');
+        zoomCloseTimer = setTimeout(() => modal.classList.add('hidden'), 540);
+      }
+    }
+    function startLiveTour() {
+      tourActive = true; tourPlaying = true;
+      try { sessionStorage.setItem('portfolio_tour_active', '1'); } catch (e) {}
+      document.getElementById('switcher-pill').classList.add('hidden');
+      document.getElementById('live-tour-hud').classList.remove('hidden');
+      clearTimeout(tourTimer);
+      tourTimer = setTimeout(() => { if (tourActive && tourPlaying) navigateWithWipe(TOUR_ROUTES[4], true); }, 5500);
+    }
+    function toggleTourPlay() {
+      tourPlaying = !tourPlaying;
+      document.getElementById('tour-play-icon').textContent = tourPlaying ? 'pause' : 'play_arrow';
+      clearTimeout(tourTimer);
+      if (tourPlaying) tourTimer = setTimeout(() => { if (tourActive && tourPlaying) navigateWithWipe(TOUR_ROUTES[4], true); }, 4500);
+    }
+    function tourStep(delta) { clearTimeout(tourTimer); navigateWithWipe(TOUR_ROUTES[(3 + delta + TOUR_ROUTES.length) % TOUR_ROUTES.length], true); }
+    function exitLiveTour() {
+      tourActive = false; clearTimeout(tourTimer);
+      try { sessionStorage.removeItem('portfolio_tour_active'); } catch (e) {}
+      document.getElementById('live-tour-hud').classList.add('hidden');
+      document.getElementById('switcher-pill').classList.remove('hidden');
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT')) return;
+      if (e.key === 'Escape') { if (tourActive) exitLiveTour(); toggleZoomOverview(false); }
+      else if (e.key === 'z' || e.key === 'Z') { toggleZoomOverview(document.getElementById('zoom-overview').classList.contains('hidden')); }
+    });
+    (function setupReveal() {
+      if (!('IntersectionObserver' in window)) return;
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('reveal-visible'); obs.unobserve(en.target); } });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('main section').forEach((el, idx) => { if (idx > 0) { el.classList.add('reveal-ready'); obs.observe(el); } });
+    })();
+    (function() {
+      const p = new URLSearchParams(window.location.search);
+      let isTour = p.get('tour') === '1';
+      try { if (sessionStorage.getItem('portfolio_tour_active') === '1') isTour = true; } catch (e) {}
+      if (isTour) startLiveTour();
+    })();
+  </script>
+
+
+</body></html>

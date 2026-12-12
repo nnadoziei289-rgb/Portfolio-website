@@ -1,0 +1,1177 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  ChevronDown,
+  LayoutGrid,
+  User,
+} from 'lucide-react';
+import {
+  ArrowForwardIcon,
+  Code2,
+  Compass,
+  Gauge,
+  Globe,
+  Handshake,
+  Lightbulb,
+  Pause,
+  PenLine,
+  Play,
+  PlayCircle,
+  Rocket,
+  Sparkles,
+  Terminal,
+  TrendingUp,
+} from '../components/Icons';
+import { MediaImage } from '../components/MediaImage';
+import {
+  PageRoute,
+  PORTRAIT_IMAGE,
+  PORTRAIT_ORIGINAL,
+  PROFILE_CYCLE_MS,
+  REEL_INTERVAL_MS,
+  SITE_SHOWCASES,
+} from '../data/portfolio';
+import { SIZZLE_STATIC } from '../data/sizzleData';
+
+interface CinemaLobbyPageProps {
+  onNavigate: (route: PageRoute, options?: { keepTour?: boolean }) => void;
+  onStartLiveTour: (startRoute?: PageRoute) => void;
+  tourActive: boolean;
+  zoomOpen: boolean;
+}
+
+const PROFILE_TABS = [
+  {
+    id: 0,
+    label: '1. Skills',
+    activeClass:
+      'profile-tab bg-[#D6D4FF] text-[#1A146B] shadow-[0_6px_20px_rgba(195,192,255,0.34)]',
+    counterTint: 'text-[#C3C0FF]',
+  },
+  {
+    id: 1,
+    label: '2. Professional Characteristics',
+    activeClass:
+      'profile-tab bg-[#EAD0A4] text-[#3A2808] shadow-[0_6px_20px_rgba(224,194,146,0.32)]',
+    counterTint: 'text-[#E0C292]',
+  },
+  {
+    id: 2,
+    label: '3. Tools',
+    activeClass:
+      'profile-tab bg-[#7EDBF9] text-[#023446] shadow-[0_6px_20px_rgba(108,211,247,0.32)]',
+    counterTint: 'text-[#6CD3F7]',
+  },
+] as const;
+
+const PROFILE_TAB_INACTIVE =
+  'profile-tab text-[#D5DCF9] hover:text-white hover:bg-white/12';
+
+const FILMSTRIP_BADGE_ACTIVE = [
+  'text-[#DDD9FF]',
+  'text-[#73FCE5]',
+  'text-[#F3D5A5]',
+  'text-[#7EE8B0]',
+] as const;
+
+const FILMSTRIP_ACCENT_CLASSES = [
+  'liquid-accent-indigo',
+  'liquid-accent-mint',
+  'liquid-accent-gold',
+  'liquid-accent-emerald',
+] as const;
+
+const SCENE_CTA_CLASSES = [
+  'bg-[#C6C0FF] text-[#2600A1] hover:opacity-90',
+  'bg-[#49FCDE] text-[#00382F] hover:opacity-90',
+  'bg-[#E0C292] text-[#3F2D0A] hover:opacity-90',
+  'bg-[#5CD995] text-[#00391D] hover:opacity-90',
+] as const;
+
+interface WorksMenuProps {
+  onSelectProfile: () => void;
+  onNavigate: (route: PageRoute) => void;
+  align?: 'right' | 'left';
+  placement?: 'below' | 'above';
+  variant?: 'theatre' | 'topbar';
+}
+
+function WorksMenuDropdown({
+  onSelectProfile,
+  onNavigate,
+  align = 'right',
+  placement = 'below',
+  variant = 'theatre',
+}: WorksMenuProps) {
+  const [open, setOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (event: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.stopPropagation();
+        setOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    window.addEventListener('keydown', onKeyDown, true);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      window.removeEventListener('keydown', onKeyDown, true);
+    };
+  }, [open]);
+
+  const positionClass = `${placement === 'above' ? 'bottom-full mb-3' : 'top-full mt-2.5'} ${
+    align === 'right' ? 'right-0' : 'left-0'
+  }`;
+
+  return (
+    <div ref={containerRef} className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen((prev) => !prev)}
+        aria-expanded={open}
+        aria-haspopup="menu"
+        className={`inline-flex items-center gap-2 rounded-full text-xs sm:text-sm transition-colors ${
+          variant === 'theatre'
+            ? open
+              ? 'px-4 py-2 bg-[#C3C0FF] text-[#1D00A5] font-medium border border-[#C3C0FF]'
+              : 'px-4 py-2 bg-white/8 hover:bg-white/15 text-[#DEE1FB] border border-white/18 backdrop-blur-xl'
+            : open
+              ? 'px-3.5 py-1.5 bg-[#C3C0FF] text-[#1D00A5] font-medium border border-[#C3C0FF]'
+              : 'px-3.5 py-1.5 bg-white/8 hover:bg-white/14 text-[#DEE1FB] border border-white/15 backdrop-blur-xl'
+        }`}
+      >
+        <LayoutGrid className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+        <span>My Works</span>
+        <ChevronDown
+          className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${
+            open ? 'rotate-180' : ''
+          }`}
+          aria-hidden="true"
+        />
+      </button>
+
+      {open && (
+        <div
+          role="menu"
+          aria-label="Profile and 4 independent showcase websites"
+          className={`works-popover-enter absolute ${positionClass} z-50 w-[min(92vw,370px)] rounded-3xl bg-[#10173A]/68 border border-white/24 shadow-[inset_0_1px_1px_rgba(255,255,255,0.48),0_28px_70px_rgba(3,6,22,0.78)] backdrop-blur-2xl backdrop-saturate-150 p-3.5 flex flex-col gap-2.5`}
+        >
+          <div className="flex items-center justify-between px-1.5 pb-1 border-b border-white/15">
+            <span className="t-mono text-[10px] uppercase tracking-[0.18em] text-[#C3C0FF]">
+              Profile &amp; Works
+            </span>
+            <span className="t-mono text-[10px] text-[#C2CAF0]">Select destination</span>
+          </div>
+
+          {/* Profile & 4-Site Wall row */}
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => {
+                setOpen(false);
+                onSelectProfile();
+              }}
+              className="flex items-center gap-2 px-3 py-2.5 rounded-2xl bg-gradient-to-br from-white/16 via-[#5C6EE6]/14 to-white/6 hover:from-white/24 hover:via-[#6E80F2]/20 border border-white/26 shadow-[inset_0_1px_1px_rgba(255,255,255,0.55)] backdrop-blur-xl text-left text-xs text-[#F4F6FF] transition-all"
+            >
+              <span className="liquid-icon-badge liquid-accent-indigo w-8 h-8 rounded-[11px] text-[#EAE8FF]">
+                <User className="w-4 h-4" aria-hidden="true" />
+              </span>
+              <div className="min-w-0">
+                <div className="font-medium truncate">My Profile</div>
+                <div className="text-[10px] text-[#D3DAF8] truncate">Cinema Lobby</div>
+              </div>
+            </button>
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => {
+                setOpen(false);
+                onNavigate('/cinema-room');
+              }}
+              className="flex items-center gap-2.5 px-3 py-2.5 rounded-2xl bg-gradient-to-br from-white/16 via-[#6CD3F7]/14 to-white/6 hover:from-white/24 hover:via-[#6CD3F7]/22 border border-white/26 shadow-[inset_0_1px_1px_rgba(255,255,255,0.55)] backdrop-blur-xl text-left text-xs text-[#F4F6FF] transition-all"
+            >
+              <span className="liquid-icon-badge liquid-accent-cyan w-8 h-8 rounded-[11px] text-[#B5EEFF]">
+                <LayoutGrid className="w-4 h-4" aria-hidden="true" />
+              </span>
+              <div className="min-w-0">
+                <div className="font-medium truncate">4-Site Wall</div>
+                <div className="text-[10px] text-[#CFD6F6] truncate">Parallel View</div>
+              </div>
+            </button>
+          </div>
+
+          <div className="pt-0.5 flex flex-col gap-2">
+            {/* 1. Veronica Sells — Nocturnal Glass Commerce (#110F2F, #C6C0FF, #FFB4A2, Afacad Flux) */}
+            <button
+              type="button"
+              role="menuitem"
+              data-theme="veronica"
+              onClick={() => {
+                setOpen(false);
+                onNavigate('/veronica-sells');
+              }}
+              className="group w-full text-left rounded-2xl px-4 py-3 bg-gradient-to-r from-[#110F2F] via-[#1E1C3C] to-[#2B2466] border border-[#C6C0FF]/45 hover:border-[#C6C0FF] shadow-[0_6px_20px_rgba(17,15,47,0.45)] transition-all flex items-center justify-between gap-3"
+            >
+              <div className="min-w-0 flex flex-col gap-0.5">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FFB4A2]">
+                  01 · E-Commerce Storefront
+                </span>
+                <span className="t-headline text-lg font-bold leading-tight text-[#C6C0FF] truncate">
+                  Veronica Sells
+                </span>
+                <span className="text-[11px] text-[#E3DFFF]/75 truncate">
+                  Storefront · Product Detail · Checkout
+                </span>
+              </div>
+              <span className="w-8 h-8 rounded-full bg-[#C6C0FF] text-[#2600A1] flex items-center justify-center shrink-0 group-hover:translate-x-0.5 transition-transform">
+                <ArrowForwardIcon className="w-4 h-4" />
+              </span>
+            </button>
+
+            {/* 2. FunnelMint — Emerald Obsidian SaaS (#0D1513, #49FCDE, Wix Madefor Display) */}
+            <button
+              type="button"
+              role="menuitem"
+              data-theme="funnelmint"
+              onClick={() => {
+                setOpen(false);
+                onNavigate('/funnelmint');
+              }}
+              className="group w-full text-left rounded-xl px-4 py-3 bg-gradient-to-r from-[#0D1513] via-[#102621] to-[#114239] border border-[#49FCDE]/45 hover:border-[#49FCDE] shadow-[0_6px_20px_rgba(13,21,19,0.5)] transition-all flex items-center justify-between gap-3"
+            >
+              <div className="min-w-0 flex flex-col gap-0.5">
+                <span className="t-mono text-[10px] uppercase tracking-[0.12em] text-[#49FCDE]/85">
+                  02 · SaaS Intelligence
+                </span>
+                <span className="t-headline text-lg font-semibold leading-tight text-[#DCE4E1] group-hover:text-[#49FCDE] transition-colors truncate">
+                  FunnelMint
+                </span>
+                <span className="text-[11px] text-[#A8BBB5] truncate">
+                  Edge Telemetry · Use Cases · Pricing
+                </span>
+              </div>
+              <span className="w-8 h-8 rounded-lg bg-[#49FCDE] text-[#00382F] flex items-center justify-center shrink-0 group-hover:translate-x-0.5 transition-transform">
+                <ArrowForwardIcon className="w-4 h-4" />
+              </span>
+            </button>
+
+            {/* 3. Sizzle Hut — Editorial Hearth Cream & Terracotta (#FFF8F5, #5C1809, #D7755F, Cormorant Garamond) */}
+            <button
+              type="button"
+              role="menuitem"
+              data-theme="sizzle"
+              onClick={() => {
+                setOpen(false);
+                onNavigate('/sizzle-hut');
+              }}
+              className="group w-full text-left rounded-xl px-4 py-3 bg-[#FFF8F5] hover:bg-[#FFF1EA] border border-[#DBC1BB] hover:border-[#5C1809] shadow-[0_6px_20px_rgba(42,27,18,0.28)] transition-all flex items-center justify-between gap-3"
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                <img
+                  src={SIZZLE_STATIC.logo}
+                  alt=""
+                  aria-hidden="true"
+                  className="w-9 h-9 rounded-full object-cover border border-[#DBC1BB] shrink-0"
+                />
+                <div className="min-w-0 flex flex-col">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#D7755F]">
+                    03 · Wood-Fired Kitchen
+                  </span>
+                  <span className="t-headline text-xl font-bold leading-tight text-[#5C1809] truncate">
+                    Sizzle Hut
+                  </span>
+                  <span className="text-[11px] text-[#55423E] truncate">
+                    Live Tour · Menu · Order · Reservations
+                  </span>
+                </div>
+              </div>
+              <span className="w-8 h-8 rounded-[10px] bg-[#5C1809] text-[#FFF8F5] flex items-center justify-center shrink-0 group-hover:translate-x-0.5 transition-transform">
+                <ArrowForwardIcon className="w-4 h-4" />
+              </span>
+            </button>
+
+            {/* 4. Atelier Estates — Architectural Alabaster, Charcoal & Brass (#F9F8F6, #161616, #B59A6D, Instrument Serif) */}
+            <button
+              type="button"
+              role="menuitem"
+              data-theme="atelier"
+              onClick={() => {
+                setOpen(false);
+                onNavigate('/atelier-estates');
+              }}
+              className="group w-full text-left rounded-[4px] px-4 py-3 bg-[#F9F8F6] hover:bg-[#EAE5DC] border border-[#DCD6CC] hover:border-[#B59A6D] shadow-[0_6px_20px_rgba(0,0,0,0.28)] transition-all flex items-center justify-between gap-3"
+            >
+              <div className="min-w-0 flex flex-col gap-0.5">
+                <span className="t-mono text-[10px] uppercase tracking-[0.16em] text-[#715B34]">
+                  04 · Luxury Real Estate
+                </span>
+                <span className="t-headline text-[21px] font-normal leading-tight text-[#161616] truncate">
+                  Atelier Estates
+                </span>
+                <span className="text-[11px] text-[#494740] truncate">
+                  Home · Split-Map · Compare · 3D Tour
+                </span>
+              </div>
+              <span className="w-8 h-8 rounded-[3px] bg-[#161616] text-[#B59A6D] border border-[#B59A6D]/50 flex items-center justify-center shrink-0 group-hover:translate-x-0.5 transition-transform">
+                <ArrowForwardIcon className="w-4 h-4" />
+              </span>
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function CinemaLobbyPage({
+  onNavigate,
+  onStartLiveTour,
+  tourActive,
+  zoomOpen,
+}: CinemaLobbyPageProps) {
+  const [currentScene, setCurrentScene] = useState(0);
+  const [exitingScene, setExitingScene] = useState<number | null>(null);
+  const [imageCursors, setImageCursors] = useState<number[]>([0, 0, 0, 0]);
+  const visitedOnceRef = useRef<boolean[]>([true, false, false, false]);
+
+  const [isReelPlaying, setIsReelPlaying] = useState(true);
+  const [isTheatreHovered, setIsTheatreHovered] = useState(false);
+  const [pauseReason, setPauseReason] = useState<string>('Playing');
+  const [progressTick, setProgressTick] = useState(0);
+
+  const [profileTab, setProfileTab] = useState(0);
+  const [isProfileHovered, setIsProfileHovered] = useState(false);
+  const [profileResetKey, setProfileResetKey] = useState(0);
+
+  const effectiveReelRunning = isReelPlaying && !isTheatreHovered && !tourActive && !zoomOpen;
+
+  const selectScene = useCallback((nextIndex: number, userTriggered: boolean) => {
+    const normalized = ((nextIndex % 4) + 4) % 4;
+    setCurrentScene((prev) => {
+      if (prev !== normalized) {
+        setExitingScene(prev);
+      }
+      return normalized;
+    });
+
+    if (visitedOnceRef.current[normalized]) {
+      setImageCursors((prev) => {
+        const updated = [...prev];
+        const poolLen = SITE_SHOWCASES[normalized].images.length;
+        updated[normalized] = (updated[normalized] + 1) % poolLen;
+        return updated;
+      });
+    } else {
+      visitedOnceRef.current[normalized] = true;
+    }
+
+    setProgressTick((t) => t + 1);
+
+    if (userTriggered) {
+      setIsReelPlaying(false);
+      setPauseReason('Paused on selection');
+    }
+  }, []);
+
+  // Cinema Reel 2.8s (2800ms) auto-transition interval per design.md & HTML script
+  useEffect(() => {
+    if (!effectiveReelRunning) return;
+    const id = window.setInterval(() => {
+      setCurrentScene((prev) => {
+        const next = (prev + 1) % 4;
+        setExitingScene(prev);
+        if (visitedOnceRef.current[next]) {
+          setImageCursors((cursors) => {
+            const updated = [...cursors];
+            updated[next] = (updated[next] + 1) % SITE_SHOWCASES[next].images.length;
+            return updated;
+          });
+        } else {
+          visitedOnceRef.current[next] = true;
+        }
+        return next;
+      });
+      setProgressTick((t) => t + 1);
+    }, REEL_INTERVAL_MS);
+
+    return () => window.clearInterval(id);
+  }, [effectiveReelRunning]);
+
+  // Profile Menu 3.5s (3500ms) auto-cycle interval with hover pause & manual reset
+  useEffect(() => {
+    if (isProfileHovered || zoomOpen) return;
+    const id = window.setInterval(() => {
+      setProfileTab((prev) => (prev + 1) % 3);
+    }, PROFILE_CYCLE_MS);
+
+    return () => window.clearInterval(id);
+  }, [isProfileHovered, zoomOpen, profileResetKey]);
+
+  // Keyboard Left/Right scene navigation when Live Tour & Zoom Overview are closed
+  useEffect(() => {
+    if (tourActive || zoomOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target?.isContentEditable) {
+        return;
+      }
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        selectScene(currentScene + 1, true);
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        selectScene(currentScene - 1, true);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [tourActive, zoomOpen, currentScene, selectScene]);
+
+  const toggleReel = () => {
+    setIsReelPlaying((prev) => {
+      const next = !prev;
+      setPauseReason(next ? 'Playing' : 'Reel Paused');
+      if (next) setProgressTick((t) => t + 1);
+      return next;
+    });
+  };
+
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const activeSite = SITE_SHOWCASES[currentScene];
+  const activeFrameNum = String(imageCursors[currentScene] + 1).padStart(2, '0');
+  const activeFrameTotal = String(activeSite.images.length).padStart(2, '0');
+  const reelStatusText = tourActive
+    ? 'Paused for Live Tour'
+    : !isReelPlaying
+      ? pauseReason
+      : isTheatreHovered
+        ? 'Paused on hover'
+        : 'Playing · 2.8s';
+
+  return (
+    <div
+      data-theme="lobby"
+      className="min-h-screen w-full bg-[#0E1225] text-[#DEE1FB] pb-28 relative overflow-x-clip"
+    >
+      {/* Subtle sticky obsidian glass header */}
+      <header className="sticky top-0 z-40 w-full bg-[#0E1225]/78 backdrop-blur-xl border-b border-white/8">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+          <button
+            type="button"
+            onClick={() => scrollToSection('profile-hero')}
+            className="flex items-center gap-2.5 text-left min-w-0"
+          >
+            <span className="w-2 h-2 rounded-full bg-[#34D399] shrink-0" aria-hidden="true" />
+            <span className="t-headline text-lg sm:text-xl font-bold tracking-tight text-[#DEE1FB] truncate">
+              NNADOZIE IKENNA
+            </span>
+          </button>
+
+          <nav
+            aria-label="Lobby sections"
+            className="hidden md:flex items-center gap-6 text-sm text-[#C7C4D8]"
+          >
+            <button
+              type="button"
+              onClick={() => scrollToSection('profile-hero')}
+              className="hover:text-[#DEE1FB] transition-colors"
+            >
+              Profile
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection('profile-menu-section')}
+              className="hover:text-[#DEE1FB] transition-colors"
+            >
+              Skills &amp; Tools
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection('cinema-theatre-wrapper')}
+              className="hover:text-[#DEE1FB] transition-colors"
+            >
+              Website Reel
+            </button>
+          </nav>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <WorksMenuDropdown
+              variant="topbar"
+              align="right"
+              placement="below"
+              onSelectProfile={() => scrollToSection('profile-hero')}
+              onNavigate={(route) => onNavigate(route)}
+            />
+            <button
+              type="button"
+              onClick={() => onStartLiveTour('/')}
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs bg-[#6CD3F7]/15 text-[#6CD3F7] border border-[#6CD3F7]/40 hover:bg-[#6CD3F7]/25 transition-colors"
+            >
+              <PlayCircle className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Live Tour</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* =====================================================================
+          1. TOP — FULL-SCREEN CLEAN PORTRAIT HERO (Background Removed, Static)
+         ===================================================================== */}
+      <section
+        id="profile-hero"
+        aria-label="NNADOZIE IKENNA Profile"
+        className="relative w-full min-h-[calc(100svh-4rem)] flex flex-col justify-between overflow-hidden border-b border-white/8"
+      >
+        {/* Atmospheric nocturnal studio glow behind transparent cutout portrait */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(48% 58% at 50% 48%, rgba(99,112,224,0.24) 0%, rgba(108,211,247,0.11) 40%, rgba(14,18,37,0) 74%), linear-gradient(180deg, #0A0E24 0%, #111738 46%, #0E1225 100%)',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-0 inset-x-0 h-32 bg-gradient-to-t from-[#0E1225] via-[#0E1225]/65 to-transparent"
+        />
+
+        <div className="relative z-10 max-w-[1360px] w-full mx-auto px-4 sm:px-6 flex-1 grid grid-cols-1 lg:grid-cols-12 items-center gap-6 lg:gap-4 pt-6 sm:pt-8 pb-8 lg:py-0">
+          {/* Left editorial headline & availability */}
+          <div className="lg:col-span-4 flex flex-col gap-4 order-2 lg:order-1 text-center lg:text-left items-center lg:items-start">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#34D399]/12 border border-[#34D399]/35 text-[#34D399] text-xs">
+              <span className="w-2 h-2 rounded-full bg-[#34D399]" aria-hidden="true" />
+              <span>Available for new projects</span>
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <span className="t-mono text-[11px] uppercase tracking-[0.22em] text-[#E0C292]">
+                Cinema Lobby · Portfolio
+              </span>
+              <h1 className="t-display text-4xl sm:text-5xl xl:text-[56px] font-bold leading-[1.06] tracking-[-0.02em] text-[#DEE1FB]">
+                NNADOZIE
+                <br />
+                IKENNA
+              </h1>
+              <p className="text-base sm:text-lg text-[#6CD3F7]">
+                Web Developer &amp; UI/UX Engineer
+              </p>
+            </div>
+
+            <p className="text-sm sm:text-[15px] text-[#C7C4D8] leading-relaxed max-w-[36ch]">
+              I design and build fast, responsive websites and interactive digital experiences
+              crafted to turn everyday visitors into loyal customers.
+            </p>
+          </div>
+
+          {/* Center full-screen-height transparent portrait cutout (100% rock-steady static) */}
+          <div className="lg:col-span-4 order-1 lg:order-2 flex items-end justify-center self-stretch">
+            <div className="portrait-card-static relative flex items-end justify-center w-full h-[58svh] sm:h-[68svh] lg:h-[calc(100svh-5.25rem)] max-h-[900px]">
+              <MediaImage
+                src={PORTRAIT_IMAGE}
+                fallbackSrc={PORTRAIT_ORIGINAL}
+                alt="NNADOZIE IKENNA — Full-body studio portrait in black tailored suit"
+                fallbackTone="lobby"
+                loading="eager"
+                decoding="sync"
+                fetchPriority="high"
+                className="h-full w-auto max-w-full object-contain object-bottom drop-shadow-[0_24px_48px_rgba(0,0,0,0.62)] select-none"
+              />
+            </div>
+          </div>
+
+          {/* Right proof stats & primary actions */}
+          <div className="relative isolate lg:col-span-4 order-3 flex flex-col gap-5 items-center lg:items-end text-center lg:text-right">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-6 right-0 w-72 h-28 rounded-full blur-3xl opacity-70 -z-10"
+              style={{
+                background:
+                  'linear-gradient(90deg, rgba(124,138,255,0.45) 0%, rgba(108,211,247,0.36) 55%, rgba(224,194,146,0.28) 100%)',
+              }}
+            />
+            <div className="grid grid-cols-3 gap-2.5 w-full max-w-md lg:max-w-sm">
+              <div className="lovable-card liquid-accent-indigo rounded-2xl! px-3 py-3.5 text-center">
+                <div className="t-title tabular-nums tracking-tight text-xl sm:text-2xl text-[#DEDCFF]">
+                  04
+                </div>
+                <div className="text-[11px] text-[#CFD6F6] mt-0.5">Live Sites</div>
+              </div>
+              <div className="lovable-card liquid-accent-cyan rounded-2xl! px-3 py-3.5 text-center">
+                <div className="t-title tabular-nums tracking-tight text-xl sm:text-2xl text-[#82DDFB]">
+                  100%
+                </div>
+                <div className="text-[11px] text-[#CFD6F6] mt-0.5">Responsive</div>
+              </div>
+              <div className="lovable-card liquid-accent-gold rounded-2xl! px-3 py-3.5 text-center">
+                <div className="t-title tabular-nums tracking-tight text-xl sm:text-2xl text-[#F0D4A6]">
+                  12+
+                </div>
+                <div className="text-[11px] text-[#CFD6F6] mt-0.5">Live Views</div>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center lg:justify-end gap-3 w-full">
+              <button
+                type="button"
+                onClick={() => onStartLiveTour('/')}
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#C3C0FF] text-[#1D00A5] text-sm font-medium hover:opacity-92 transition-opacity shadow-[0_10px_30px_rgba(195,192,255,0.28)]"
+              >
+                <PlayCircle className="w-4 h-4" aria-hidden="true" />
+                <span>Start Live Tour</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('/cinema-room')}
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white/8 hover:bg-white/14 text-[#DEE1FB] border border-white/18 text-sm backdrop-blur-xl transition-colors"
+              >
+                <span>Open 4-Site Wall</span>
+                <ArrowForwardIcon className="w-4 h-4" />
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => scrollToSection('profile-menu-section')}
+              className="inline-flex items-center gap-2 text-xs text-[#C7C4D8] hover:text-[#6CD3F7] transition-colors mt-1"
+            >
+              <span>Explore Skills, Characteristics &amp; Tools</span>
+              <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          2. MIDDLE — SKILLS, PROFESSIONAL CHARACTERISTICS & TOOLS MENU (3.5s)
+         ===================================================================== */}
+      <main className="max-w-[1360px] mx-auto px-4 sm:px-6 flex flex-col gap-16 sm:gap-20 pt-14 sm:pt-20">
+        <section
+          id="profile-menu-section"
+          aria-labelledby="profile-menu-heading"
+          onMouseEnter={() => setIsProfileHovered(true)}
+          onMouseLeave={() => setIsProfileHovered(false)}
+          className="relative isolate scroll-mt-24 flex flex-col gap-6"
+        >
+          {/* Soft luminous orbs behind the grid so frosted glass visibly refracts color */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-20 bottom-0 -z-10 overflow-visible"
+          >
+            <div
+              className="absolute left-[8%] top-[18%] w-72 h-44 rounded-full blur-[72px] transition-colors duration-700"
+              style={{
+                backgroundColor:
+                  profileTab === 0
+                    ? 'rgba(116, 130, 255, 0.34)'
+                    : profileTab === 1
+                      ? 'rgba(224, 194, 146, 0.28)'
+                      : 'rgba(108, 211, 247, 0.32)',
+              }}
+            />
+            <div
+              className="absolute left-[44%] top-[34%] w-80 h-40 rounded-full blur-[78px]"
+              style={{ backgroundColor: 'rgba(82, 102, 232, 0.28)' }}
+            />
+            <div
+              className="absolute right-[8%] top-[12%] w-64 h-44 rounded-full blur-[72px] transition-colors duration-700"
+              style={{
+                backgroundColor:
+                  profileTab === 0
+                    ? 'rgba(108, 211, 247, 0.24)'
+                    : profileTab === 1
+                      ? 'rgba(126, 138, 252, 0.3)'
+                      : 'rgba(136, 144, 255, 0.32)',
+              }}
+            />
+          </div>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="flex flex-col gap-1.5">
+              <span className="t-mono text-xs uppercase tracking-[0.2em] text-[#6CD3F7]">
+                Profile Capabilities · Auto-Cycles Every 3.5s
+              </span>
+              <h2
+                id="profile-menu-heading"
+                className="t-headline text-3xl sm:text-4xl font-semibold text-[#DEE1FB]"
+              >
+                Skills, Characteristics &amp; Tools
+              </h2>
+            </div>
+
+            <div className="flex items-center gap-3 self-start md:self-auto">
+              <span className="text-xs text-[#A9A8C0]">
+                {isProfileHovered ? 'Paused on hover' : 'Hover to pause'}
+              </span>
+              <span
+                className={`t-title tabular-nums text-sm px-3 py-1 rounded-full bg-white/10 border border-white/25 shadow-[inset_0_1px_1px_rgba(255,255,255,0.55)] backdrop-blur-xl ${PROFILE_TABS[profileTab].counterTint}`}
+              >
+                0{profileTab + 1} / 03
+              </span>
+            </div>
+          </div>
+
+          {/* Interactive 3-Tab Pill Switcher */}
+          <div
+            role="tablist"
+            aria-label="Profile capabilities menu"
+            className={`lovable-card rounded-full! p-1.5 inline-flex flex-wrap items-center gap-1.5 self-start max-w-full ${
+              profileTab === 0
+                ? 'liquid-accent-indigo'
+                : profileTab === 1
+                  ? 'liquid-accent-gold'
+                  : 'liquid-accent-cyan'
+            }`}
+          >
+            {PROFILE_TABS.map((tab) => {
+              const selected = profileTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => {
+                    setProfileTab(tab.id);
+                    setProfileResetKey((k) => k + 1);
+                  }}
+                  className={`px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-normal ${
+                    selected ? tab.activeClass : PROFILE_TAB_INACTIVE
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Animated Staggered Upward Entrance Panels */}
+          <div className="min-h-[210px]">
+            {profileTab === 0 && (
+              <div
+                key="tab-skills"
+                role="tabpanel"
+                aria-label="Skills"
+                className="profile-panel-enter grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"
+              >
+                <article className="glide-card lovable-card liquid-accent-indigo p-6 flex flex-col gap-4">
+                  <div className="liquid-icon-badge w-12 h-12 rounded-[16px] text-[#ECEBFF]">
+                    <PenLine className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <div className="flex flex-col gap-1.5">
+                    <h3 className="text-lg text-[#F2F4FF]">Modern Website Design</h3>
+                    <p className="text-sm text-[#CFD6F6] leading-relaxed">
+                      Clean typography, expressive brand hierarchies, and tactile glass surfaces
+                      tailored to each business instead of one-size-fits-all templates.
+                    </p>
+                  </div>
+                </article>
+
+                <article className="glide-card lovable-card liquid-accent-indigo p-6 flex flex-col gap-4">
+                  <div className="liquid-icon-badge w-12 h-12 rounded-[16px] text-[#ECEBFF]">
+                    <Gauge className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <div className="flex flex-col gap-1.5">
+                    <h3 className="text-lg text-[#F2F4FF]">
+                      High-Performance Frontend Engineering
+                    </h3>
+                    <p className="text-sm text-[#CFD6F6] leading-relaxed">
+                      Lightweight, GPU-composited 60fps transitions, clean responsive layouts from
+                      390px mobile to wide desktop, and fast initial page paint.
+                    </p>
+                  </div>
+                </article>
+
+                <article className="glide-card lovable-card liquid-accent-indigo p-6 flex flex-col gap-4">
+                  <div className="liquid-icon-badge w-12 h-12 rounded-[16px] text-[#ECEBFF]">
+                    <TrendingUp className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <div className="flex flex-col gap-1.5">
+                    <h3 className="text-lg text-[#F2F4FF]">Turning Visitors into Customers</h3>
+                    <p className="text-sm text-[#CFD6F6] leading-relaxed">
+                      Focused user journeys with clear calls to action, frictionless checkout bags,
+                      table bookings, and transparent pricing flows.
+                    </p>
+                  </div>
+                </article>
+
+                <article className="glide-card lovable-card liquid-accent-indigo p-6 flex flex-col gap-4">
+                  <div className="liquid-icon-badge w-12 h-12 rounded-[16px] text-[#ECEBFF]">
+                    <Compass className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <div className="flex flex-col gap-1.5">
+                    <h3 className="text-lg text-[#F2F4FF]">Brand Positioning</h3>
+                    <p className="text-sm text-[#CFD6F6] leading-relaxed">
+                      Translating a company&apos;s distinct voice into cohesive color systems,
+                      interactive storytelling, and memorable product framing.
+                    </p>
+                  </div>
+                </article>
+              </div>
+            )}
+
+            {profileTab === 1 && (
+              <div
+                key="tab-characteristics"
+                role="tabpanel"
+                aria-label="Professional Characteristics"
+                className="profile-panel-enter grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5"
+              >
+                <article className="glide-card lovable-card liquid-accent-gold p-6 flex flex-col gap-4">
+                  <div className="liquid-icon-badge w-12 h-12 rounded-[16px] text-[#F9E6C4]">
+                    <Rocket className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <div className="flex flex-col gap-1.5">
+                    <h3 className="text-lg text-[#F2F4FF]">Rapid Iteration</h3>
+                    <p className="text-sm text-[#CFD6F6] leading-relaxed">
+                      Moving quickly from concept to clickable interactive prototypes so design
+                      decisions are refined against real screens early.
+                    </p>
+                  </div>
+                </article>
+
+                <article className="glide-card lovable-card liquid-accent-gold p-6 flex flex-col gap-4">
+                  <div className="liquid-icon-badge w-12 h-12 rounded-[16px] text-[#F9E6C4]">
+                    <Lightbulb className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <div className="flex flex-col gap-1.5">
+                    <h3 className="text-lg text-[#F2F4FF]">Systems Thinking</h3>
+                    <p className="text-sm text-[#CFD6F6] leading-relaxed">
+                      Designing isolated, reusable color, spacing, typography, and state systems so
+                      every feature stays predictable as projects grow.
+                    </p>
+                  </div>
+                </article>
+
+                <article className="glide-card lovable-card liquid-accent-gold p-6 flex flex-col gap-4">
+                  <div className="liquid-icon-badge w-12 h-12 rounded-[16px] text-[#F9E6C4]">
+                    <Handshake className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <div className="flex flex-col gap-1.5">
+                    <h3 className="text-lg text-[#F2F4FF]">Dependable Delivery</h3>
+                    <p className="text-sm text-[#CFD6F6] leading-relaxed">
+                      Clear communication, attention to edge cases and polish, and production-ready
+                      code delivered cleanly on schedule.
+                    </p>
+                  </div>
+                </article>
+              </div>
+            )}
+
+            {profileTab === 2 && (
+              <div
+                key="tab-tools"
+                role="tabpanel"
+                aria-label="Tools"
+                className="profile-panel-enter grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5"
+              >
+                <article className="glide-card lovable-card liquid-accent-cyan p-6 flex flex-col gap-4">
+                  <div className="liquid-icon-badge w-12 h-12 rounded-[16px] text-[#B8EFFF]">
+                    <Code2 className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <div className="flex flex-col gap-1.5">
+                    <h3 className="text-lg text-[#F2F4FF]">HTML, CSS &amp; JavaScript</h3>
+                    <p className="text-sm text-[#CFD6F6] leading-relaxed">
+                      Semantic markup, modern Tailwind CSS layout architecture, TypeScript, and
+                      accessible client-side interactivity.
+                    </p>
+                  </div>
+                </article>
+
+                <article className="glide-card lovable-card liquid-accent-cyan p-6 flex flex-col gap-4">
+                  <div className="liquid-icon-badge w-12 h-12 rounded-[16px] text-[#B8EFFF]">
+                    <Terminal className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <div className="flex flex-col gap-1.5">
+                    <h3 className="text-lg text-[#F2F4FF]">VS Code</h3>
+                    <p className="text-sm text-[#CFD6F6] leading-relaxed">
+                      Daily development workspace for structured component authoring, version
+                      control, bundling checks, and production hardening.
+                    </p>
+                  </div>
+                </article>
+
+                <article className="glide-card lovable-card liquid-accent-cyan p-6 flex flex-col gap-4">
+                  <div className="liquid-icon-badge w-12 h-12 rounded-[16px] text-[#B8EFFF]">
+                    <Sparkles className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <div className="flex flex-col gap-1.5">
+                    <h3 className="text-lg text-[#F2F4FF]">Google AI &amp; Stitch</h3>
+                    <p className="text-sm text-[#CFD6F6] leading-relaxed">
+                      Rapid UI exploration, multi-page design systems, and iterative layout studies
+                      translated faithfully into live web applications.
+                    </p>
+                  </div>
+                </article>
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* =====================================================================
+            3. BOTTOM — FEATURED 4-WEBSITE SCREENING THEATRE REEL
+               (Theatre Lights button removed & replaced by themed My Works menu)
+           ===================================================================== */}
+        <section
+          id="cinema-theatre-wrapper"
+          aria-labelledby="screening-theatre-heading"
+          className="relative isolate scroll-mt-24 flex flex-col gap-5"
+        >
+          {/* Ambilight per-site radial back-glow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-x-8 -inset-y-10 -z-10"
+          >
+            {SITE_SHOWCASES.map((site, idx) => (
+              <div
+                key={site.id}
+                className="ambilight-layer absolute inset-0 rounded-[40px]"
+                style={{
+                  background: site.ambilightGradient,
+                  opacity: currentScene === idx ? 1 : 0,
+                }}
+              />
+            ))}
+          </div>
+
+          {/* Screening Theatre Header Controls */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="flex flex-col gap-1">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="t-mono text-xs uppercase tracking-[0.18em] text-[#E0C292]">
+                  SCENE 0{currentScene + 1} / 04 · FRAME {activeFrameNum}/{activeFrameTotal}
+                </span>
+                <span className="t-mono text-[11px] px-2.5 py-0.5 rounded-full bg-white/8 border border-white/12 text-[#C7C4D8]">
+                  {reelStatusText}
+                </span>
+              </div>
+              <h2
+                id="screening-theatre-heading"
+                className="t-headline text-3xl sm:text-4xl font-semibold text-[#DEE1FB]"
+              >
+                Featured Website Reel
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={toggleReel}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/8 hover:bg-white/15 border border-white/16 text-xs sm:text-sm text-[#DEE1FB] backdrop-blur-xl transition-colors"
+              >
+                {isReelPlaying ? (
+                  <>
+                    <Pause className="w-3.5 h-3.5 text-[#6CD3F7]" aria-hidden="true" />
+                    <span>Pause Reel</span>
+                  </>
+                ) : (
+                  <>
+                    <Play className="w-3.5 h-3.5 text-[#34D399]" aria-hidden="true" />
+                    <span>Play Reel</span>
+                  </>
+                )}
+              </button>
+
+              {/* Replaces the removed Theatre Lights button */}
+              <WorksMenuDropdown
+                variant="theatre"
+                align="right"
+                placement="below"
+                onSelectProfile={() => scrollToSection('profile-hero')}
+                onNavigate={(route) => onNavigate(route)}
+              />
+
+              <button
+                type="button"
+                onClick={() => onNavigate('/cinema-room')}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#6CD3F7]/15 hover:bg-[#6CD3F7]/25 border border-[#6CD3F7]/40 text-xs sm:text-sm text-[#6CD3F7] transition-colors"
+              >
+                <Globe className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>4-Site Wall</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Main 16:9 Screening Theatre Stage */}
+          <div
+            id="cinema-theatre-frame"
+            onMouseEnter={() => setIsTheatreHovered(true)}
+            onMouseLeave={() => setIsTheatreHovered(false)}
+            className={`lovable-card liquid-stage ${FILMSTRIP_ACCENT_CLASSES[currentScene]} bg-[#0B1026]! bg-none! relative w-full aspect-[16/10] sm:aspect-video overflow-hidden border-[#B8C2FF]/38 shadow-[0_28px_80px_rgba(0,0,0,0.62)]`}
+          >
+            {SITE_SHOWCASES.map((site, idx) => {
+              const isActive = currentScene === idx;
+              const isExiting = exitingScene === idx && !isActive;
+              const frame = site.images[imageCursors[idx]] ?? site.images[0];
+              const tone =
+                idx === 0
+                  ? 'veronica'
+                  : idx === 1
+                    ? 'funnelmint'
+                    : idx === 2
+                      ? 'sizzle'
+                      : 'atelier';
+
+              return (
+                <div
+                  key={site.id}
+                  data-cinema-scene={idx}
+                  aria-hidden={!isActive}
+                  className={`cinema-scene ${
+                    isActive ? 'is-active' : isExiting ? 'is-exiting' : ''
+                  }`}
+                >
+                  <div className={`absolute inset-0 bg-gradient-to-br ${site.fallbackGradient}`}>
+                    <MediaImage
+                      src={frame.src}
+                      alt={frame.alt}
+                      fallbackTone={tone}
+                      fallbackLabel={`${site.name} — ${site.tagline}`}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+
+                  {/* Readability scrim over lower third */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-[#090D1F]/94 via-[#090D1F]/42 to-[#090D1F]/18"
+                  />
+
+                  <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8 lg:p-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div className="flex flex-col gap-1.5 max-w-2xl">
+                      <span className="t-mono text-[11px] uppercase tracking-[0.16em] text-[#DEE1FB]/85">
+                        {site.categoryLabel}
+                      </span>
+                      <h3 className="t-headline text-2xl sm:text-4xl lg:text-[42px] font-bold leading-tight text-white">
+                        {site.name}
+                      </h3>
+                      <p className="text-xs sm:text-sm lg:text-base text-[#DEE1FB]/88 leading-relaxed">
+                        {site.lobbyDescription}
+                      </p>
+                      <span className="t-mono text-[11px] text-[#6CD3F7] pt-0.5">
+                        {site.pagesLabel}
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      tabIndex={isActive ? 0 : -1}
+                      onClick={() => onNavigate(site.route)}
+                      className={`self-start md:self-end shrink-0 inline-flex items-center gap-2 px-5 sm:px-6 py-3 rounded-full text-sm font-medium shadow-xl transition-opacity ${SCENE_CTA_CLASSES[idx]}`}
+                    >
+                      <span>Enter Full Experience</span>
+                      <ArrowForwardIcon className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+
+            {/* Subtle Left / Right manual step controls */}
+            <button
+              type="button"
+              onClick={() => selectScene(currentScene - 1, true)}
+              aria-label="Previous website in reel"
+              className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#090D1F]/72 hover:bg-[#090D1F]/92 border border-white/20 backdrop-blur-md text-[#DEE1FB] flex items-center justify-center transition-colors"
+            >
+              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => selectScene(currentScene + 1, true)}
+              aria-label="Next website in reel"
+              className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#090D1F]/72 hover:bg-[#090D1F]/92 border border-white/20 backdrop-blur-md text-[#DEE1FB] flex items-center justify-center transition-colors"
+            >
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+
+            {/* Bottom 2.8s Linear Reel Progress Strip */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 bottom-0 z-20 h-[3px] bg-white/12"
+            >
+              {effectiveReelRunning && (
+                <div
+                  key={`${currentScene}-${progressTick}`}
+                  className={`reel-progress-bar is-running-2800 h-full w-full ${activeSite.progressBgClass}`}
+                />
+              )}
+            </div>
+          </div>
+
+          {/* 4-Item Filmstrip Chapter Scrubber */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {SITE_SHOWCASES.map((site, idx) => {
+              const isActive = currentScene === idx;
+              const tone =
+                idx === 0
+                  ? 'veronica'
+                  : idx === 1
+                    ? 'funnelmint'
+                    : idx === 2
+                      ? 'sizzle'
+                      : 'atelier';
+              return (
+                <button
+                  key={site.id}
+                  type="button"
+                  onClick={() => selectScene(idx, true)}
+                  aria-current={isActive ? 'true' : undefined}
+                  className={`lovable-card ${FILMSTRIP_ACCENT_CLASSES[idx]} rounded-2xl! p-2.5 text-left flex items-center gap-3 transition-all ${
+                    isActive
+                      ? 'ring-1 ring-[#D8DAFF]/85 border-[#E8EAFF]/70! shadow-[0_14px_34px_rgba(120,132,238,0.28)] opacity-100'
+                      : 'opacity-82 hover:opacity-100'
+                  }`}
+                >
+                  <div className="relative w-20 aspect-video rounded-xl overflow-hidden shrink-0 bg-[#18204F] ring-1 ring-white/30 shadow-[0_8px_18px_-4px_rgba(3,6,22,0.6)]">
+                    <MediaImage
+                      src={site.filmstripImage}
+                      alt={site.filmstripAlt}
+                      fallbackTone={tone}
+                      fallbackLabel={site.code}
+                      className="w-full h-full object-cover"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 rounded-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.55)] bg-gradient-to-br from-white/18 via-transparent to-transparent"
+                    />
+                  </div>
+                  <div className="min-w-0 flex flex-col">
+                    <span
+                      className={`t-mono text-[10px] font-medium tracking-[0.14em] uppercase ${
+                        isActive ? FILMSTRIP_BADGE_ACTIVE[idx] : 'text-[#BCC5EE]'
+                      }`}
+                    >
+                      {site.roomBadge}
+                    </span>
+                    <span className="text-sm font-medium text-[#F2F4FF] truncate">{site.name}</span>
+                    <span className="text-[11px] text-[#C5CEF2] truncate">
+                      {site.images.length} frames
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      </main>
+    </div>
+  );
+}
