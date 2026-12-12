@@ -546,116 +546,122 @@ export function CinemaLobbyPage({
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(48% 58% at 50% 48%, rgba(99,112,224,0.24) 0%, rgba(108,211,247,0.11) 40%, rgba(14,18,37,0) 74%), linear-gradient(180deg, #0A0E24 0%, #111738 46%, #0E1225 100%)',
+              'radial-gradient(48% 58% at 50% 64%, rgba(99,112,224,0.26) 0%, rgba(108,211,247,0.12) 40%, rgba(14,18,37,0) 74%), linear-gradient(180deg, #0A0E24 0%, #111738 48%, #0E1225 100%)',
           }}
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 inset-x-0 h-32 bg-gradient-to-t from-[#0E1225] via-[#0E1225]/65 to-transparent"
+          className="pointer-events-none absolute bottom-0 inset-x-0 h-28 bg-gradient-to-t from-[#0E1225] via-[#0E1225]/65 to-transparent"
         />
 
-        <div className="relative z-10 max-w-[1360px] w-full mx-auto px-4 sm:px-6 flex-1 grid grid-cols-1 lg:grid-cols-12 items-center gap-6 lg:gap-4 pt-6 sm:pt-8 pb-8 lg:py-0">
-          {/* Left editorial headline & availability */}
-          <div className="lg:col-span-4 flex flex-col gap-4 order-2 lg:order-1 text-center lg:text-left items-center lg:items-start">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#34D399]/12 border border-[#34D399]/35 text-[#34D399] text-xs">
-              <span className="w-2 h-2 rounded-full bg-[#34D399]" aria-hidden="true" />
-              <span>Available for new projects</span>
-            </div>
-
-            <div className="flex flex-col gap-2">
+        <div className="relative z-10 max-w-[1360px] w-full mx-auto px-4 sm:px-6 flex-1 flex flex-col justify-between pt-7 sm:pt-9 pb-8 lg:pb-0">
+          {/* Top centered name, occupation & description directly above the portrait */}
+          <div className="flex flex-col items-center text-center gap-3 max-w-3xl mx-auto">
+            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#34D399]/12 border border-[#34D399]/35 text-[#34D399] text-xs">
+                <span className="w-2 h-2 rounded-full bg-[#34D399]" aria-hidden="true" />
+                <span>Available for new projects</span>
+              </div>
               <span className="t-mono text-[11px] uppercase tracking-[0.22em] text-[#E0C292]">
                 Cinema Lobby · Portfolio
               </span>
-              <h1 className="t-display text-4xl sm:text-5xl xl:text-[56px] font-bold leading-[1.06] tracking-[-0.02em] text-[#DEE1FB]">
-                NNADOZIE
-                <br />
-                IKENNA
+            </div>
+
+            <div className="flex flex-col items-center gap-1.5">
+              <h1 className="t-display text-4xl sm:text-5xl lg:text-6xl xl:text-[68px] font-bold leading-[1.04] tracking-[-0.02em] text-[#DEE1FB]">
+                NNADOZIE IKENNA
               </h1>
-              <p className="text-base sm:text-lg text-[#6CD3F7]">
+              <p className="text-base sm:text-lg lg:text-xl text-[#6CD3F7]">
                 Web Developer &amp; UI/UX Engineer
               </p>
             </div>
 
-            <p className="text-sm sm:text-[15px] text-[#C7C4D8] leading-relaxed max-w-[36ch]">
+            <p className="text-sm sm:text-[15px] text-[#C7C4D8] leading-relaxed max-w-[52ch]">
               I design and build fast, responsive websites and interactive digital experiences
               crafted to turn everyday visitors into loyal customers.
             </p>
           </div>
 
-          {/* Center full-screen-height transparent portrait cutout (100% rock-steady static) */}
-          <div className="lg:col-span-4 order-1 lg:order-2 flex items-end justify-center self-stretch">
-            <div className="portrait-card-static relative flex items-end justify-center w-full h-[58svh] sm:h-[68svh] lg:h-[calc(100svh-5.25rem)] max-h-[900px]">
-              <MediaImage
-                src={PORTRAIT_IMAGE}
-                fallbackSrc={PORTRAIT_ORIGINAL}
-                alt="NNADOZIE IKENNA — Full-body studio portrait in black tailored suit"
-                fallbackTone="lobby"
-                loading="eager"
-                decoding="sync"
-                fetchPriority="high"
-                className="h-full w-auto max-w-full object-contain object-bottom drop-shadow-[0_24px_48px_rgba(0,0,0,0.62)] select-none"
+          {/* Static transparent portrait directly underneath, flanked cleanly at base on desktop */}
+          <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 items-end gap-6 lg:gap-4 mt-5 sm:mt-6">
+            {/* Left glassy proof stats */}
+            <div className="relative isolate lg:col-span-4 order-2 lg:order-1 flex flex-col items-center lg:items-start lg:pb-10">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-5 left-1/2 -translate-x-1/2 lg:left-0 lg:translate-x-0 w-72 h-28 rounded-full blur-3xl opacity-70 -z-10"
+                style={{
+                  background:
+                    'linear-gradient(90deg, rgba(124,138,255,0.45) 0%, rgba(108,211,247,0.36) 55%, rgba(224,194,146,0.28) 100%)',
+                }}
               />
-            </div>
-          </div>
-
-          {/* Right proof stats & primary actions */}
-          <div className="relative isolate lg:col-span-4 order-3 flex flex-col gap-5 items-center lg:items-end text-center lg:text-right">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-6 right-0 w-72 h-28 rounded-full blur-3xl opacity-70 -z-10"
-              style={{
-                background:
-                  'linear-gradient(90deg, rgba(124,138,255,0.45) 0%, rgba(108,211,247,0.36) 55%, rgba(224,194,146,0.28) 100%)',
-              }}
-            />
-            <div className="grid grid-cols-3 gap-2.5 w-full max-w-md lg:max-w-sm">
-              <div className="lovable-card liquid-accent-indigo rounded-2xl! px-3 py-3.5 text-center">
-                <div className="t-title tabular-nums tracking-tight text-xl sm:text-2xl text-[#DEDCFF]">
-                  04
+              <div className="grid grid-cols-3 gap-2.5 w-full max-w-md lg:max-w-sm">
+                <div className="lovable-card liquid-accent-indigo rounded-2xl! px-3 py-3.5 text-center">
+                  <div className="t-title tabular-nums tracking-tight text-xl sm:text-2xl text-[#DEDCFF]">
+                    04
+                  </div>
+                  <div className="text-[11px] text-[#CFD6F6] mt-0.5">Live Sites</div>
                 </div>
-                <div className="text-[11px] text-[#CFD6F6] mt-0.5">Live Sites</div>
-              </div>
-              <div className="lovable-card liquid-accent-cyan rounded-2xl! px-3 py-3.5 text-center">
-                <div className="t-title tabular-nums tracking-tight text-xl sm:text-2xl text-[#82DDFB]">
-                  100%
+                <div className="lovable-card liquid-accent-cyan rounded-2xl! px-3 py-3.5 text-center">
+                  <div className="t-title tabular-nums tracking-tight text-xl sm:text-2xl text-[#82DDFB]">
+                    100%
+                  </div>
+                  <div className="text-[11px] text-[#CFD6F6] mt-0.5">Responsive</div>
                 </div>
-                <div className="text-[11px] text-[#CFD6F6] mt-0.5">Responsive</div>
-              </div>
-              <div className="lovable-card liquid-accent-gold rounded-2xl! px-3 py-3.5 text-center">
-                <div className="t-title tabular-nums tracking-tight text-xl sm:text-2xl text-[#F0D4A6]">
-                  12+
+                <div className="lovable-card liquid-accent-gold rounded-2xl! px-3 py-3.5 text-center">
+                  <div className="t-title tabular-nums tracking-tight text-xl sm:text-2xl text-[#F0D4A6]">
+                    12+
+                  </div>
+                  <div className="text-[11px] text-[#CFD6F6] mt-0.5">Live Views</div>
                 </div>
-                <div className="text-[11px] text-[#CFD6F6] mt-0.5">Live Views</div>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center lg:justify-end gap-3 w-full">
+            {/* Center full-height transparent portrait cutout (100% rock-steady static) */}
+            <div className="lg:col-span-4 order-1 lg:order-2 flex items-end justify-center self-stretch">
+              <div className="portrait-card-static relative flex items-end justify-center w-full h-[52svh] sm:h-[60svh] lg:h-[calc(100svh-18.5rem)] min-h-[340px] max-h-[720px]">
+                <MediaImage
+                  src={PORTRAIT_IMAGE}
+                  fallbackSrc={PORTRAIT_ORIGINAL}
+                  alt="NNADOZIE IKENNA — Full-body studio portrait in black tailored suit"
+                  fallbackTone="lobby"
+                  loading="eager"
+                  decoding="sync"
+                  fetchPriority="high"
+                  className="h-full w-auto max-w-full object-contain object-bottom drop-shadow-[0_24px_48px_rgba(0,0,0,0.62)] select-none"
+                />
+              </div>
+            </div>
+
+            {/* Right primary actions */}
+            <div className="lg:col-span-4 order-3 flex flex-col gap-3.5 items-center lg:items-end text-center lg:text-right lg:pb-10">
+              <div className="flex flex-wrap items-center justify-center lg:justify-end gap-3 w-full">
+                <button
+                  type="button"
+                  onClick={() => onStartLiveTour('/')}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#C3C0FF] text-[#1D00A5] text-sm font-medium hover:opacity-92 transition-opacity shadow-[0_10px_30px_rgba(195,192,255,0.28)]"
+                >
+                  <PlayCircle className="w-4 h-4" aria-hidden="true" />
+                  <span>Start Live Tour</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/cinema-room')}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white/8 hover:bg-white/14 text-[#DEE1FB] border border-white/18 text-sm backdrop-blur-xl transition-colors"
+                >
+                  <span>Open 4-Site Wall</span>
+                  <ArrowForwardIcon className="w-4 h-4" />
+                </button>
+              </div>
+
               <button
                 type="button"
-                onClick={() => onStartLiveTour('/')}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#C3C0FF] text-[#1D00A5] text-sm font-medium hover:opacity-92 transition-opacity shadow-[0_10px_30px_rgba(195,192,255,0.28)]"
+                onClick={() => scrollToSection('profile-menu-section')}
+                className="inline-flex items-center gap-2 text-xs text-[#C7C4D8] hover:text-[#6CD3F7] transition-colors"
               >
-                <PlayCircle className="w-4 h-4" aria-hidden="true" />
-                <span>Start Live Tour</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('/cinema-room')}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white/8 hover:bg-white/14 text-[#DEE1FB] border border-white/18 text-sm backdrop-blur-xl transition-colors"
-              >
-                <span>Open 4-Site Wall</span>
-                <ArrowForwardIcon className="w-4 h-4" />
+                <span>Explore Skills, Characteristics &amp; Tools</span>
+                <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             </div>
-
-            <button
-              type="button"
-              onClick={() => scrollToSection('profile-menu-section')}
-              className="inline-flex items-center gap-2 text-xs text-[#C7C4D8] hover:text-[#6CD3F7] transition-colors mt-1"
-            >
-              <span>Explore Skills, Characteristics &amp; Tools</span>
-              <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
-            </button>
           </div>
         </div>
       </section>
