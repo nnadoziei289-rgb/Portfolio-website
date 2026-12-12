@@ -466,7 +466,8 @@ export function ZoomOverviewModal({
               id="zoom-overview-title"
               className="portfolio-chrome-headline text-2xl sm:text-3xl font-semibold text-white"
             >
-              NNADOZIE IKENNA — Portfolio &amp; Websites
+              NNADOZIE IKENNA — Portfolio <span className="portfolio-chrome font-normal">&amp;</span>{' '}
+              Websites
             </h2>
           </div>
 

@@ -706,7 +706,7 @@ export function CinemaLobbyPage({
                 id="profile-menu-heading"
                 className="t-headline text-3xl sm:text-4xl font-semibold text-[#DEE1FB]"
               >
-                Skills, Characteristics &amp; Tools
+                Skills, Characteristics <span className="t-body font-normal">&amp;</span> Tools
               </h2>
             </div>
 
