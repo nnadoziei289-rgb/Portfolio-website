@@ -52,11 +52,11 @@ export interface SizzleSeatingArea {
 
 export const SIZZLE_STATIC = {
   "logo": "/assets/uploads/sizzle_hut_brand_logo.png",
-  "hero": "/assets/uploads/sizzle_hut_hero.jpg",
+  "hero": "/src/assets/images/sizzle_hero_counter_1797067965484.jpg",
   "crest": "https://lh3.googleusercontent.com/aida/ALJJyrDkYmZ-x7zMR8YhATSy_Fh7Ay4MtnyMAjj26K8dhrfEBWXLmzMKXucQXv2xaHEmWP6UtdfN9gTjIV8taOOAt84Wk8-Jv161vGuNA9sf-74rMEqfxeYs5sA41N0q6HqJndc4VxnvRze0zeICrm7-USacm5Zacjpyp7YYxsJNo-DadjYDCjK03nI3Ui57WO2t-EIET32BNU4CC-tf9uGlup0Q8760rrkhVUu5ax6LXB4mbKdHv1OFoBMB0Q",
   "plateBase": "https://lh3.googleusercontent.com/aida/ALJJyrAEd5wSCt_TNg_oSRzDJLUeL41Cl-IHX-b3li7hB7lGjKTzXho8k8uvVJ2WB3_jBBKwFST2Mlz5gJ2CaHJW47V6irOHYUm38HM82ycQIkMlRoAtgyCrpQAnfJllv8z0ko-1XeqIcGCflM2aSPGR5sUSi_wE8BMVy5vpe94W7TPJ9HxS5LSrVm_VdsrNGd7C4Pkxs7eFQJEH7ZcmnLGUaD8M97PQMxOXFkDdmJpBmyred9CiHHRjKEugzp3PFA",
   "guestEnjoying": "https://lh3.googleusercontent.com/aida/ALJJyrAxjdBLywusS5XdvY3a9o_yqevV9K4G7CjUJCVfwRpnZOQlBv7i_AIk7P2rYH93U46DQEqtiNsWZMSt5xLFmU1-YzAmexJRnrFFdY_DKHWmMN4wY5nIQIuVlV4Lq67OKr_T3rLmAmR2nIfYQkjlhtQt6GC0lqSjM1VgQSXzV4sHKS6PWCJoRwjQNFLQIGWamEvVyRneQ78x_Wx63zV9xbuhfld46JOW3kZj4Z6eji22xesH8jig7xVslcwaVmU",
-  "diningRoom": "https://lh3.googleusercontent.com/aida/ALJJyrBNSibk9Re9JM6NHdDWr26BtZ8NBGaaYI5NA9zsDu6HcKi7Fc0kYgaDUd8NY7DxdDROPEeUO0JYA0VqZ1v8LDcihtTgU20QlxsDfuzJIG1w1KDmSlT4O2qgRT-hnIBX0BLcw2hYPifVeMxQr0N-nKO8xS0tqw1fXYcqpZ_6RWA_-xcgNAFm8yMFjugJjVdnVOuJ9sMtoRG27QU202tZrKSmms2Q1xzYHF9oQMLeAwJLEv35mqEyv4050PtUfp0"
+  "diningRoom": "/src/assets/images/sizzle_patio_upscaled_1797067747315.jpg"
 } as const;
 
 export const SIZZLE_PLATE_BASES = [
@@ -71,7 +71,7 @@ export const SIZZLE_GALLERY_DISHES: SizzleGalleryDish[] = [
     "title": "Spaghetti al Pomodoro",
     "desc": "Swirled in charred San Marzano sauce with sweet basil and aged Parmigiano.",
     "price": 22.0,
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrDPiggD0COQ-p9bjwCtG_VmXLJFVKYzR3MlxsWzHedgzHRksKhgGrjDG4t4QAdM_pjx5S-i3Fa0et9cYjDKRj1Il-x1C4Zp3X5p1a4YKGDw6B53M066vWgkl6p4VBpg4aDj9SFp-GCXsiVvWvekmq89KG_k8uYlqOAGQOpUMm8NqZeg7uPWnzDVZpdNXqkrM1v2F42IQJ5S6VQyPq1cYL2NC6VUPLJsveRfaYqeRwzcspooTV4jFD_O7RPLcERV",
+    "image": "/src/assets/images/sizzle_pomodoro_upscaled_1797067742512.jpg",
     "alt": "Handmade Spaghetti al Pomodoro"
   },
   {
@@ -79,7 +79,7 @@ export const SIZZLE_GALLERY_DISHES: SizzleGalleryDish[] = [
     "title": "Oak-Ember Ribeye",
     "desc": "14oz prime cut seared over white oak with rosemary jus and blistered tomatoes.",
     "price": 48.0,
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrDUdxV4vkCuCCX6REwIfo3gmxLoqhcRJecubfHfGPZ-Ib8tRGUpiz8CM0SOlPnmRNVS5oB3KZU1XYRgE_wa-m2NQ7AJ4wLMRSArvWNi2Ec-PzVL_dEJl82161geL58sYFHqqZFSny-BQ7RNNpVHhaMdfcSsIuAOnLGsbJKO9cx2qp9h-oszPH5ysS10cymYKIf2NZuZ4pV5XJesfCH22BRE9deZUkNA9rs21Wq9xbSqH-U8V_zPfv8OwCs",
+    "image": "/src/assets/images/sizzle_ribeye_upscaled_1797067743074.jpg",
     "alt": "Oak-Ember Ribeye"
   },
   {
@@ -87,7 +87,7 @@ export const SIZZLE_GALLERY_DISHES: SizzleGalleryDish[] = [
     "title": "Chanterelle Flatbread",
     "desc": "48-hour sourdough blistered in our brick oven with wild chanterelles and thyme.",
     "price": 19.0,
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrAggq7vOu-9iafLXyheZVWQT5jb77z2xRrutKxbuXinXhZhtmt-LM_ZvqyJrPjHDW1A4ybGr4O51UWB4rb9uFOyvR-G6Djjx-1chHxPQ0hp4pjcgkKlO9HQHwu4COLOrXYSAP2rSEnAHLn3Q3npT2EOVuY3aEISOgE4zZIE95ogoSnbUpr1U0c3S2u2j5PU5-bKhMRSnCZNXxL2VMaJvTQ-BR7w2A70YwO2wj8mzhaobsNuKHzOm9Co8QQsri_VHzpB",
+    "image": "/src/assets/images/sizzle_hearth_upscaled_1797067744547.jpg",
     "alt": "Chanterelle Flatbread"
   },
   {
@@ -151,7 +151,7 @@ export const SIZZLE_CHEFS: SizzleChef[] = [
     "name": "Chef Elena Vance",
     "role": "Head of Pasta & Dough",
     "bio": "Shapes 48-hour fermented sourdough flatbreads and pasture-egg ribbons by hand on our marble pasta bench every morning.",
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrAU20KuwjRVLhJRS5Lb3xeaIgjaNSbetwhupO-1khYgWzboYZNM0GpJBvb6Cs99ZxCqDIxbU8hyZLMbJdnzF5vUKx4NXPRLbAtDAu8bl1W258V3GvGo5tRUlaZb6em5rkfuAxJiH_WlHs4pnQHp54he7qI8Ush8irnecKDUxSGHfaRICh0xUQfxCLFYst-b_ofRJs6oNkmmYEgWPtGEs-BvhzpMoPn2ThFZ9LZD_Pqq9w_awkfXxSYp-pDM"
+    "image": "/src/assets/images/sizzle_chef_upscaled_1797067746124.jpg"
   },
   {
     "name": "Chef Mateo Ortiz",
@@ -185,7 +185,7 @@ export const SIZZLE_KITCHEN_TOUR: SizzleKitchenStation[] = [
     "chip": "01 \u00b7 Hearth",
     "title": "White-Oak Embers",
     "desc": "Seasoned Oregon oak burns down into glowing coals that give every roast and flatbread its signature smoky aroma.",
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrAlQtDKDD_1gHrlrVCxsO3Wv6IIE-ajLNAsVMYolzekh9KlnvvdcMUJPiONVyayrdPKj4M1BH609o4ldaYn-hOlOMNTjxvMmKNneZXaH65okfw5FKZWcsLJ7jYz0fN8K_hLn61uUYm2lNcynGNlle7f1XxB2I-EtpvA-7c-32G9FDsiDVBtCasNe7N-xOYak021X1dgRj9tJrLgbTlWfF1TVaKCe7KejydAE8fKIniOJg5ywM6xZnVWko4bFDA"
+    "image": "/src/assets/images/sizzle_hearth_upscaled_1797067744547.jpg"
   },
   {
     "alt": "Handmade pasta bench",
@@ -234,7 +234,7 @@ export const SIZZLE_KITCHEN_TOUR: SizzleKitchenStation[] = [
     "chip": "08 \u00b7 Counter",
     "title": "Chef\u2019s Oak Counter",
     "desc": "Eight front-row seats directly facing the open brick oven for a lively, aromatic dinner experience.",
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrA1jvg3lhEbIVNapGm6U5UrvGvVaBa5Hk4zcQ4PlpE1gvOqpSKW1rX74izfs8CCsIgDRttmzfEdiNeSEDrbv1iA98F4qzlmLguXVepia06da5OXnlEXNAmi4OALNbn1elH_4BeJLULWC9xMAbHKFZ3hA2DgFlK0LeW0uXxzAUBNACjFzyZ7lfG7aZQ6iwn0_Ov02zlMFZ-K1Q3WkAXMYmRZ7ck9TmOTeAW8MuVbuwyGN3paYAeGQvr7oJeRLB0"
+    "image": "/src/assets/images/sizzle_oak_counter_1797067967064.jpg"
   }
 ];
 
@@ -338,7 +338,7 @@ export const SIZZLE_MENU_ITEMS: SizzleMenuItem[] = [
     ],
     "price": 22.0,
     "desc": "Bronze-die spaghetti swirled in charred San Marzano sauce with sweet basil and Calabrian chili.",
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrDPiggD0COQ-p9bjwCtG_VmXLJFVKYzR3MlxsWzHedgzHRksKhgGrjDG4t4QAdM_pjx5S-i3Fa0et9cYjDKRj1Il-x1C4Zp3X5p1a4YKGDw6B53M066vWgkl6p4VBpg4aDj9SFp-GCXsiVvWvekmq89KG_k8uYlqOAGQOpUMm8NqZeg7uPWnzDVZpdNXqkrM1v2F42IQJ5S6VQyPq1cYL2NC6VUPLJsveRfaYqeRwzcspooTV4jFD_O7RPLcERV"
+    "image": "/src/assets/images/sizzle_pomodoro_upscaled_1797067742512.jpg"
   },
   {
     "id": "oak-ember-ribeye",
@@ -349,7 +349,7 @@ export const SIZZLE_MENU_ITEMS: SizzleMenuItem[] = [
     ],
     "price": 48.0,
     "desc": "14oz dry-aged Oregon ribeye seared over live white oak with roasted marrow butter and sea salt.",
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrDUdxV4vkCuCCX6REwIfo3gmxLoqhcRJecubfHfGPZ-Ib8tRGUpiz8CM0SOlPnmRNVS5oB3KZU1XYRgE_wa-m2NQ7AJ4wLMRSArvWNi2Ec-PzVL_dEJl82161geL58sYFHqqZFSny-BQ7RNNpVHhaMdfcSsIuAOnLGsbJKO9cx2qp9h-oszPH5ysS10cymYKIf2NZuZ4pV5XJesfCH22BRE9deZUkNA9rs21Wq9xbSqH-U8V_zPfv8OwCs"
+    "image": "/src/assets/images/sizzle_ribeye_upscaled_1797067743074.jpg"
   },
   {
     "id": "chanterelle-flatbread",
@@ -360,7 +360,7 @@ export const SIZZLE_MENU_ITEMS: SizzleMenuItem[] = [
     ],
     "price": 19.0,
     "desc": "48-hour sourdough crust topped with wild Oregon chanterelles, fontina, and charred thyme.",
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrAggq7vOu-9iafLXyheZVWQT5jb77z2xRrutKxbuXinXhZhtmt-LM_ZvqyJrPjHDW1A4ybGr4O51UWB4rb9uFOyvR-G6Djjx-1chHxPQ0hp4pjcgkKlO9HQHwu4COLOrXYSAP2rSEnAHLn3Q3npT2EOVuY3aEISOgE4zZIE95ogoSnbUpr1U0c3S2u2j5PU5-bKhMRSnCZNXxL2VMaJvTQ-BR7w2A70YwO2wj8mzhaobsNuKHzOm9Co8QQsri_VHzpB"
+    "image": "/src/assets/images/sizzle_hearth_upscaled_1797067744547.jpg"
   },
   {
     "id": "poached-pear-galette",
@@ -400,13 +400,13 @@ export const SIZZLE_SEATING_AREAS: SizzleSeatingArea[] = [
     "name": "Chef's Oak Counter",
     "capacity": "1\u20134 Guests",
     "desc": "Front-row live-fire seating watching handmade pasta meet heavy copper skillets.",
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrA1jvg3lhEbIVNapGm6U5UrvGvVaBa5Hk4zcQ4PlpE1gvOqpSKW1rX74izfs8CCsIgDRttmzfEdiNeSEDrbv1iA98F4qzlmLguXVepia06da5OXnlEXNAmi4OALNbn1elH_4BeJLULWC9xMAbHKFZ3hA2DgFlK0LeW0uXxzAUBNACjFzyZ7lfG7aZQ6iwn0_Ov02zlMFZ-K1Q3WkAXMYmRZ7ck9TmOTeAW8MuVbuwyGN3paYAeGQvr7oJeRLB0"
+    "image": "/src/assets/images/sizzle_oak_counter_1797067967064.jpg"
   },
   {
     "id": "garden-patio",
     "name": "Heated Garden Patio",
     "capacity": "2\u201312 Guests",
     "desc": "Covered cedar pergola strung with bistro lights, infrared heaters, and herb planters.",
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrCkE18aybvyLmpmqayPFwv-HPEeHSDbKXgjaxz7jBOrLe-i-uORbNDr_3lNBgh3jkx5tci8A03qhFPf9IR3fpEMCWvTTcwyJ9ScLS674kOXPhQNSrqHj8WFl9XaIwCeSFchkEysyC__1Tlk9wpCjmZdku-icmfWncrfIGXB6QN1qQRyXyKkKH8Fu6WUzNFJoIrpzyqGckErKMMKrHkccsDBVhMb1iSCXmSHn7Zsb4DGQw2Z3Ziqh9XXyw"
+    "image": "/src/assets/images/sizzle_patio_upscaled_1797067747315.jpg"
   }
 ];

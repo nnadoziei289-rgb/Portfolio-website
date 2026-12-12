@@ -355,30 +355,30 @@ export const SITE_SHOWCASES: SiteShowcase[] = [
     ambilightGradient:
       'radial-gradient(75% 65% at 50% 45%, rgba(215, 117, 95, 0.32), rgba(230, 153, 104, 0.16) 55%, transparent 80%)',
     fallbackGradient: 'from-[#2A1B12] via-[#5C1809] to-[#7A2E1D]',
-    heroImage: "/assets/uploads/sizzle_hut_hero.jpg",
+    heroImage: "/src/assets/images/sizzle_hero_counter_1797067965484.jpg",
     heroAlt: 'Sizzle Hut — Wood-Fired Neighborhood Kitchen',
-    filmstripImage: "https://lh3.googleusercontent.com/aida/ALJJyrBC-DNCCqn2a4RN1E7_pbp5rMsUlbtGVSul8eRLSJ1rNoX5KYahorjW4-eCaitNYBkt9OZQTIXx92zA2BrCDuXNuj2jUUYjd8Ayp9MPZLYV3UsbfiR8thtZ-1cnMAhlRshZ-_aApGBaF6rQXpjw9Oyh7oWISl1EJpMGeOfTJGxPpRvwBof0eYJvNgZHsNo8B74XFAJnvPxyLwJCDQtKP_Q8Cf-Nvo6sH8la8gjFkMEzSA3g",
+    filmstripImage: "/src/assets/images/sizzle_pomodoro_upscaled_1797067742512.jpg",
     filmstripAlt: 'Sizzle Hut — Signature Dish Preview',
     images: [
       {
-            "src": "/assets/uploads/sizzle_hut_hero.jpg",
-            "alt": "Sizzle Hut \u2014 Evening Courtyard"
+            "src": "/src/assets/images/sizzle_hero_counter_1797067965484.jpg",
+            "alt": "Sizzle Hut \u2014 Evening Courtyard & Brick Oven"
       },
       {
-            "src": "https://lh3.googleusercontent.com/aida/ALJJyrBC-DNCCqn2a4RN1E7_pbp5rMsUlbtGVSul8eRLSJ1rNoX5KYahorjW4-eCaitNYBkt9OZQTIXx92zA2BrCDuXNuj2jUUYjd8Ayp9MPZLYV3UsbfiR8thtZ-1cnMAhlRshZ-_aApGBaF6rQXpjw9Oyh7oWISl1EJpMGeOfTJGxPpRvwBof0eYJvNgZHsNo8B74XFAJnvPxyLwJCDQtKP_Q8Cf-Nvo6sH8la8gjFkMEzSA3g",
-            "alt": "Sizzle Hut \u2014 Hearth Dish"
+            "src": "/src/assets/images/sizzle_pomodoro_upscaled_1797067742512.jpg",
+            "alt": "Sizzle Hut \u2014 Spaghetti al Pomodoro"
       },
       {
-            "src": "https://lh3.googleusercontent.com/aida/ALJJyrB5eHnZ_eY3_-EO1D4n_f_I6_DKHH1wY87N_PlYmaUeYb5kSVxdgFpzx_FjVN4aw1UnujA3BY1CXvJDDfHUd70Xn36fajwOlcP5kqwaEmPInYHK1tPFI0hQwyC9_bOcmFD8ErgViA0pe0Oq9xAoR_Wt8s3_6y6ozN9ZTlyH8VPOW1TlIu4tmG0WGHMZYXuFtyZbm2D6AVISYXh4uKEPFRz3foazhxD6eY5p8KeNueZyuPnm",
-            "alt": "Sizzle Hut \u2014 Wood-Fired Entree"
+            "src": "/src/assets/images/sizzle_ribeye_upscaled_1797067743074.jpg",
+            "alt": "Sizzle Hut \u2014 Oak-Ember Ribeye"
       },
       {
-            "src": "https://lh3.googleusercontent.com/aida/ALJJyrBgp8Nn1hI_RtFPzSl_imBvjSdCZgEy285Ny-sEp5cVV2WJByL2XC02Cfc7bLn5AqRbhHGS7dEo6knQrm65316PcCo5kbZnPBdIk4d6BvDE0_Vc-a3RunFs9ZvGJE--1OcJPAO7AqW4mF06ncQkDL-tQ0Ib1AB7D8xXseG6q2FExuJZdv3gv_fblHFQYWzWZIBIPVq5D3wrgTh2BiIXQVlZhVKL8P76q0OsoNucVsJGDMux",
-            "alt": "Sizzle Hut \u2014 Seasonal Kitchen"
+            "src": "/src/assets/images/sizzle_hearth_upscaled_1797067744547.jpg",
+            "alt": "Sizzle Hut \u2014 Open Brick Hearth"
       },
       {
-            "src": "https://lh3.googleusercontent.com/aida/ALJJyrBerz1vppsLNwyMMstHd0qA2rAR4vSUC2bDild-ie_-uX_kznB1CKBVM7K1u01OYYo_7ZQFjluuvRaJr-1Y6r1gAuYSZwtCUcg5sOltEZur2DSHWA5PDUAbEl9b5byygu6U3EJF_b3E5-CQZk4G0wXC-59DbscPTygJTJdyhnmdUHbzxGrZ6FVbi3rSxYmwCSATJ0zqrWKw0JpW9PqPjjXtQ2S-QiwdDCyGWY40vjm8mBFK",
-            "alt": "Sizzle Hut \u2014 Dining Room"
+            "src": "/src/assets/images/sizzle_patio_upscaled_1797067747315.jpg",
+            "alt": "Sizzle Hut \u2014 Courtyard Terrace Dining"
       }
 ],
   },
