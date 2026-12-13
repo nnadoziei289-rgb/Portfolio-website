@@ -51,12 +51,12 @@ export interface SizzleSeatingArea {
 }
 
 export const SIZZLE_STATIC = {
-  "logo": "/assets/uploads/sizzle_hut_brand_logo.png",
-  "hero": "/src/assets/images/sizzle_hero_counter_1797067965484.jpg",
-  "crest": "https://lh3.googleusercontent.com/aida/ALJJyrDkYmZ-x7zMR8YhATSy_Fh7Ay4MtnyMAjj26K8dhrfEBWXLmzMKXucQXv2xaHEmWP6UtdfN9gTjIV8taOOAt84Wk8-Jv161vGuNA9sf-74rMEqfxeYs5sA41N0q6HqJndc4VxnvRze0zeICrm7-USacm5Zacjpyp7YYxsJNo-DadjYDCjK03nI3Ui57WO2t-EIET32BNU4CC-tf9uGlup0Q8760rrkhVUu5ax6LXB4mbKdHv1OFoBMB0Q",
-  "plateBase": "https://lh3.googleusercontent.com/aida/ALJJyrAEd5wSCt_TNg_oSRzDJLUeL41Cl-IHX-b3li7hB7lGjKTzXho8k8uvVJ2WB3_jBBKwFST2Mlz5gJ2CaHJW47V6irOHYUm38HM82ycQIkMlRoAtgyCrpQAnfJllv8z0ko-1XeqIcGCflM2aSPGR5sUSi_wE8BMVy5vpe94W7TPJ9HxS5LSrVm_VdsrNGd7C4Pkxs7eFQJEH7ZcmnLGUaD8M97PQMxOXFkDdmJpBmyred9CiHHRjKEugzp3PFA",
-  "guestEnjoying": "https://lh3.googleusercontent.com/aida/ALJJyrAxjdBLywusS5XdvY3a9o_yqevV9K4G7CjUJCVfwRpnZOQlBv7i_AIk7P2rYH93U46DQEqtiNsWZMSt5xLFmU1-YzAmexJRnrFFdY_DKHWmMN4wY5nIQIuVlV4Lq67OKr_T3rLmAmR2nIfYQkjlhtQt6GC0lqSjM1VgQSXzV4sHKS6PWCJoRwjQNFLQIGWamEvVyRneQ78x_Wx63zV9xbuhfld46JOW3kZj4Z6eji22xesH8jig7xVslcwaVmU",
-  "diningRoom": "/src/assets/images/sizzle_patio_upscaled_1797067747315.jpg"
+  logo: '/assets/uploads/sizzle_hut_brand_logo.png',
+  hero: '/src/assets/images/sizzle_hero_counter_1797067965484.jpg',
+  crest: '/assets/uploads/sizzle_hut_brand_logo.png',
+  plateBase: '/src/assets/images/sizzle_pasta_bench_1797068208112.jpg',
+  guestEnjoying: '/src/assets/images/sizzle_patio_upscaled_1797067747315.jpg',
+  diningRoom: '/src/assets/images/sizzle_patio_upscaled_1797067747315.jpg',
 } as const;
 
 export const SIZZLE_PLATE_BASES = [
@@ -67,346 +67,326 @@ export const SIZZLE_PLATE_BASES = [
 
 export const SIZZLE_GALLERY_DISHES: SizzleGalleryDish[] = [
   {
-    "id": "spaghetti-al-pomodoro",
-    "title": "Spaghetti al Pomodoro",
-    "desc": "Swirled in charred San Marzano sauce with sweet basil and aged Parmigiano.",
-    "price": 22.0,
-    "image": "/src/assets/images/sizzle_pomodoro_upscaled_1797067742512.jpg",
-    "alt": "Handmade Spaghetti al Pomodoro"
+    id: 'spaghetti-al-pomodoro',
+    title: 'Spaghetti al Pomodoro',
+    desc: 'Swirled in charred San Marzano sauce with sweet basil and aged Parmigiano.',
+    price: 22.0,
+    image: '/src/assets/images/sizzle_pomodoro_upscaled_1797067742512.jpg',
+    alt: 'Handmade Spaghetti al Pomodoro',
   },
   {
-    "id": "oak-ember-ribeye",
-    "title": "Oak-Ember Ribeye",
-    "desc": "14oz prime cut seared over white oak with rosemary jus and blistered tomatoes.",
-    "price": 48.0,
-    "image": "/src/assets/images/sizzle_ribeye_upscaled_1797067743074.jpg",
-    "alt": "Oak-Ember Ribeye"
+    id: 'oak-ember-ribeye',
+    title: 'Oak-Ember Ribeye',
+    desc: '14oz prime cut seared over white oak with rosemary jus and blistered tomatoes.',
+    price: 48.0,
+    image: '/src/assets/images/sizzle_ribeye_upscaled_1797067743074.jpg',
+    alt: 'Oak-Ember Ribeye',
   },
   {
-    "id": "chanterelle-flatbread",
-    "title": "Chanterelle Flatbread",
-    "desc": "48-hour sourdough blistered in our brick oven with wild chanterelles and thyme.",
-    "price": 19.0,
-    "image": "/src/assets/images/sizzle_hearth_upscaled_1797067744547.jpg",
-    "alt": "Chanterelle Flatbread"
+    id: 'chanterelle-flatbread',
+    title: 'Chanterelle Flatbread',
+    desc: '48-hour sourdough blistered in our brick oven with wild chanterelles and thyme.',
+    price: 19.0,
+    image: '/src/assets/images/sizzle_hearth_upscaled_1797067744547.jpg',
+    alt: 'Chanterelle Flatbread',
   },
   {
-    "id": "heirloom-burrata",
-    "title": "Heirloom Burrata",
-    "desc": "Creamy local burrata over blistered heirloom tomatoes, basil oil, and sea salt.",
-    "price": 18.0,
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrCJ7e7iStyMH16CeQnUtSsp5vz2nN4JU30SaSd3zbEFp24Csj8MKXfKRx-MsOW_edBp0MkJuJFH1jRo9HJ4icYISYyk1A3kwVhxnNjZU7TE5Y18iDBHq-dBtdgTVlt-IcmzWIVlIEfadIGIcDxZU5PWe5i8R1oQkT51VQF5pCRYTPH2CN631WkeqzW0gU7CkOwTPYrR-aYQE7m2s1maM7EgsTblpuPYY_Y8MpKxMrNGVRHJi-9FgIWe5s2zBQ",
-    "alt": "Heirloom Burrata"
+    id: 'heirloom-burrata',
+    title: 'Heirloom Burrata',
+    desc: 'Creamy local burrata over blistered heirloom tomatoes, basil oil, and sea salt.',
+    price: 18.0,
+    image: '/src/assets/images/sizzle_harvest_bench_1797068209655.jpg',
+    alt: 'Heirloom Burrata',
   },
   {
-    "id": "wood-fired-truffle-lasagna",
-    "title": "Wood-Fired Truffle Lasagna",
-    "desc": "Delicate fresh pasta sheets layered with roasted wild mushrooms, truffle b\u00e9chamel, and crisp Parmigiano edges.",
-    "price": 24.0,
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrBozsmcd7Ct5KpYm44dtxOtKcN_N6vY_XVTBz87Bs6ADcJ-5Seqc5t0UyaxyadW8wCYszLuTJWuTQs7IhNv_tMNeowNOR5brYfhJ8N1yYPLEtirje6RigNL24plgb_dOXX5X_sCvZNM3wpFKKwb9b7d_7nVdq2BbeY496_99a3dBQ_8-Rvdzy8lLvcST5qg69oRP67lM25fPGV0B26W_lWM0_ddcbTdc7UKIk6KGMVmmIJnv4-EsNxANp0",
-    "alt": "Wood-Fired Truffle Lasagna"
+    id: 'wood-fired-truffle-lasagna',
+    title: 'Wood-Fired Truffle Lasagna',
+    desc: 'Delicate fresh pasta sheets layered with roasted wild mushrooms, truffle béchamel, and crisp Parmigiano edges.',
+    price: 24.0,
+    image: '/src/assets/images/sizzle_skillet_pass_1797068208279.jpg',
+    alt: 'Wood-Fired Truffle Lasagna',
   },
   {
-    "id": "herb-crusted-lamb-chops",
-    "title": "Herb-Crusted Lamb Chops",
-    "desc": "Double-cut pasture lamb rubbed in rosemary, garlic, and Calabrian chili seared over live coals.",
-    "price": 38.0,
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrDACp4C1Z9cXXVnhmhPXJp-HrrPnMl0LRngQuNY5NYBx9xNx1T4zHYSK9i6HfguqRBGdVgXGNJORTxsjkJANR_wVS5nvuWthv2sKVEXkE4FpInX4QMRV4j74qX07WGqZzc9Z71GKmL8nM1jxgi-nlIEnXvO3pjGVZFfe3aSPCEtXmGNgvLH9_7ZAjWMEd3OlW_jX0ygaeSQOMGHakIcmwLyytPGDx67p8AeoFL2NP69CWCVc2O5gm6Adg",
-    "alt": "Herb-Crusted Lamb Chops"
+    id: 'herb-crusted-lamb-chops',
+    title: 'Herb-Crusted Lamb Chops',
+    desc: 'Double-cut pasture lamb rubbed in rosemary, garlic, and Calabrian chili seared over live coals.',
+    price: 38.0,
+    image: '/src/assets/images/sizzle_iron_grill_1797068211673.jpg',
+    alt: 'Herb-Crusted Lamb Chops',
   },
   {
-    "id": "hearth-roasted-pacific-sea-bass",
-    "title": "Hearth-Roasted Pacific Sea Bass",
-    "desc": "Crisp-skinned fillet roasted on cedar with Meyer lemon, capers, and braised fennel.",
-    "price": 34.0,
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrCJ0FF7cneAZH4C3i9j5kgO0d11MvPTRwew-e2vZpAdhN4gzHDGZ4KH5rOObQMkCyEXvKDyK_QRHKsbugynpEWOiCzdvP7sGF2luHLpkfRLaV8Q23ez8is8cy38Rzt4jk1A2WWVbihMIOFE9hjEb9AG57RI1BKw_W7VEDhwDm5-YoedBwL31aSmO6oJhVunBYiRMu8OdW0SSuAZnxTKlaULWXHg2mRDfv9ldG6KH89tbMINKPFG",
-    "alt": "Hearth-Roasted Pacific Sea Bass"
+    id: 'hearth-roasted-pacific-sea-bass',
+    title: 'Hearth-Roasted Pacific Sea Bass',
+    desc: 'Crisp-skinned fillet roasted on cedar with Meyer lemon, capers, and braised fennel.',
+    price: 34.0,
+    image: '/src/assets/images/sizzle_oak_counter_1797067967064.jpg',
+    alt: 'Hearth-Roasted Pacific Sea Bass',
   },
   {
-    "id": "short-rib-pappardelle",
-    "title": "Short Rib Pappardelle",
-    "desc": "Eight-hour red-wine braised short rib tossed with wide egg ribbons and gremolata.",
-    "price": 28.0,
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrCGtYcaaeqbqyS4bk1v-nyAebCT1SHUwAtdwuUdbMWyY2zyi_ar6eTzlQPWYCcR1RYsN9KlOzUMnCpfd6lQiNUIdUawIoVpCIYNkCR3s8RHCIj0MNpJo2tzGfMJdW_eqI9ZgPvSkDmVCf6GOjDcPDALoqAptuvG9ewbgrhksFWCP6KHAjyTPSDO_RKs8KYYCVwvBKNgX20i2LRC9Qw46iziji0ocr-3Ia8SnubXXoU_7YWkIg6WrCZhcl1KUBKv7w",
-    "alt": "Short Rib Pappardelle"
+    id: 'short-rib-pappardelle',
+    title: 'Short Rib Pappardelle',
+    desc: 'Eight-hour red-wine braised short rib tossed with wide egg ribbons and gremolata.',
+    price: 28.0,
+    image: '/src/assets/images/sizzle_pasta_bench_1797068208112.jpg',
+    alt: 'Short Rib Pappardelle',
   },
   {
-    "id": "roasted-fig-affogato",
-    "title": "Roasted Fig Affogato",
-    "desc": "Warm honey-charred black figs over fior di latte gelato drowned in double espresso.",
-    "price": 11.0,
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrClc7VN_WustAmRdGzDtKXWpSqZSAGRH0LCxcT-6mjKIgH4uLPSOh7mdscdLGYvcO1p-2LIKxjxnYy--a99lY_ImyiqyXmLYtJH6A_kUxOqtDwqXtrCXteaSvAUyFMi3zW4TWns-dnVCSCvS1FjoddnxChrQanlq05O5jLsDErz4uChdtYJ78XhkyXaLqK2Y3_MrFI0aq9qt6MRxBh6FFVodC7fAtunCXMYoA2qeKoLPaJnOTtCDpplnYs",
-    "alt": "Roasted Fig Affogato"
-  }
+    id: 'roasted-fig-affogato',
+    title: 'Roasted Fig Affogato',
+    desc: 'Warm honey-charred black figs over fior di latte gelato drowned in double espresso.',
+    price: 11.0,
+    image: '/src/assets/images/sizzle_sourdough_proofing_1797068211527.jpg',
+    alt: 'Roasted Fig Affogato',
+  },
 ];
 
 export const SIZZLE_CHEFS: SizzleChef[] = [
   {
-    "name": "Chef Marco Bellini",
-    "role": "Executive Chef & Founder",
-    "bio": "18 years tending live-fire kitchens from Emilia-Romagna to Portland. Leads our white-oak hearth program and seasonal tasting plates.",
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrBevEOZd4IiL3OBOlEcWFBn93gSUWLl3Imj0UIOjgm45319DVZ6_tLuvHFDBid1mG9FW06KU4OrKGTqkr93_lhKbw6mJ3LgmNLg7_74aiyM4cDdFaI9DB4vv27n6f47kO9Ybt_do05-lP2oIWBQZnM8-5umKMw5pbnyXZqZyBTdtBHEZ87oF2oVV5BDoeD9g5f-5jhhgLdFvhjY9eAjPQjpiAk0dKxIDZmD3vGtEuJYRq7JtCT6wOL1yva0-Q"
+    name: 'Chef Marco Bellini',
+    role: 'Executive Chef & Founder',
+    bio: '18 years tending live-fire kitchens from Emilia-Romagna to Portland. Leads our white-oak hearth program and seasonal tasting plates.',
+    image: '/src/assets/images/sizzle_hero_upscaled_1797067743354.jpg',
   },
   {
-    "name": "Chef Elena Vance",
-    "role": "Head of Pasta & Dough",
-    "bio": "Shapes 48-hour fermented sourdough flatbreads and pasture-egg ribbons by hand on our marble pasta bench every morning.",
-    "image": "/src/assets/images/sizzle_chef_upscaled_1797067746124.jpg"
+    name: 'Chef Elena Vance',
+    role: 'Head of Pasta & Dough',
+    bio: 'Shapes 48-hour fermented sourdough flatbreads and pasture-egg ribbons by hand on our marble pasta bench every morning.',
+    image: '/src/assets/images/sizzle_chef_upscaled_1797067746124.jpg',
   },
   {
-    "name": "Chef Mateo Ortiz",
-    "role": "Live-Fire Grill Master",
-    "bio": "Controls ember heat across three oak-fueled iron grates to deliver crisp crusts and deep smoky warmth on every roast.",
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrBzX4SI_qZxbVU6W2mGlPM2dVTfELlmyPDJQladNVM7q-x3S83NG-40FPrJzhomd0rVQdXqXGhGYz0PtU-SZOSh0VTn4PVLVO5OsB3_c0lBsquJJdKcGPCdT-WrD0kV8v6ssSvQTGHJAlrKAoiJloH6PiLQ9K3hg6TFEqCV4iUnb3Hhvw3tzT179ab8bNqtl9HHAoGQxzIZDFMb2Nt4wqX751g9X__6Sac2L7qxEeMuvdA5RGIFCi6ZLzAC"
+    name: 'Chef Mateo Ortiz',
+    role: 'Live-Fire Grill Master',
+    bio: 'Controls ember heat across three oak-fueled iron grates to deliver crisp crusts and deep smoky warmth on every roast.',
+    image: '/src/assets/images/sizzle_iron_grill_1797068211673.jpg',
   },
   {
-    "name": "Chef Maria Conti",
-    "role": "Sous Chef \u00b7 Sauces & Provisions",
-    "bio": "Simmers charred San Marzano pomodoro, truffle butter reductions, and small-batch basil pesto sourced from local farms.",
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrBpM__OJVf7izk_Hwp84hgyByX43HlF_-3ZCQjy5T-3mj4DctESunicrRbUWElcQTQEqxwJdeHeHtkv-Org2mmf247hrDo8OR1oBVmeAWSJ3Cp3VYPw-3a_zwG212iSHplmaP9fLlTW58xDtDexWzVUAbqYe2OY96kWBOsen7m-BhMKDgfke4uROA7hIt1ZuFiGH8PT0XfjrJTcR5XBDiSV_PCS_ryNfzpGGwtnoC4bx92SWToJNqHRd-Xznw"
+    name: 'Chef Maria Conti',
+    role: 'Sous Chef · Sauces & Provisions',
+    bio: 'Simmers charred San Marzano pomodoro, truffle butter reductions, and small-batch basil pesto sourced from local farms.',
+    image: '/src/assets/images/sizzle_harvest_bench_1797068209655.jpg',
   },
   {
-    "name": "Chef Julian Reed",
-    "role": "Pastry & Hearth Baker",
-    "bio": "Crafts our roasted fig affogato, poached pear galette, and warm honey-thyme focaccia to close out your evening.",
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrD_8foOi4W0dC65dAqEXIimnowGILKEiPMO2C-wMsdDhZPJVFQDCf74S8mFnE3uBNRSPicIFsVBCTUWipvrc2hf2Np3O-DmUW5DpgQE-aDPiCCXHFc_eWIEmkDWdnO29Dy40n7zd5GtyRG-iDQ22eK9XU0E9JvnsNNq1Vs2dNVedYUVGIarQK71_L1_wu8hU5ACSigxd6ymGerOL1IOIqokv4aiJEr5TMw5VHfozOqJMoqZs6o27LJ-or0f"
+    name: 'Chef Julian Reed',
+    role: 'Pastry & Hearth Baker',
+    bio: 'Crafts our roasted fig affogato, poached pear galette, and warm honey-thyme focaccia to close out your evening.',
+    image: '/src/assets/images/sizzle_sourdough_proofing_1797068211527.jpg',
   },
   {
-    "name": "Chef Nina Park",
-    "role": "Beverage Director & Sommelier",
-    "bio": "Curates small-producer Willamette Valley pinots, crisp Italian whites, and wood-charred citrus zero-proof aperitifs.",
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrAZ5qaPRoFzwMlS9TslPgfILvvdkGDv3Y9ZbU7SumN0Xobk5vCH9vlkfsKfV1fT-zie1ZzyxahYm28YSfTktAEoQnwS3nkmrORBmJii9tQ42BMD3KicFQUilyh8u7wCtPXgGrtRn5VPOS-8J4plT1BBykAw9l8YrafjRsXSHqUTFmbh8i4K77SfH6iCIUm_5iJUAqzScWqLUETu6vbk4QWzE5vcmQXRnSW7m-r1KNIL7oRysGN3vIwn-GwE"
-  }
+    name: 'Chef Nina Park',
+    role: 'Beverage Director & Sommelier',
+    bio: 'Curates small-producer Willamette Valley pinots, crisp Italian whites, and wood-charred citrus zero-proof aperitifs.',
+    image: '/src/assets/images/sizzle_wine_cellar_1797068211547.jpg',
+  },
 ];
 
 export const SIZZLE_KITCHEN_TOUR: SizzleKitchenStation[] = [
   {
-    "alt": "White-oak hearth fire",
-    "chip": "01 \u00b7 Hearth",
-    "title": "White-Oak Embers",
-    "desc": "Seasoned Oregon oak burns down into glowing coals that give every roast and flatbread its signature smoky aroma.",
-    "image": "/src/assets/images/sizzle_hearth_upscaled_1797067744547.jpg"
+    alt: 'White-oak hearth fire',
+    chip: '01 · Hearth',
+    title: 'White-Oak Embers',
+    desc: 'Seasoned Oregon oak burns down into glowing coals that give every roast and flatbread its signature smoky aroma.',
+    image: '/src/assets/images/sizzle_hearth_upscaled_1797067744547.jpg',
   },
   {
-    "alt": "Handmade pasta bench",
-    "chip": "02 \u00b7 Pasta Bench",
-    "title": "Morning Dough Table",
-    "desc": "Golden pasture-raised egg yolks and stone-milled semolina are rolled into ribbons before every dinner service.",
-    "image": "/src/assets/images/sizzle_pasta_bench_1797068208112.jpg"
+    alt: 'Handmade pasta bench',
+    chip: '02 · Pasta Bench',
+    title: 'Morning Dough Table',
+    desc: 'Golden pasture-raised egg yolks and stone-milled semolina are rolled into ribbons before every dinner service.',
+    image: '/src/assets/images/sizzle_pasta_bench_1797068208112.jpg',
   },
   {
-    "alt": "Copper skillet pass",
-    "chip": "03 \u00b7 Skillet Pass",
-    "title": "Copper Pan Finishing",
-    "desc": "Pasta meets sauce in heavy copper skillets so every strand is glazed and steaming when it reaches your table.",
-    "image": "/src/assets/images/sizzle_skillet_pass_1797068208279.jpg"
+    alt: 'Copper skillet pass',
+    chip: '03 · Skillet Pass',
+    title: 'Copper Pan Finishing',
+    desc: 'Pasta meets sauce in heavy copper skillets so every strand is glazed and steaming when it reaches your table.',
+    image: '/src/assets/images/sizzle_skillet_pass_1797068208279.jpg',
   },
   {
-    "alt": "Fresh herb and tomato harvest",
-    "chip": "04 \u00b7 Harvest",
-    "title": "Living Herbs & Produce",
-    "desc": "Sweet basil, rosemary, and vine-ripened heirloom tomatoes harvested at peak ripeness for bright, crisp flavor.",
-    "image": "/src/assets/images/sizzle_harvest_bench_1797068209655.jpg"
+    alt: 'Fresh herb and tomato harvest',
+    chip: '04 · Harvest',
+    title: 'Living Herbs & Produce',
+    desc: 'Sweet basil, rosemary, and vine-ripened heirloom tomatoes harvested at peak ripeness for bright, crisp flavor.',
+    image: '/src/assets/images/sizzle_harvest_bench_1797068209655.jpg',
   },
   {
-    "alt": "Open flame iron grill",
-    "chip": "05 \u00b7 Iron Grill",
-    "title": "Live-Fire Searing",
-    "desc": "Hand-cranked iron grates sear ribeye and lamb chops inches above live embers for a caramelized crust.",
-    "image": "/src/assets/images/sizzle_iron_grill_1797068211673.jpg"
+    alt: 'Open flame iron grill',
+    chip: '05 · Iron Grill',
+    title: 'Live-Fire Searing',
+    desc: 'Hand-cranked iron grates sear ribeye and lamb chops inches above live embers for a caramelized crust.',
+    image: '/src/assets/images/sizzle_iron_grill_1797068211673.jpg',
   },
   {
-    "alt": "Sourdough proofing boxes",
-    "chip": "06 \u00b7 Proofing",
-    "title": "48-Hour Sourdough",
-    "desc": "Slow-fermented dough rests in cedar proofing boxes for an airy, blistered flatbread crust.",
-    "image": "/src/assets/images/sizzle_sourdough_proofing_1797068211527.jpg"
+    alt: 'Sourdough proofing boxes',
+    chip: '06 · Proofing',
+    title: '48-Hour Sourdough',
+    desc: 'Slow-fermented dough rests in cedar proofing boxes for an airy, blistered flatbread crust.',
+    image: '/src/assets/images/sizzle_sourdough_proofing_1797068211527.jpg',
   },
   {
-    "alt": "Oak wine cellar",
-    "chip": "07 \u00b7 Cellar",
-    "title": "Willamette & Old World",
-    "desc": "Over 140 bottles selected to pair effortlessly with smoky wood-fired mains and bright tomato sauces.",
-    "image": "/src/assets/images/sizzle_wine_cellar_1797068211547.jpg"
+    alt: 'Oak wine cellar',
+    chip: '07 · Cellar',
+    title: 'Willamette & Old World',
+    desc: 'Over 140 bottles selected to pair effortlessly with smoky wood-fired mains and bright tomato sauces.',
+    image: '/src/assets/images/sizzle_wine_cellar_1797068211547.jpg',
   },
   {
-    "alt": "Chef counter dining",
-    "chip": "08 \u00b7 Counter",
-    "title": "Chef\u2019s Oak Counter",
-    "desc": "Eight front-row seats directly facing the open brick oven for a lively, aromatic dinner experience.",
-    "image": "/src/assets/images/sizzle_oak_counter_1797067967064.jpg"
-  }
+    alt: 'Chef counter dining',
+    chip: '08 · Counter',
+    title: 'Chef’s Oak Counter',
+    desc: 'Eight front-row seats directly facing the open brick oven for a lively, aromatic dinner experience.',
+    image: '/src/assets/images/sizzle_oak_counter_1797067967064.jpg',
+  },
 ];
 
 export const SIZZLE_TOPPINGS: SizzleTopping[] = [
   {
-    "id": "charred-tomatoes",
-    "name": "Charred Tomatoes",
-    "note": "Sweet vine-ripened \u00b7 GF, V",
-    "price": 2.5,
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrA0-5RQBJ_rjsfAlVPM4PaiJFQSHVbsBzoWovOCbU19dyuSuVtux2Zw7RvE35yOtZh3RwENew7a-ZZcvBHp_tYBLQ9dd_5hFdG2iN0DnP8PDBP476faw4nU2eoeqw9l22_H6BMopDjwNEsDQM0YCGEJJYU96f5SqS68IFwrBSWPIQHY0ysEYgi02QYj0Xc90MRZI2ZGvAsCvwXvGhr7_0-NMHswQ7pqNFJXV-pLRQDWx_koTjZg"
+    id: 'charred-tomatoes',
+    name: 'Charred Tomatoes',
+    note: 'Sweet vine-ripened · GF, V',
+    price: 2.5,
+    image: '/src/assets/images/sizzle_harvest_bench_1797068209655.jpg',
   },
   {
-    "id": "wild-chanterelles",
-    "name": "Wild Chanterelles",
-    "note": "Thyme & garlic roasted \u00b7 GF, V",
-    "price": 4.0,
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrDhEAEgH1pLBORJMfXoHMJxoU9vmWRFtLSEto701J9ja-AH_RymjyUXF4UXkZPMeED3C-EEDxLvPljVoMlniVoMtpv5gciULOhX7O0hjp-YpgJUJotK84gndpJuBoNKjR-tJYqySZ4k6YFG4EzKeCD8155dWh01dmEEqt0WTgS9vPMTK9aLE4RnIo51oGj3ZzK_HMjVLrgKWSoFp1gMLwVa6EtV28JFwirSoNJtNPllLHDwoxyZ5AnkZ5Y"
+    id: 'wild-chanterelles',
+    name: 'Wild Chanterelles',
+    note: 'Thyme & garlic roasted · GF, V',
+    price: 4.0,
+    image: '/src/assets/images/sizzle_hearth_upscaled_1797067744547.jpg',
   },
   {
-    "id": "fresh-burrata",
-    "name": "Fresh Burrata",
-    "note": "Creamy stracciatella \u00b7 GF, V",
-    "price": 4.5,
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrCb6Uwrdfr6tzh2q3fdzXtXEtgmD0knNL0_w-qQe6HFDwE7HLoti6rf3GTrS4vFMlx2VNI-MzE7AcrOIHjelXRbolIxlGspsmC8Z4SoMmFG5TBOIilvD5Yk4g81GtqDrikSGT6BhXViSoG0NzeKWOLYl6X-SZ33wxtUgHLRYj_xC-x0c4EkZYOXuyFvX30IbYuVSxbvrKG20uJCJjNKAlXRKQ6TtOD3xsndSZxAeWwqIYF4DYE"
+    id: 'fresh-burrata',
+    name: 'Fresh Burrata',
+    note: 'Creamy stracciatella · GF, V',
+    price: 4.5,
+    image: '/src/assets/images/sizzle_pomodoro_upscaled_1797067742512.jpg',
   },
   {
-    "id": "sweet-basil-pesto",
-    "name": "Sweet Basil Pesto",
-    "note": "Pine nut & olive oil \u00b7 GF, V",
-    "price": 2.0,
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrBD1GdTPSoLb6WUzebxKxS14OrOlOAodNZyTS_CYtzTFHjZmL8Dsan0kyWmHUZ6310P1tGyKfBLWr63yq-Km7UhTGRG0hABA2V6S37MFDROcwFkPx6Wy22UEEWz9S5Padx4sCKXk4apcFgCsy89A94N8RaPdkHDWYmx5_pumfMaZElZVucmwoy61d0GGi0OGhI_-75ZcknaxLkWP1RLxnpr50WM4NpsMO0axT6U2fQ-Q_pfPXhDy8nv"
+    id: 'sweet-basil-pesto',
+    name: 'Sweet Basil Pesto',
+    note: 'Pine nut & olive oil · GF, V',
+    price: 2.0,
+    image: '/src/assets/images/sizzle_pasta_bench_1797068208112.jpg',
   },
   {
-    "id": "rosemary-chicken",
-    "name": "Rosemary Chicken",
-    "note": "Oak-grilled free-range \u00b7 GF",
-    "price": 6.0,
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrCUYYUX0k61KEaYSpw5z8H1nUFi3X7pqKdgzo4_OC1hLXKEBx2MTB4y5hOzaeZ7wvLT_HgHahO5aHWf0zbOMbR2owcxTq5cNuFneVp2CINkGb0I-f9b58aXflB4SXr6LMDAVzc5Ad157HC4ltvSN5_Tp7Zo7anZIUxrNHrpUXszjoLbvHHXJJpKOezlYmSdBvW8mLmqQymg2C8kNyByLbd-EqNO058fh_lrM7rxMdKccurdxn7Fc1UrYTKE2w"
+    id: 'rosemary-chicken',
+    name: 'Rosemary Chicken',
+    note: 'Oak-grilled free-range · GF',
+    price: 6.0,
+    image: '/src/assets/images/sizzle_iron_grill_1797068211673.jpg',
   },
   {
-    "id": "calabrian-chili-oil",
-    "name": "Calabrian Chili Oil",
-    "note": "Slow-infused ember heat \u00b7 GF, V",
-    "price": 1.5,
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrATioE2sNyT_k7WfFFDmpjaCkaa-f2Sl_uhQXh9_L6ORn44D3md1C35xcLvZnKFEot6dxpnVyW4owqSJ3wbtbQQHoFsPRl25LZ4FF-EfSkHFq7IVWMu2cYUnIixhAl3P067ItuUP1ENymviNpfdeFAfkeYhxhZ_k3QExT2syCrmHiTfd2OwKbMKAJToHGjKu6z5JjwLJ4ZYJitgir1COpajpYdVVeApA9GmAMqJaEox0NH5BC9AVw"
-  }
+    id: 'calabrian-chili-oil',
+    name: 'Calabrian Chili Oil',
+    note: 'Slow-infused ember heat · GF, V',
+    price: 1.5,
+    image: '/src/assets/images/sizzle_skillet_pass_1797068208279.jpg',
+  },
 ];
 
 export const SIZZLE_MENU_ITEMS: SizzleMenuItem[] = [
   {
-    "id": "ricotta-brown-butter-gnocchi",
-    "title": "Ricotta Brown-Butter Gnocchi",
-    "category": "pasta",
-    "diet": [
-      "V"
-    ],
-    "price": 23.0,
-    "desc": "Hand-rolled potato & sheep's milk ricotta gnocchi with crispy sage and 24-month Parmigiano.",
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrClgci91YHzv2XOMhsquFLgrGjsIkx4rR3Cjs0ylZY5jGKxN1-hwVF27EXO7xPA9PfqHqSkZWw8-STYJsPqSKGXrqnUSdljVYAgZ93U3V-_cePvG58gT-6c8C8jKW9BS6RWtG0K2ZL0miZKdGZfUeDp58lYwT-Y50VjFUVYn-AeW2_35OIgEruFU1hm3I6JKmwHga2cCAti8SHikO_YO_FZIkTZ-kynBzqzJuoHflBmdUMSkuImfh6TNshS"
+    id: 'ricotta-brown-butter-gnocchi',
+    title: 'Ricotta Brown-Butter Gnocchi',
+    category: 'pasta',
+    diet: ['V'],
+    price: 23.0,
+    desc: "Hand-rolled potato & sheep's milk ricotta gnocchi with crispy sage and 24-month Parmigiano.",
+    image: '/src/assets/images/sizzle_skillet_pass_1797068208279.jpg',
   },
   {
-    "id": "wood-roasted-branzino",
-    "title": "Wood-Roasted Branzino",
-    "category": "grill",
-    "diet": [
-      "GF"
-    ],
-    "price": 34.0,
-    "desc": "Whole Mediterranean sea bass roasted over white oak with charred fennel, Meyer lemon, and thyme.",
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrAioJX9ZrL9q2A8YPc3w2MVqZc_D1qiADvxS_I4oJ9xR-f1HXnr4WCjfq3UJee2XfUk4zw8FBQ7Z32gmYEBol0FWJMWCvKtWFqZshQIZkIRE4aasVFX7LARdTEpfw9Dx71q84tWzASE5nzoA3PievhLx4OIT2-SKIiu3pGpvGAKyp-sxUUt48tPGSRT4FryS_UsyWuZb4qNrLc28vyYCD0USZzWGNR2wuqZpvsOjuJT1qp0DXylfH8JLDgTB4hR"
+    id: 'wood-roasted-branzino',
+    title: 'Wood-Roasted Branzino',
+    category: 'grill',
+    diet: ['GF'],
+    price: 34.0,
+    desc: 'Whole Mediterranean sea bass roasted over white oak with charred fennel, Meyer lemon, and thyme.',
+    image: '/src/assets/images/sizzle_iron_grill_1797068211673.jpg',
   },
   {
-    "id": "saffron-truffle-arancini",
-    "title": "Saffron Truffle Arancini",
-    "category": "starters",
-    "diet": [
-      "V"
-    ],
-    "price": 15.0,
-    "desc": "Crisp Carnaroli risotto spheres filled with smoked mozzarella over black truffle aioli.",
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrB7EXJBb5neXkPnm_L-8KbNjdPYAZsE4eSgyB6CmVR0Nx0z6RdMoQ2U86QfC0UNYj-ymdMhtmrSrrDaGFmGxCQX_xnH5qhP1kyVSLomqDiK4nDvWTxYvTiw5LtIRbt9mhSJzSKm3OfWf6b3lqz2TWAfmyjabhtPLUpwrYiUy25tJOJq0LOW0xC_6SQAnzLd9iDh1_uNhxvh9ywjtk-_QRO8XNbkNKAftryIzDFhXb7walSwTqS_tiiSKIJ7KliNvg"
+    id: 'saffron-truffle-arancini',
+    title: 'Saffron Truffle Arancini',
+    category: 'starters',
+    diet: ['V'],
+    price: 15.0,
+    desc: 'Crisp Carnaroli risotto spheres filled with smoked mozzarella over black truffle aioli.',
+    image: '/src/assets/images/sizzle_harvest_bench_1797068209655.jpg',
   },
   {
-    "id": "braised-short-rib-polenta",
-    "title": "Braised Short Rib Polenta",
-    "category": "grill",
-    "diet": [
-      "GF"
-    ],
-    "price": 36.0,
-    "desc": "8-hour red wine braised beef short rib over creamy heirloom polenta with herb gremolata.",
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrC07esfJaqnV__caG6tEBQqVUKsrCYRz1SXawFa7AZyN_2KVfZSBT0S690sUvl9HHuApEGyEsBoD2bC3RUTE15OwJUYA8NpD9-8a2SRJc3YCX_YnnPMTFjr-rNCs-8pQAmtGEoF-c1sbp8lgZT8l5jkHv8f_UyD5ncFT51bn_BHAYtcmEkyhV5B9EAQVvCdQoE68IfWMhg_ezhNbgVv2aDYdDpX1GUBPsuOuq-cL4xDzeE1hYV4iRtVszRUfQhF"
+    id: 'braised-short-rib-polenta',
+    title: 'Braised Short Rib Polenta',
+    category: 'grill',
+    diet: ['GF'],
+    price: 36.0,
+    desc: '8-hour red wine braised beef short rib over creamy heirloom polenta with herb gremolata.',
+    image: '/src/assets/images/sizzle_oak_counter_1797067967064.jpg',
   },
   {
-    "id": "spaghetti-al-pomodoro",
-    "title": "Spaghetti al Pomodoro",
-    "category": "pasta",
-    "diet": [
-      "V",
-      "Spicy"
-    ],
-    "price": 22.0,
-    "desc": "Bronze-die spaghetti swirled in charred San Marzano sauce with sweet basil and Calabrian chili.",
-    "image": "/src/assets/images/sizzle_pomodoro_upscaled_1797067742512.jpg"
+    id: 'spaghetti-al-pomodoro',
+    title: 'Spaghetti al Pomodoro',
+    category: 'pasta',
+    diet: ['V', 'Spicy'],
+    price: 22.0,
+    desc: 'Bronze-die spaghetti swirled in charred San Marzano sauce with sweet basil and Calabrian chili.',
+    image: '/src/assets/images/sizzle_pomodoro_upscaled_1797067742512.jpg',
   },
   {
-    "id": "oak-ember-ribeye",
-    "title": "Oak-Ember Ribeye",
-    "category": "grill",
-    "diet": [
-      "GF"
-    ],
-    "price": 48.0,
-    "desc": "14oz dry-aged Oregon ribeye seared over live white oak with roasted marrow butter and sea salt.",
-    "image": "/src/assets/images/sizzle_ribeye_upscaled_1797067743074.jpg"
+    id: 'oak-ember-ribeye',
+    title: 'Oak-Ember Ribeye',
+    category: 'grill',
+    diet: ['GF'],
+    price: 48.0,
+    desc: '14oz dry-aged Oregon ribeye seared over live white oak with roasted marrow butter and sea salt.',
+    image: '/src/assets/images/sizzle_ribeye_upscaled_1797067743074.jpg',
   },
   {
-    "id": "chanterelle-flatbread",
-    "title": "Chanterelle Flatbread",
-    "category": "starters",
-    "diet": [
-      "V"
-    ],
-    "price": 19.0,
-    "desc": "48-hour sourdough crust topped with wild Oregon chanterelles, fontina, and charred thyme.",
-    "image": "/src/assets/images/sizzle_hearth_upscaled_1797067744547.jpg"
+    id: 'chanterelle-flatbread',
+    title: 'Chanterelle Flatbread',
+    category: 'starters',
+    diet: ['V'],
+    price: 19.0,
+    desc: '48-hour sourdough crust topped with wild Oregon chanterelles, fontina, and charred thyme.',
+    image: '/src/assets/images/sizzle_hearth_upscaled_1797067744547.jpg',
   },
   {
-    "id": "poached-pear-galette",
-    "title": "Poached Pear Galette",
-    "category": "desserts",
-    "diet": [
-      "V"
-    ],
-    "price": 13.0,
-    "desc": "Warm wood-fired Hood River pear tart with thyme honey drizzle and vanilla bean gelato.",
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrCUkA2G5eTIxyhyi4E48K79zrtR30X3l9Kx-r0GfR_29aQXGbRR2VytQ5RQPsmV_evVIucz_OtMNpjmMPJKPzxVEuTpFCxuo0gjHmdaYyCnPjdAQ70jfBgjT8Qj6wvUpb_thR_vVzP4fwxZsW618FjMJPaRqzcI7ieQIvUyJbCVMfqTycL1hEsjM99AOpbOpeIc_xZ6Ndk3zbNXmpE8U2Z8iSmmfcSAqj0tldXbgJgFpiZgZnEKEZFR"
+    id: 'poached-pear-galette',
+    title: 'Poached Pear Galette',
+    category: 'desserts',
+    diet: ['V'],
+    price: 13.0,
+    desc: 'Warm wood-fired Hood River pear tart with thyme honey drizzle and vanilla bean gelato.',
+    image: '/src/assets/images/sizzle_sourdough_proofing_1797068211527.jpg',
   },
   {
-    "id": "roasted-fig-affogato",
-    "title": "Roasted Fig Affogato",
-    "category": "desserts",
-    "diet": [
-      "V",
-      "GF"
-    ],
-    "price": 11.0,
-    "desc": "Sweet cream gelato drowned in hot double espresso with caramelized mission figs.",
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrClc7VN_WustAmRdGzDtKXWpSqZSAGRH0LCxcT-6mjKIgH4uLPSOh7mdscdLGYvcO1p-2LIKxjxnYy--a99lY_ImyiqyXmLYtJH6A_kUxOqtDwqXtrCXteaSvAUyFMi3zW4TWns-dnVCSCvS1FjoddnxChrQanlq05O5jLsDErz4uChdtYJ78XhkyXaLqK2Y3_MrFI0aq9qt6MRxBh6FFVodC7fAtunCXMYoA2qeKoLPaJnOTtCDpplnYs"
-  }
+    id: 'roasted-fig-affogato',
+    title: 'Roasted Fig Affogato',
+    category: 'desserts',
+    diet: ['V', 'GF'],
+    price: 11.0,
+    desc: 'Sweet cream gelato drowned in hot double espresso with caramelized mission figs.',
+    image: '/src/assets/images/sizzle_wine_cellar_1797068211547.jpg',
+  },
 ];
 
 export const SIZZLE_SEATING_AREAS: SizzleSeatingArea[] = [
   {
-    "id": "hearth-room",
-    "name": "Hearth Dining Room",
-    "capacity": "2\u20138 Guests",
-    "desc": "Warm timber booths bathed in ambient pendant glow beside the main brick hearth.",
-    "image": "https://lh3.googleusercontent.com/aida/ALJJyrBNSibk9Re9JM6NHdDWr26BtZ8NBGaaYI5NA9zsDu6HcKi7Fc0kYgaDUd8NY7DxdDROPEeUO0JYA0VqZ1v8LDcihtTgU20QlxsDfuzJIG1w1KDmSlT4O2qgRT-hnIBX0BLcw2hYPifVeMxQr0N-nKO8xS0tqw1fXYcqpZ_6RWA_-xcgNAFm8yMFjugJjVdnVOuJ9sMtoRG27QU202tZrKSmms2Q1xzYHF9oQMLeAwJLEv35mqEyv4050PtUfp0"
+    id: 'hearth-room',
+    name: 'Hearth Dining Room',
+    capacity: '2–8 Guests',
+    desc: 'Warm timber booths bathed in ambient pendant glow beside the main brick hearth.',
+    image: '/src/assets/images/sizzle_hearth_upscaled_1797067744547.jpg',
   },
   {
-    "id": "oak-counter",
-    "name": "Chef's Oak Counter",
-    "capacity": "1\u20134 Guests",
-    "desc": "Front-row live-fire seating watching handmade pasta meet heavy copper skillets.",
-    "image": "/src/assets/images/sizzle_oak_counter_1797067967064.jpg"
+    id: 'oak-counter',
+    name: "Chef's Oak Counter",
+    capacity: '1–4 Guests',
+    desc: 'Front-row live-fire seating watching handmade pasta meet heavy copper skillets.',
+    image: '/src/assets/images/sizzle_oak_counter_1797067967064.jpg',
   },
   {
-    "id": "garden-patio",
-    "name": "Heated Garden Patio",
-    "capacity": "2\u201312 Guests",
-    "desc": "Covered cedar pergola strung with bistro lights, infrared heaters, and herb planters.",
-    "image": "/src/assets/images/sizzle_patio_upscaled_1797067747315.jpg"
-  }
+    id: 'garden-patio',
+    name: 'Heated Garden Patio',
+    capacity: '2–12 Guests',
+    desc: 'Covered cedar pergola strung with bistro lights, infrared heaters, and herb planters.',
+    image: '/src/assets/images/sizzle_patio_upscaled_1797067747315.jpg',
+  },
 ];

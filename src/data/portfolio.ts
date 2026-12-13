@@ -50,8 +50,8 @@ export const PORTRAIT_IMAGE = '/assets/uploads/nnadozie_portrait_cutout.png';
 export const PORTRAIT_ORIGINAL = '/assets/aistudio/1796986385960_e8edf5.jpg_71d6cf06.jpeg';
 
 export const FUNNELMINT_IMAGES = {
-  hero: "https://lh3.googleusercontent.com/aida/ALJJyrAEpDPzepgMk_4UGWngl0LVQrj5HrZYgN200zXLPSJCJojwjCOHvzMGDikeo5oXJKFkIyhRvwO3NKRBHV5cN6YYJbiVyDIjqToyP8yeeHT73f6GldujrzIWBKHZ4tKawwWe-e0sQBJTnciNVHkVNYkmAFUX1eDk9Tjn8mNN--WsShEjx4-DqkCGBbJ2gWFNuWPnfmYhPRlZhTfGiIQBslBFsYkiROeNapPJb6z8qiwuhKIjdM5Y5w",
-  pipeline: "https://lh3.googleusercontent.com/aida/ALJJyrC5oTUydcu9Efe-VdhBBbgprMWraeXAvzYJpWRG-NoE1fyhEPs_5-LCF9JBVasO2K5iR4YyF00iO1pH1Le-ey4uza5oOzEP8wFavhMF3LxgWWxwmbUJMsBO9DfnQnXTzKTuwlpn9qlPcIqG8v6hOJaROspmPQGfXM_gvlbEud7dTU0JJyHWVZ7GfSewkw1XN5-arRaAhSWauopP_UhdFM4491pHw5W5ESzIs9owKmn5rG1oZ60N1rYq",
+  hero: '/src/assets/images/funnelmint_telemetry_prism_1797186410077.jpg',
+  pipeline: '/src/assets/images/funnelmint_pipeline_nodes.jpg',
 } as const;
 
 export const TOUR_STOPS: RouteMeta[] = [
@@ -263,40 +263,40 @@ export const SITE_SHOWCASES: SiteShowcase[] = [
     ambilightGradient:
       'radial-gradient(75% 65% at 50% 45%, rgba(112, 99, 236, 0.34), rgba(246, 144, 118, 0.14) 55%, transparent 80%)',
     fallbackGradient: 'from-[#110F2F] via-[#261D6B] to-[#4E3EC8]',
-    heroImage: "https://lh3.googleusercontent.com/aida/ALJJyrCYmnNXbhcHaeLDkqHYJON1_zrqnNKm1TroLH9Y3LCSGISoRhlQCbxJvaXEfcRMTErlJGNhWVZsR7Gg5uv4bK4lfWAeUjtxjCzT3-W2u1llTiP2XkwIYx4hQ0r6vH-AJjOvxOS5GExeW30DY0WaNHjchyWa52faBrjH7qumfWffuI1AmrNMkTJ1s-oTauItRACUCwGagX4mKmXIeMEo3F96I3zZ96nWiGNQ3j1IkpwRhpAN1GJDJpnT",
+    heroImage: '/src/assets/images/veronica_studio_hero_1797186410242.jpg',
     heroAlt: 'Veronica Sells — Everyday Objects Storefront',
-    filmstripImage: "https://lh3.googleusercontent.com/aida/ALJJyrB3WYov4s3-24owmAAaubIEV7MKDAGHIYtAS-tDq7Nd5EkOJiCRAXkNFU3qrciWCfgNt5-tHqqCifxbrqYCVh_GJKCIsxI7lK9UtxKlrbWAA5-Ywa8JVAkKGkYaRmTg8f-346tHlPB8acMwt-xP46LZ6PfbpMA2r_pRAy9s8F_Kk8ckFzY9MfuzlOhimVGS18IRHY9dQdLxmu2jme-5JlQTB2EADGPjUOvt_zUjVqo3ZRnp",
+    filmstripImage: '/src/assets/images/veronica_pour_over.jpg',
     filmstripAlt: 'Veronica Sells — Featured Product Preview',
     images: [
       {
-            "src": "https://lh3.googleusercontent.com/aida/ALJJyrCYmnNXbhcHaeLDkqHYJON1_zrqnNKm1TroLH9Y3LCSGISoRhlQCbxJvaXEfcRMTErlJGNhWVZsR7Gg5uv4bK4lfWAeUjtxjCzT3-W2u1llTiP2XkwIYx4hQ0r6vH-AJjOvxOS5GExeW30DY0WaNHjchyWa52faBrjH7qumfWffuI1AmrNMkTJ1s-oTauItRACUCwGagX4mKmXIeMEo3F96I3zZ96nWiGNQ3j1IkpwRhpAN1GJDJpnT",
-            "alt": "Veronica Sells \u2014 Home Collection"
+        src: '/src/assets/images/veronica_studio_hero_1797186410242.jpg',
+        alt: 'Veronica Sells — Home Collection',
       },
       {
-            "src": "https://lh3.googleusercontent.com/aida/ALJJyrB3WYov4s3-24owmAAaubIEV7MKDAGHIYtAS-tDq7Nd5EkOJiCRAXkNFU3qrciWCfgNt5-tHqqCifxbrqYCVh_GJKCIsxI7lK9UtxKlrbWAA5-Ywa8JVAkKGkYaRmTg8f-346tHlPB8acMwt-xP46LZ6PfbpMA2r_pRAy9s8F_Kk8ckFzY9MfuzlOhimVGS18IRHY9dQdLxmu2jme-5JlQTB2EADGPjUOvt_zUjVqo3ZRnp",
-            "alt": "Veronica Sells \u2014 Ceramics"
+        src: '/src/assets/images/veronica_pour_over.jpg',
+        alt: 'Veronica Sells — Ceramics',
       },
       {
-            "src": "https://lh3.googleusercontent.com/aida/ALJJyrBqFl6Ya05P3qPaMAtIB4Hv0qzeJYvUlZjH-WfAs0Rz0MbYFbCTdHI2J2lSQYOv_pClnDb2KpV8q8qgd6iNA7p-JL2AFP4ezkITS5jjuzEmU0V05wJcv-23FTnOpmU53asF-KxTF6iJs8S-DwcXo1l1Zj74xEghsxG0wEgpCiQjo7nUkelqOIXm-ZgmX2O_d-N-A6ZpmR5lqNhrPmR5g02S-f-wfhiXh6GOnxHPUDYVHlk",
-            "alt": "Veronica Sells \u2014 Lighting"
+        src: '/src/assets/images/veronica_desk_lamp.jpg',
+        alt: 'Veronica Sells — Lighting',
       },
       {
-            "src": "https://lh3.googleusercontent.com/aida/ALJJyrA9SeZXNWeHlvQo7QXBV8hFCxrnGU7cnEuQxnUzWjSNL6bjg4MC8uX-Aikp0frITBU69jwjn1TpF7qS8rhhtCvUBrRtBi8Y1YlYzTkx5wn545hOVRNW2XKydpVaAcNi3-Vn4MiPWFlgi4siF0gvw8kBc37qFrU0OmcLoRooobZXUDRyrWl3Tm0FwNz7EhLn4SdARDEJ3psd0MJBnU2WnKEQdtXbr3czyz67TZIW4M6gXi8g",
-            "alt": "Veronica Sells \u2014 Workspace"
+        src: '/src/assets/images/veronica_carry_desk_1797186411369.jpg',
+        alt: 'Veronica Sells — Workspace',
       },
       {
-            "src": "https://lh3.googleusercontent.com/aida/ALJJyrCTy8mAlsd_wDsxEo67fdPqK9SLv0zvSO82sJWnDQd3F78rtJOOo9MmqGBYh1qcM8kCIALZOt5rU9G1ZLWMP7EL220BHGP_jO9wHxK0_4tLl49zvYFqvYEH1Qfx3Gf_kbidhFtQ7b5oQeVgYEaKWfxhx21QJm8s4lhFnpqo8nq5jq1oG-W0v4iW8kPbMJNWV4aq7XpghDoiAhhAPufctDh1XC_hUtJ1aDbBkn-NsRUJX5KF",
-            "alt": "Veronica Sells \u2014 Carry Goods"
+        src: '/src/assets/images/veronica_canvas_tote.jpg',
+        alt: 'Veronica Sells — Carry Goods',
       },
       {
-            "src": "https://lh3.googleusercontent.com/aida/ALJJyrBviKb8FEwDc0k0Txv3Spoa5d84s-qw2PNjIgF-3byCAkELShxoDaZzaQPEKBrXUITd0RPhqPN0eNlS0zg8jhxyga4lXS1b6p2nZPP5oVv25UJ8k-Zz7Ia6pLrtx764WqX98HRaMzZZ5KEy97_0unK6Zjqa-M6xdU0b7aSNYkWU_NrbKII95o0nrlyK0jBxpKx0ZL--z_5uVol331yzjmzFM6Kh6slA8ycFBIjCbjLv-vkh",
-            "alt": "Veronica Sells \u2014 Tableware"
+        src: '/src/assets/images/veronica_ceramic_mugs.jpg',
+        alt: 'Veronica Sells — Tableware',
       },
       {
-            "src": "https://lh3.googleusercontent.com/aida/ALJJyrDejHpiaa6xGSzdwJCY9yLcb-b2qnr8SlIGGM5zQFk-07F4cLtnARVv9F8EUAZvHs_JlNhv_4VgLOv1e8ZNEP8kFi2Yc38hJv8KK9a3iSNu45SoydHOntQ2kUJVvSVlV9EIXlVIIgXBqXdFBrGePk0nU5Ydybhub_CTKqFj5SGIcHL4h2W2QYvkqCbuTZoIoqUNB0nJ0VdVzlxyIovN7r184UZdd8z_U1vYGiYg7SXvwMVd",
-            "alt": "Veronica Sells \u2014 Studio Essentials"
-      }
-],
+        src: '/src/assets/images/veronica_linen_throw.jpg',
+        alt: 'Veronica Sells — Studio Essentials',
+      },
+    ],
   },
   {
     index: 1,
@@ -319,20 +319,20 @@ export const SITE_SHOWCASES: SiteShowcase[] = [
     ambilightGradient:
       'radial-gradient(75% 65% at 50% 45%, rgba(73, 252, 222, 0.28), rgba(17, 80, 69, 0.18) 55%, transparent 80%)',
     fallbackGradient: 'from-[#0D1513] via-[#103830] to-[#115045]',
-    heroImage: "https://lh3.googleusercontent.com/aida/ALJJyrAEpDPzepgMk_4UGWngl0LVQrj5HrZYgN200zXLPSJCJojwjCOHvzMGDikeo5oXJKFkIyhRvwO3NKRBHV5cN6YYJbiVyDIjqToyP8yeeHT73f6GldujrzIWBKHZ4tKawwWe-e0sQBJTnciNVHkVNYkmAFUX1eDk9Tjn8mNN--WsShEjx4-DqkCGBbJ2gWFNuWPnfmYhPRlZhTfGiIQBslBFsYkiROeNapPJb6z8qiwuhKIjdM5Y5w",
+    heroImage: '/src/assets/images/funnelmint_telemetry_prism_1797186410077.jpg',
     heroAlt: 'FunnelMint — SaaS Revenue & Conversion Intelligence',
-    filmstripImage: "https://lh3.googleusercontent.com/aida/ALJJyrC5oTUydcu9Efe-VdhBBbgprMWraeXAvzYJpWRG-NoE1fyhEPs_5-LCF9JBVasO2K5iR4YyF00iO1pH1Le-ey4uza5oOzEP8wFavhMF3LxgWWxwmbUJMsBO9DfnQnXTzKTuwlpn9qlPcIqG8v6hOJaROspmPQGfXM_gvlbEud7dTU0JJyHWVZ7GfSewkw1XN5-arRaAhSWauopP_UhdFM4491pHw5W5ESzIs9owKmn5rG1oZ60N1rYq",
+    filmstripImage: '/src/assets/images/funnelmint_pipeline_nodes.jpg',
     filmstripAlt: 'FunnelMint — Revenue Attribution Overview',
     images: [
       {
-            "src": "https://lh3.googleusercontent.com/aida/ALJJyrAEpDPzepgMk_4UGWngl0LVQrj5HrZYgN200zXLPSJCJojwjCOHvzMGDikeo5oXJKFkIyhRvwO3NKRBHV5cN6YYJbiVyDIjqToyP8yeeHT73f6GldujrzIWBKHZ4tKawwWe-e0sQBJTnciNVHkVNYkmAFUX1eDk9Tjn8mNN--WsShEjx4-DqkCGBbJ2gWFNuWPnfmYhPRlZhTfGiIQBslBFsYkiROeNapPJb6z8qiwuhKIjdM5Y5w",
-            "alt": "FunnelMint \u2014 Analytics Engine"
+        src: '/src/assets/images/funnelmint_telemetry_prism_1797186410077.jpg',
+        alt: 'FunnelMint — Analytics Engine',
       },
       {
-            "src": "https://lh3.googleusercontent.com/aida/ALJJyrC5oTUydcu9Efe-VdhBBbgprMWraeXAvzYJpWRG-NoE1fyhEPs_5-LCF9JBVasO2K5iR4YyF00iO1pH1Le-ey4uza5oOzEP8wFavhMF3LxgWWxwmbUJMsBO9DfnQnXTzKTuwlpn9qlPcIqG8v6hOJaROspmPQGfXM_gvlbEud7dTU0JJyHWVZ7GfSewkw1XN5-arRaAhSWauopP_UhdFM4491pHw5W5ESzIs9owKmn5rG1oZ60N1rYq",
-            "alt": "FunnelMint \u2014 Data Pipeline"
-      }
-],
+        src: '/src/assets/images/funnelmint_pipeline_nodes.jpg',
+        alt: 'FunnelMint — Data Pipeline',
+      },
+    ],
   },
   {
     index: 2,
@@ -403,32 +403,32 @@ export const SITE_SHOWCASES: SiteShowcase[] = [
     ambilightGradient:
       'radial-gradient(75% 65% at 50% 45%, rgba(181, 154, 109, 0.30), rgba(113, 91, 52, 0.16) 55%, transparent 80%)',
     fallbackGradient: 'from-[#161616] via-[#322B1E] to-[#715B34]',
-    heroImage: "https://lh3.googleusercontent.com/aida/ALJJyrApRDEEKfVFsljf_1-6ZJ0HKUG98MEZXWwvrBPOA5mKGHugu76OI8PWp97FK7JDUirT1fOMuxGOq_CBvDlsnOfTTNBUOBo90alnhDyKOj2qzacQHUSlJ5Jsh8eNccnx9hXXFHbJbf6R_zN8pHIp1EXh3YWhMtAFd2SmwoLgnZUIqXaDylPtSaXPhSVfvEOWk_8osGvcsKtAz1srd7kzIJZ9R5VRdoVrKW66W0HNI2g4TU3MKQw4RzN2Mww",
+    heroImage: '/src/assets/images/atelier_glass_pavilion_1797186409030.jpg',
     heroAlt: 'Atelier Estates — Architectural Luxury Real Estate',
-    filmstripImage: "https://lh3.googleusercontent.com/aida/ALJJyrAlcErLlNPn1yQZ856rhTj4X1pl7yqbEi2f1BnIq4m4NZkze3m_adPRmJQfwh6YTt3gpb0rtmFNwX-4fwHtZOqvGbFKb0BRka-tWgCd4u4H3s4aEGtS16fPJBnlAVdRw88XZwaUOWRBGRLifOMLbsB-BSC9pwVg5Mwi9ShdMNjjC4qa5t-UIeFQ_4w53Brc_r3C0zJs9opyuYDjx0k084ORPQRBnDmEt4MAf9GLQOxnDawE",
+    filmstripImage: '/src/assets/images/atelier_marble_salon_1797186410386.jpg',
     filmstripAlt: 'Atelier Estates — Architectural Residence Preview',
     images: [
       {
-            "src": "https://lh3.googleusercontent.com/aida/ALJJyrApRDEEKfVFsljf_1-6ZJ0HKUG98MEZXWwvrBPOA5mKGHugu76OI8PWp97FK7JDUirT1fOMuxGOq_CBvDlsnOfTTNBUOBo90alnhDyKOj2qzacQHUSlJ5Jsh8eNccnx9hXXFHbJbf6R_zN8pHIp1EXh3YWhMtAFd2SmwoLgnZUIqXaDylPtSaXPhSVfvEOWk_8osGvcsKtAz1srd7kzIJZ9R5VRdoVrKW66W0HNI2g4TU3MKQw4RzN2Mww",
-            "alt": "Atelier Estates \u2014 Exterior"
+        src: '/src/assets/images/atelier_glass_pavilion_1797186409030.jpg',
+        alt: 'Atelier Estates — Exterior',
       },
       {
-            "src": "https://lh3.googleusercontent.com/aida/ALJJyrAlcErLlNPn1yQZ856rhTj4X1pl7yqbEi2f1BnIq4m4NZkze3m_adPRmJQfwh6YTt3gpb0rtmFNwX-4fwHtZOqvGbFKb0BRka-tWgCd4u4H3s4aEGtS16fPJBnlAVdRw88XZwaUOWRBGRLifOMLbsB-BSC9pwVg5Mwi9ShdMNjjC4qa5t-UIeFQ_4w53Brc_r3C0zJs9opyuYDjx0k084ORPQRBnDmEt4MAf9GLQOxnDawE",
-            "alt": "Atelier Estates \u2014 Great Room"
+        src: '/src/assets/images/atelier_marble_salon_1797186410386.jpg',
+        alt: 'Atelier Estates — Great Room',
       },
       {
-            "src": "https://lh3.googleusercontent.com/aida/ALJJyrBz7_OownygOhpqMOCe8xl0fK47rR9zJwKaDXi7V5Tb2-XmI7iB1RRJj3IZDUXflaIndHwYMjReiwA46ZsrusZulBeS5hYIOq7iPL2URTth3jnq9qea9ov3n8ID7r8h3Ql8yXcNW8a2F6MWRmc9wWt9svyUd8OdMJ-uDp9c3vsLoMWb2xjm5ky1XoC6_ATK4ny6HgizZ5jeLLbeqQE0hYNY2VEnwYbJPO9GrZcHQa7ptVAE",
-            "alt": "Atelier Estates \u2014 Terrace"
+        src: '/src/assets/images/atelier_waterfront_villa_1797186410974.jpg',
+        alt: 'Atelier Estates — Waterfront Terrace',
       },
       {
-            "src": "https://lh3.googleusercontent.com/aida/ALJJyrBJuQzhoT9Uup2WykmBNY8GEnpx-hb5_5aMewZfo2RykVTk7rcOqxhI78H2N88Z9VMadZ-miZKMY8zWoAubZAa_2s5XmdcXPOjyFN-qfPZe0aZzAQPSyem19UGcfjnu0KnZkAgV4Qu00jrGJW3CghXNfgj9UcCHeMeOG-XsvmJfaeQx8tCvjtkOhcqGOOG4IxYr7lv83dstRBLsOBGXX5UIiOws5Ti3iZ8BhmC-nwfe8pA",
-            "alt": "Atelier Estates \u2014 Suite"
+        src: '/src/assets/images/atelier_hearth_living.jpg',
+        alt: 'Atelier Estates — Living Salon',
       },
       {
-            "src": "https://lh3.googleusercontent.com/aida/ALJJyrAF079g3kJ6A4zzA2aHL8gv_0h1SNMR-hGPtsqyG5slB8ZdBKTbutuZ4pYkQnctfCQRIo1xlokhTbOc_MADG08YmeZK6Lt94F9IjjuwUbNlirVsxI7Cf4EI-lUQlLn-AeNuOH2yS90AWzCusgGB5o6PEB4d7eT1hfu5mX04FppSC4AYf8O3xbWh_nAUJpKzhEwayWkiKv2SStGDHSZ_eCRYxpSNz7ETp0MBSBh5C_gTyxsX",
-            "alt": "Atelier Estates \u2014 Gallery"
-      }
-],
+        src: '/src/assets/images/atelier_pavilion_atrium.jpg',
+        alt: 'Atelier Estates — Gallery',
+      },
+    ],
   },
 ];
 
